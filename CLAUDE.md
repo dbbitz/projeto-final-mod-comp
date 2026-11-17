@@ -15,6 +15,7 @@ docs/
   modelagem_computacional-5.pdf   # enunciado original
   GUIA_PROJETO.md                 # guia em Markdown (referência principal)
   BASE_CONHECIMENTO.md            # lições do protótipo SAM + referências por etapa
+  ROTEIRO.md                      # etapas do projeto → specs do Spec Kit (001–006)
   flame.png                       # figura: modelo de pluma gaussiana
 .specify/
   memory/constitution.md          # constituição do projeto (princípios inegociáveis)
@@ -58,11 +59,14 @@ Registrar aqui, em ordem cronológica, as etapas concluídas e as decisões toma
 | 2026-11-16 | Docs  | Arquivos movidos para `docs/`. Criados `docs/GUIA_PROJETO.md` (transcrição do PDF) e este `CLAUDE.md`. |
 | 2026-11-16 | Constituição | Ratificada a constituição v1.0.0 (`.specify/memory/constitution.md`) com 7 princípios derivados do guia. |
 | 2026-11-16 | Referências | Criado `docs/BASE_CONHECIMENTO.md`: lições do protótipo `../modelagem_comp/sam-pluma-fumaca` (SAM com caixa + pontos; C4 escolhida) e referências (D-Fire, FIgLib, SMOKE5K, SAM/SAM 2, Real-ESRGAN, SORT/ByteTrack, ERA5, Turner). Convenção u/v do ERA5 conferida. |
+| 2026-11-16 | Roteiro | Criado `docs/ROTEIRO.md`: Etapa 0 (decisões + vídeo) e specs 001 Dados → 002 YOLO → 003 SAM → 004 Temporal → 005 ERA5 (+ 006 SR opcional), com escopo, critérios de aceite e prompt para `/speckit-specify`. |
+| 2026-11-16 | Decisão §1 | **Definição de pluma**: qualquer emissão *visível* de gases ou fumaça a partir de uma fonte (chaminé, queimada, veículo, torre de resfriamento, escape industrial etc.), incluindo vapor condensado e fumaça escura, branca ou translúcida. Classe única `pluma` no detector; o tipo visual fica como atributo de análise. Gases invisíveis não são detectáveis em RGB. Negativos: nuvens, neblina, névoa seca, poeira levantada, reflexos e céu claro. |
+| 2026-11-16 | Decisão §2 | **Perguntas de pesquisa**: adotadas P1 (detector por tipo de pluma e condição, com falsos positivos em negativos), P2 (consistência da segmentação SAM), P3 (variação temporal de área, orientação e centroide) e P4 (compatibilidade da direção do deslocamento com o vento do ERA5). P5 (super-resolução) só entra se as plumas no teste forem pequenas, critério a definir na spec 001. Métricas de cada uma em `docs/ROTEIRO.md`. |
 
 ### Decisões em aberto
 
-- [ ] Definir o que será considerado "pluma" e quais variações visuais entram no escopo (§1).
-- [ ] Escolher as perguntas de pesquisa (§2).
+- [x] Definir o que será considerado "pluma" e quais variações visuais entram no escopo (§1). → ver registro de 2026-11-16 e `docs/ROTEIRO.md` (Etapa 0).
+- [x] Escolher as perguntas de pesquisa (§2). → P1–P4 adotadas, P5 condicional; ver `docs/ROTEIRO.md` (Etapa 0).
 - [ ] Gravar e documentar o vídeo próprio (§3.1).
 - [ ] Escolher a versão do YOLO e do SAM.
 - [ ] Definir a ferramenta de anotação e o formato dos rótulos.
