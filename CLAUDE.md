@@ -14,6 +14,7 @@ Escrever documentação, comentários e mensagens de commit em português, com a
 docs/
   modelagem_computacional-5.pdf   # enunciado original
   GUIA_PROJETO.md                 # guia em Markdown (referência principal)
+  BASE_CONHECIMENTO.md            # lições do protótipo SAM + referências por etapa
   flame.png                       # figura: modelo de pluma gaussiana
 .specify/
   memory/constitution.md          # constituição do projeto (princípios inegociáveis)
@@ -56,6 +57,7 @@ Registrar aqui, em ordem cronológica, as etapas concluídas e as decisões toma
 | 2026-11-16 | Setup | Repositório criado no GitHub (`dbbitz/projeto-final-mod-comp`, privado). Commit inicial com o PDF e a figura. |
 | 2026-11-16 | Docs  | Arquivos movidos para `docs/`. Criados `docs/GUIA_PROJETO.md` (transcrição do PDF) e este `CLAUDE.md`. |
 | 2026-11-16 | Constituição | Ratificada a constituição v1.0.0 (`.specify/memory/constitution.md`) com 7 princípios derivados do guia. |
+| 2026-11-16 | Referências | Criado `docs/BASE_CONHECIMENTO.md`: lições do protótipo `../modelagem_comp/sam-pluma-fumaca` (SAM com caixa + pontos; C4 escolhida) e referências (D-Fire, FIgLib, SMOKE5K, SAM/SAM 2, Real-ESRGAN, SORT/ByteTrack, ERA5, Turner). Convenção u/v do ERA5 conferida. |
 
 ### Decisões em aberto
 
