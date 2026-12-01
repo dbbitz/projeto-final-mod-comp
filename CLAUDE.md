@@ -21,6 +21,8 @@ docs/
   memory/constitution.md          # constituição do projeto (princípios inegociáveis)
   templates/                      # modelos do Spec Kit (spec, plan, tasks)
 .claude/skills/                   # comandos /speckit-* do Spec Kit
+specs/001-dados/                  # spec da etapa 001 (dados, metadados e divisão)
+media/                            # vídeos e imagens preliminares (ver achados no ROTEIRO)
 CLAUDE.md                         # este arquivo: regras e registro do processo
 ```
 
@@ -62,6 +64,8 @@ Registrar aqui, em ordem cronológica, as etapas concluídas e as decisões toma
 | 2026-11-16 | Roteiro | Criado `docs/ROTEIRO.md`: Etapa 0 (decisões + vídeo) e specs 001 Dados → 002 YOLO → 003 SAM → 004 Temporal → 005 ERA5 (+ 006 SR opcional), com escopo, critérios de aceite e prompt para `/speckit-specify`. |
 | 2026-11-16 | Decisão §1 | **Definição de pluma**: qualquer emissão *visível* de gases ou fumaça a partir de uma fonte (chaminé, queimada, veículo, torre de resfriamento, escape industrial etc.), incluindo vapor condensado e fumaça escura, branca ou translúcida. Classe única `pluma` no detector; o tipo visual fica como atributo de análise. Gases invisíveis não são detectáveis em RGB. Negativos: nuvens, neblina, névoa seca, poeira levantada, reflexos e céu claro. |
 | 2026-11-16 | Decisão §2 | **Perguntas de pesquisa**: adotadas P1 (detector por tipo de pluma e condição, com falsos positivos em negativos), P2 (consistência da segmentação SAM), P3 (variação temporal de área, orientação e centroide) e P4 (compatibilidade da direção do deslocamento com o vento do ERA5). P5 (super-resolução) só entra se as plumas no teste forem pequenas, critério a definir na spec 001. Métricas de cada uma em `docs/ROTEIRO.md`. |
+| 2026-12-01 | Achados `media/` | Inspecionados 2 vídeos e 4 imagens (amostra de 9 quadros por vídeo). Não encontradas data nem localização nos metadados dos vídeos; autoria desconhecida. Dois vídeos e o `.avif` aparentam ser do mesmo incêndio (Caio): manter no mesmo grupo. Nenhum entra no teste até confirmar autoria. `video-fabrica-caio.mp4` serve de piloto temporal. Detalhes em `docs/ROTEIRO.md` (Etapa 0). |
+| 2026-12-01 | Spec 001 | Criada `specs/001-dados/spec.md` (rascunho). **Padrões propostos, a confirmar pelo grupo**: 2 quadros/s; pHash com Hamming ≤ 6; treino/validação 80/20 por grupos e teste só com material próprio; CVAT + YOLO; registro em YAML/JSON; pluma pequena < 32 px (menor lado, entrada de 640 px), com P5 se ≥ 20 % das caixas do teste. |
 
 ### Decisões em aberto
 
@@ -69,9 +73,11 @@ Registrar aqui, em ordem cronológica, as etapas concluídas e as decisões toma
 - [x] Escolher as perguntas de pesquisa (§2). → P1–P4 adotadas, P5 condicional; ver `docs/ROTEIRO.md` (Etapa 0).
 - [ ] Gravar e documentar o vídeo próprio (§3.1).
 - [ ] Escolher a versão do YOLO e do SAM.
-- [ ] Definir a ferramenta de anotação e o formato dos rótulos.
+- [ ] Definir a ferramenta de anotação e o formato dos rótulos. → proposto CVAT + YOLO na spec 001; a confirmar.
 - [ ] Definir o produto ERA5 (níveis únicos vs. níveis de pressão) e o método de associação (célula mais próxima vs. interpolação).
-- [ ] Definir como registrar experimentos (ex.: planilha, MLflow, arquivos YAML/JSON versionados).
+- [ ] Definir como registrar experimentos (ex.: planilha, MLflow, arquivos YAML/JSON versionados). → proposto YAML/JSON na spec 001; a confirmar.
+- [ ] Confirmar a autoria e a origem dos arquivos de `media/`.
+- [ ] Registrar o prazo de entrega.
 
 <!-- SPECKIT START -->
 For additional context about technologies to be used, project structure,

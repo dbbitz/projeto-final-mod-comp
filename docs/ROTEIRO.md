@@ -86,11 +86,34 @@ Não é uma spec: são decisões de pesquisa que todas as specs usam. Registrar 
   - posição aproximada da fonte da pluma, se conhecida.
 - [ ] **Gravar negativos**: nuvens, vapor, neblina, estruturas parecidas com pluma.
 
+### Achados sobre o material em `media/` (2026-12-01)
+
+Inspeção visual por amostragem (9 quadros por vídeo) e busca de metadados nos arquivos de vídeo, que
+não revelou data de criação nem localização. Autoria de todos os arquivos desconhecida.
+
+| Arquivo | Conteúdo | Limitações | Uso proposto |
+|---|---|---|---|
+| `video-fabrica-caio.mp4` (360×360, 30 fps, ~32 s) | pluma escura e pluma clara, nuvens; câmera quase fixa | baixa resolução; topo cortado; pequenos deslocamentos | treino/validação; piloto de 002 → 004 |
+| `pluma-incendio-fabrica.mp4` (720×1272, 30 fps, ~24 s) | pluma escura e fumaça clara, nuvens; câmera em veículo | câmera móvel; texto sobreposto; retrovisor; topo cortado | treino/validação; não serve para P3/P4 |
+| `novo-projeto-2-.avif` (984×620) | pluma escura, rodovia | bordas laterais desfocadas artificiais; topo cortado | treino/validação |
+| `Navio-pluma.jpg` (1086×652) | pluma escura de navio | marca-d'água aparente; origem desconhecida | treino/validação, se a origem for confirmada |
+| `pluma-1.jpeg`, `pluma-2.jpg` | imagens do protótipo | sem metadados | ilustração e testes rápidos |
+
+- **Mesmo evento provável**: os dois vídeos e o `.avif` aparentam mostrar o incêndio na fábrica da
+  Caio. Formam um único grupo na divisão.
+- **Não substituem o vídeo próprio**: ficam fora do teste até que a autoria seja confirmada.
+- **Duas plumas por cena** contrariam a hipótese de uma pluma por cena da etapa 004.
+- `media/readme.md` aponta um vídeo do YouTube ainda não avaliado.
+- **Negativos**: nenhum arquivo dedicado.
+
 **Pronto quando**: as definições estão escritas e há pelo menos um vídeo com todos os metadados acima.
 
 ---
 
 ## 001 — Dados, metadados e divisão
+
+**Estado**: spec em rascunho em [`specs/001-dados/spec.md`](../specs/001-dados/spec.md) (2026-12-01). A divisão
+final depende do vídeo próprio.
 
 **Objetivo**: organizar os dados brutos de forma imutável e rastreável e definir a divisão
 treino/validação/teste **antes** de qualquer treino.
