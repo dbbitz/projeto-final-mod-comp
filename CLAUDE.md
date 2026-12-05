@@ -67,12 +67,13 @@ Registrar aqui, em ordem cronológica, as etapas concluídas e as decisões toma
 | 2026-12-01 | Achados `media/` | Inspecionados 2 vídeos e 4 imagens (amostra de 9 quadros por vídeo). Não encontradas data nem localização nos metadados dos vídeos; autoria desconhecida. Dois vídeos e o `.avif` aparentam ser do mesmo incêndio (Caio): manter no mesmo grupo. Nenhum entra no teste até confirmar autoria. `video-fabrica-caio.mp4` serve de piloto temporal. Detalhes em `docs/ROTEIRO.md` (Etapa 0). |
 | 2026-12-01 | Spec 001 | Criada `specs/001-dados/spec.md` (rascunho). **Padrões propostos, a confirmar pelo grupo**: 2 quadros/s; pHash com Hamming ≤ 6; treino/validação 80/20 por grupos e teste só com material próprio; CVAT + YOLO; registro em YAML/JSON; pluma pequena < 32 px (menor lado, entrada de 640 px), com P5 se ≥ 20 % das caixas do teste. |
 | 2026-12-05 | Material próprio | Adicionados `media/video-fogos.MP4` (fogos de artifício, 2023-02-12 01:07 UTC, Neo Química Arena, SP; 6,7 s, câmera na mão, fumaça sem contorno definido) → teste da P1, mas **não cumpre o §3.1**. Uma foto de nuvem de tempestade (`pluma-registrada.jpg`) foi avaliada e descartada a pedido do grupo, por não conter pluma. Detalhes em `docs/ROTEIRO.md` (Etapa 0). |
+| 2026-12-05 | Decisão §3.1 | O grupo adotou `media/video-fogos.MP4` como o vídeo próprio, apesar das limitações. Ele entra no teste da P1, mas fica **bloqueado para P3/P4** (FR-005: câmera na mão, sem azimute). A P3 segue com `video-fabrica-caio.mp4` como piloto; a P4 fica sem vídeo elegível até haver um vídeo com câmera fixa e azimute. |
 
 ### Decisões em aberto
 
 - [x] Definir o que será considerado "pluma" e quais variações visuais entram no escopo (§1). → ver registro de 2026-11-16 e `docs/ROTEIRO.md` (Etapa 0).
 - [x] Escolher as perguntas de pesquisa (§2). → P1–P4 adotadas, P5 condicional; ver `docs/ROTEIRO.md` (Etapa 0).
-- [ ] Gravar e documentar o vídeo próprio (§3.1).
+- [x] Gravar e documentar o vídeo próprio (§3.1). → `media/video-fogos.MP4`, adotado com limitações (registro de 2026-12-05).
 - [ ] Escolher a versão do YOLO e do SAM.
 - [ ] Definir a ferramenta de anotação e o formato dos rótulos. → proposto CVAT + YOLO na spec 001; a confirmar.
 - [ ] Definir o produto ERA5 (níveis únicos vs. níveis de pressão) e o método de associação (célula mais próxima vs. interpolação).

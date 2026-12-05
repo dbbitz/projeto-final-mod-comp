@@ -175,7 +175,7 @@ Um integrante adiciona um recorte de D-Fire ou FIgLib para ampliar a variedade d
 
 ## Assumptions
 
-- O vídeo próprio ainda será gravado. Tudo pode ser desenvolvido com `media/`, mas a divisão só fica final com ele e com negativos próprios.
+- O vídeo próprio é `media/video-fogos.MP4` (decisão do grupo, 2026-12-05): 6,7 s, câmera na mão, sem azimute. Ele entra no teste, mas o FR-005 o bloqueia para P3 e P4. A divisão só fica final com negativos próprios; um vídeo próprio adicional pode ser incorporado depois.
 - Os arquivos de `media/` são mantidos onde estão; a catalogação gera cópias verificadas em `data/raw/`.
 - `pluma-incendio-fabrica.mp4`, `video-fabrica-caio.mp4` e `novo-projeto-2-.avif` aparentam mostrar o mesmo incêndio e formam um único grupo até prova em contrário.
 - `pluma-1.jpeg` e `pluma-2.jpg` são as imagens do protótipo, sem metadados, usadas só para ilustração e testes rápidos.
