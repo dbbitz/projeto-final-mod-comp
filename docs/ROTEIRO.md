@@ -106,6 +106,19 @@ não revelou data de criação nem localização. Autoria de todos os arquivos d
 - `media/readme.md` aponta um vídeo do YouTube ainda não avaliado.
 - **Negativos**: nenhum arquivo dedicado.
 
+### Material próprio adicionado em 2026-12-05
+
+Material do grupo. Metadados lidos do arquivo (EXIF / contêiner MP4) e complementados pelo autor.
+
+| Arquivo | Conteúdo | Metadados | Limitações | Uso proposto |
+|---|---|---|---|---|
+| `video-fogos.MP4` (1280×720, vertical, ~30 fps, 6,7 s, 200 quadros, com áudio) | fumaça de fogos de artifício à noite, iluminada em cores variáveis; público na borda | **gravação**: 2023-02-11 22:07 (−03:00) = **2023-02-12 01:07 UTC** (informada pelo autor); **local**: estacionamento da Neo Química Arena, São Paulo; GPS do arquivo −23,5457, −46,4726, alt. ~792 m (coerente com o local informado; incerteza não registrada); câmera: celular (modelo não registrado no arquivo) | arquivo reexportado (`mp42`, 720p): o `creation_time` do contêiner (2026-12-05 22:57 UTC) é a data da exportação, não da gravação; fumaça ocupa quase todo o quadro, vinda de vários pontos (sem pluma delimitada); cor muda a cada quadro; câmera na mão; curto demais para P3/P4; azimute não registrado | **teste da P1**, como tipo "fumaça de pirotecnia iluminada"; não cumpre o §3.1 |
+
+- O original do vídeo (`.MOV` do celular), se existir, deve substituir o MP4 reexportado como fonte,
+  porque preserva a resolução e a data de gravação. O MP4 atual não deve ser apagado.
+- **O §3.1 continua pendente**: falta um vídeo de ≥ 30 s a 1 min, com câmera fixa e uma pluma de
+  contorno definido, para a P3/P4 e a comparação com o ERA5.
+
 **Pronto quando**: as definições estão escritas e há pelo menos um vídeo com todos os metadados acima.
 
 ---
