@@ -102,7 +102,7 @@ não revelou data de criação nem localização. Autoria de todos os arquivos d
 
 - **Mesmo evento provável**: os dois vídeos e o `.avif` aparentam mostrar o incêndio na fábrica da
   Caio. Formam um único grupo na divisão.
-- **Não substituem o vídeo próprio**: ficam fora do teste até que a autoria seja confirmada.
+- **Não substituem o vídeo próprio**: confirmados como de terceiros (2026-12-05); ficam fora do teste.
 - **Duas plumas por cena** contrariam a hipótese de uma pluma por cena da etapa 004.
 - `media/readme.md` aponta um vídeo do YouTube ainda não avaliado.
 - **Negativos**: nenhum arquivo dedicado.
@@ -133,8 +133,9 @@ Material do grupo. Metadados lidos do arquivo (EXIF / contêiner MP4) e compleme
 
 ## 001 — Dados, metadados e divisão
 
-**Estado**: spec em rascunho em [`specs/001-dados/spec.md`](../specs/001-dados/spec.md) (2026-12-01). A divisão
-final depende do vídeo próprio.
+**Estado**: spec em rascunho em [`specs/001-dados/spec.md`](../specs/001-dados/spec.md) (2026-12-01), esclarecida em
+2026-12-05 (4 perguntas: negativos públicos no teste, plumas fundidas, autoria de `media/`, padrões
+confirmados). A divisão final depende dos negativos para o teste.
 
 **Objetivo**: organizar os dados brutos de forma imutável e rastreável e definir a divisão
 treino/validação/teste **antes** de qualquer treino.

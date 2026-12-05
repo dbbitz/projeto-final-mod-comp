@@ -68,6 +68,7 @@ Registrar aqui, em ordem cronológica, as etapas concluídas e as decisões toma
 | 2026-12-01 | Spec 001 | Criada `specs/001-dados/spec.md` (rascunho). **Padrões propostos, a confirmar pelo grupo**: 2 quadros/s; pHash com Hamming ≤ 6; treino/validação 80/20 por grupos e teste só com material próprio; CVAT + YOLO; registro em YAML/JSON; pluma pequena < 32 px (menor lado, entrada de 640 px), com P5 se ≥ 20 % das caixas do teste. |
 | 2026-12-05 | Material próprio | Adicionados `media/video-fogos.MP4` (fogos de artifício, 2023-02-12 01:07 UTC, Neo Química Arena, SP; 6,7 s, câmera na mão, fumaça sem contorno definido) → teste da P1, mas **não cumpre o §3.1**. Uma foto de nuvem de tempestade (`pluma-registrada.jpg`) foi avaliada e descartada a pedido do grupo, por não conter pluma. Detalhes em `docs/ROTEIRO.md` (Etapa 0). |
 | 2026-12-05 | Decisão §3.1 | O grupo adotou `media/video-fogos.MP4` como o vídeo próprio, apesar das limitações. Ele entra no teste da P1, mas fica **bloqueado para P3/P4** (FR-005: câmera na mão, sem azimute). A P3 segue com `video-fabrica-caio.mp4` como piloto; a P4 fica sem vídeo elegível até haver um vídeo com câmera fixa e azimute. |
+| 2026-12-05 | Clarify 001 | `/speckit-clarify` na spec 001 (4 perguntas): (1) negativos **públicos** podem entrar no teste, marcados como não próprios, com falsos positivos informados por origem; positivos do teste só próprios; (2) plumas fundidas recebem **uma caixa** com atributo `fundida`; fonte `pirotecnia` adicionada; (3) nenhum arquivo de `media/` além de `video-fogos.MP4` é do grupo; (4) padrões propostos **confirmados** (2 quadros/s, pHash ≤ 6, 80/20, CVAT + YOLO, YAML/JSON, critério de pluma pequena e P5). |
 
 ### Decisões em aberto
 
@@ -75,10 +76,10 @@ Registrar aqui, em ordem cronológica, as etapas concluídas e as decisões toma
 - [x] Escolher as perguntas de pesquisa (§2). → P1–P4 adotadas, P5 condicional; ver `docs/ROTEIRO.md` (Etapa 0).
 - [x] Gravar e documentar o vídeo próprio (§3.1). → `media/video-fogos.MP4`, adotado com limitações (registro de 2026-12-05).
 - [ ] Escolher a versão do YOLO e do SAM.
-- [ ] Definir a ferramenta de anotação e o formato dos rótulos. → proposto CVAT + YOLO na spec 001; a confirmar.
+- [x] Definir a ferramenta de anotação e o formato dos rótulos. → CVAT + YOLO, confirmado em 2026-12-05 (spec 001).
 - [ ] Definir o produto ERA5 (níveis únicos vs. níveis de pressão) e o método de associação (célula mais próxima vs. interpolação).
-- [ ] Definir como registrar experimentos (ex.: planilha, MLflow, arquivos YAML/JSON versionados). → proposto YAML/JSON na spec 001; a confirmar.
-- [ ] Confirmar a autoria e a origem dos arquivos de `media/`.
+- [x] Definir como registrar experimentos (ex.: planilha, MLflow, arquivos YAML/JSON versionados). → YAML/JSON versionados, confirmado em 2026-12-05 (spec 001).
+- [x] Confirmar a autoria e a origem dos arquivos de `media/`. → só `video-fogos.MP4` é do grupo; os demais são de terceiros (2026-12-05). A origem exata dos de terceiros segue desconhecida.
 - [ ] Registrar o prazo de entrega.
 
 <!-- SPECKIT START -->

@@ -5,6 +5,15 @@
 **Status**: Draft
 **Input**: Etapa 001 de [`docs/ROTEIRO.md`](../../docs/ROTEIRO.md): organizar os dados originais e derivados, registrar metadados, extrair quadros, detectar quase-duplicatas, definir a divisão agrupada, integrar dados públicos opcionais, definir a anotação e o critério de pluma pequena.
 
+## Clarifications
+
+### Session 2026-12-05
+
+- Q: Como o teste terá negativos, se não há negativos próprios? → A: Aceitar negativos públicos (ex.: quadros sem fumaça do FIgLib) no teste, marcados como não próprios; positivos públicos continuam fora do teste.
+- Q: Como anotar fumaça de várias fontes que se funde (ex.: vídeo de fogos)? → A: Uma caixa envolvendo toda a fumaça fundida, com atributo `fundida`; caixas separadas só quando houver espaço sem fumaça entre as plumas.
+- Q: Algum arquivo de `media/`, além de `video-fogos.MP4`, é de autoria do grupo? → A: Nenhum; todos são de terceiros e ficam fora do teste.
+- Q: Os padrões propostos (2 quadros/s; pHash Hamming ≤ 6; 80/20 por grupos; CVAT + YOLO; YAML/JSON; pluma pequena < 32 px com P5 se ≥ 20 %) ficam fixados? → A: Sim, todos confirmados.
+
 ## User Scenarios & Testing *(mandatory)*
 
 Os usuários são os integrantes do grupo, que preparam os dados e executam as etapas 002 a 006.
@@ -16,7 +25,7 @@ Um integrante adiciona um vídeo ou imagem, registra seus metadados e obtém um 
 
 **Why this priority**: sem origem conhecida, nenhuma medida pode ser verificada (Princípio I).
 
-**Independent Test**: catalogar os dois vídeos e as quatro imagens de `media/` e conferir integridade, lacunas e usos permitidos.
+**Independent Test**: catalogar os três vídeos e as quatro imagens de `media/` e conferir integridade, lacunas e usos permitidos.
 
 **Acceptance Scenarios**:
 
@@ -97,7 +106,8 @@ Um integrante adiciona um recorte de D-Fire ou FIgLib para ampliar a variedade d
 
 **Acceptance Scenarios**:
 
-1. **Given** um recorte público, **When** é incluído, **Then** registra origem, versão ou data de acesso, licença e conversão de rótulos, e nunca entra no teste.
+1. **Given** um recorte público, **When** é incluído, **Then** registra origem, versão ou data de acesso, licença e conversão de rótulos, e seus positivos nunca entram no teste.
+2. **Given** negativos públicos selecionados para o teste, **When** a divisão é gerada, **Then** ficam marcados como não próprios e nenhuma sequência de origem deles aparece no treino ou na validação.
 
 ### Edge Cases
 
@@ -106,7 +116,7 @@ Um integrante adiciona um recorte de D-Fire ou FIgLib para ampliar a variedade d
 - **Taxa de quadros variável**: usar o tempo real de cada quadro, e não o índice dividido pela taxa nominal.
 - **Texto sobreposto ou bordas artificiais**: registrar como condição; qualquer recorte gera um derivado.
 - **Topo da pluma cortado ou câmera móvel**: registrar e bloquear o uso em P3 e P4.
-- **Várias plumas na cena**: uma caixa por fonte distinguível; se as plumas se fundirem, seguir o guia de anotação.
+- **Várias plumas na cena**: uma caixa por pluma quando houver espaço sem fumaça entre elas; se as plumas se fundirem, uma única caixa envolvendo toda a fumaça fundida, com `fundida = sim`.
 - **Formato ilegível ou arquivo corrompido**: reportar sem interromper os demais.
 - **Item público sem identificação de sequência**: agrupar por quase-duplicata e registrar a limitação.
 
@@ -121,7 +131,7 @@ Um integrante adiciona um recorte de D-Fire ou FIgLib para ampliar a variedade d
 - **FR-003**: Cada ficha MUST conter fonte, autoria, licença ou permissão, data e hora em UTC, fuso original, coordenadas da câmera ou da área, incerteza da localização, azimute, inclinação, modelo da câmera, resolução, taxa de quadros, condições, posição da fonte e evento.
 - **FR-004**: Valores desconhecidos MUST ser marcados explicitamente; estimativas MUST indicar método e incerteza.
 - **FR-005**: A validação MUST informar os usos permitidos. O teste exige vídeo gravado pelo grupo; P3 exige câmera estável e pluma não cortada; P4 exige, além de P3, horário UTC, localização e azimute.
-- **FR-006**: O material em `media/` MUST ser catalogado como de autoria desconhecida e ficar fora do teste até que a autoria seja confirmada.
+- **FR-006**: `media/video-fogos.MP4` MUST ser catalogado como de autoria do grupo. Os demais arquivos de `media/` MUST ser catalogados como de terceiros, com autoria e licença desconhecidas, e ficar fora do teste; podem ir para treino e validação.
 
 **Quadros e quase-duplicatas**
 
@@ -133,7 +143,7 @@ Um integrante adiciona um recorte de D-Fire ou FIgLib para ampliar a variedade d
 **Divisão**
 
 - **FR-011**: A unidade de divisão MUST ser o grupo formado por evento, sequência, local e data; itens ligados por qualquer um dos critérios de vazamento ficam juntos.
-- **FR-012**: O teste MUST conter somente vídeo próprio e negativos próprios. Os demais grupos MUST ir para treino e validação, com proporção-alvo de 80/20 em número de grupos e desvio informado.
+- **FR-012**: Os positivos do teste MUST vir somente de vídeo próprio. Os negativos do teste MAY vir de material próprio ou público; os públicos MUST ser marcados como não próprios, e as métricas de falsos positivos MUST ser informadas separadamente por origem. Os demais grupos MUST ir para treino e validação, com proporção-alvo de 80/20 em número de grupos e desvio informado.
 - **FR-013**: A divisão MUST ser salva em arquivo versionado com versão, semente, configuração e estado (provisória ou final).
 - **FR-014**: A divisão MUST ser recusada se houver grupo ou par quase idêntico entre subconjuntos.
 - **FR-015**: Uma divisão final MUST NOT ser alterada; mudanças exigem nova versão com justificativa.
@@ -141,8 +151,8 @@ Um integrante adiciona um recorte de D-Fire ou FIgLib para ampliar a variedade d
 **Anotação, dados públicos e registro**
 
 - **FR-016**: A anotação MUST usar CVAT, formato de caixas YOLO e classe única `pluma`.
-- **FR-017**: Cada caixa MUST ter os atributos tipo visual (escura, cinza, branca, vapor, translúcida) e fonte (chaminé, queimada, incêndio, veículo, navio, industrial, outra, desconhecida), preservados em arquivo associado, pois o formato YOLO não os comporta.
-- **FR-018**: Um guia de anotação MUST definir bordas translúcidas, plumas múltiplas ou fundidas, oclusão e pluma cortada, conforme a definição da Etapa 0.
+- **FR-017**: Cada caixa MUST ter os atributos tipo visual (escura, cinza, branca, vapor, translúcida) fonte (chaminé, queimada, incêndio, veículo, navio, industrial, pirotecnia, outra, desconhecida) e fundida (sim/não), preservados em arquivo associado, pois o formato YOLO não os comporta.
+- **FR-018**: Um guia de anotação MUST definir bordas translúcidas, plumas múltiplas ou fundidas, oclusão e pluma cortada, conforme a definição da Etapa 0. Plumas fundidas MUST receber uma única caixa envolvendo toda a fumaça visível, com `fundida = sim`; caixas separadas só quando houver espaço sem fumaça entre elas. Clarões e faíscas sem fumaça não são pluma.
 - **FR-019**: Negativos MUST registrar o tipo (nuvem, neblina, névoa seca, poeira, reflexo, céu claro) e o estado de revisão.
 - **FR-020**: Dados públicos MUST registrar origem, versão ou data de acesso, licença e conversão de rótulos. A ausência deles não pode impedir as demais funções.
 - **FR-021**: Uma pluma MUST ser considerada pequena se a menor dimensão da caixa tiver menos de 32 px na imagem redimensionada à resolução de entrada do detector (padrão de 640 px no maior lado). P5 entra se pelo menos 20 % das caixas do teste forem pequenas. Esse critério é fixado antes de ver o teste.
@@ -168,18 +178,18 @@ Um integrante adiciona um recorte de D-Fire ou FIgLib para ampliar a variedade d
 - **SC-002**: 100 % dos quadros têm origem, tempo e transformações registrados, com UTC sempre que o início do vídeo for conhecido.
 - **SC-003**: Duas execuções com a mesma configuração produzem quadros e divisão idênticos.
 - **SC-004**: Zero grupos e zero pares quase idênticos entre subconjuntos na divisão final.
-- **SC-005**: 100 % dos itens do teste têm autoria do grupo confirmada.
-- **SC-006**: Para os seis arquivos de `media/`, todos os campos obrigatórios desconhecidos e usos bloqueados são listados.
+- **SC-005**: 100 % dos positivos do teste têm autoria do grupo confirmada, e 100 % dos negativos públicos do teste têm origem e licença registradas.
+- **SC-006**: Para os sete arquivos de `media/`, todos os campos obrigatórios desconhecidos e usos bloqueados são listados.
 - **SC-007**: Todos os erros propositais de uma amostra de rótulos são apontados na validação.
 - **SC-008**: A decisão sobre P5 é reproduzida a partir do critério fixado e das caixas do teste.
 
 ## Assumptions
 
-- O vídeo próprio é `media/video-fogos.MP4` (decisão do grupo, 2026-12-05): 6,7 s, câmera na mão, sem azimute. Ele entra no teste, mas o FR-005 o bloqueia para P3 e P4. A divisão só fica final com negativos próprios; um vídeo próprio adicional pode ser incorporado depois.
+- O vídeo próprio é `media/video-fogos.MP4` (decisão do grupo, 2026-12-05): 6,7 s, câmera na mão, sem azimute. Ele entra no teste, mas o FR-005 o bloqueia para P3 e P4. A divisão só fica final com negativos no teste (próprios ou públicos); um vídeo próprio adicional pode ser incorporado depois.
 - Os arquivos de `media/` são mantidos onde estão; a catalogação gera cópias verificadas em `data/raw/`.
 - `pluma-incendio-fabrica.mp4`, `video-fabrica-caio.mp4` e `novo-projeto-2-.avif` aparentam mostrar o mesmo incêndio e formam um único grupo até prova em contrário.
 - `pluma-1.jpeg` e `pluma-2.jpg` são as imagens do protótipo, sem metadados, usadas só para ilustração e testes rápidos.
-- Taxa de extração, limiar de pHash, proporção da divisão, CVAT, registro em YAML/JSON e critério de pluma pequena são padrões propostos, revisáveis pelo grupo antes da divisão final.
-- D-Fire e FIgLib só entram se o prazo permitir; as licenças ainda precisam ser conferidas.
+- Taxa de extração, limiar de pHash, proporção da divisão, CVAT, registro em YAML/JSON e critério de pluma pequena foram confirmados pelo grupo em 2026-12-05. O limiar de pHash ainda passa pela conferência visual do FR-009; qualquer mudança posterior exige justificativa registrada.
+- D-Fire e FIgLib só entram no treino se o prazo permitir. Negativos públicos para o teste são necessários de qualquer forma, enquanto não houver negativos próprios. As licenças ainda precisam ser conferidas.
 - **Fora do escopo**: treino, execução da anotação manual, segmentação, rastreamento, ERA5 e super-resolução.
-- **Dependências**: vídeo próprio com metadados (para finalizar a divisão) e anotações (para decidir P5).
+- **Dependências**: vídeo próprio com metadados e negativos para o teste (para finalizar a divisão) e anotações (para decidir P5).
