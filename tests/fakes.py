@@ -66,3 +66,26 @@ class SegmentadorFalso:
             mascaras = mascaras[1:2]
         escores = np.array([0.95, 0.80, 0.70][: len(mascaras)], np.float32)
         return np.stack([_para_logits(m) for m in mascaras]), escores, mascaras
+
+
+class PropagadorFalso:
+    """Propagador determinístico (spec 004): um retângulo que anda ``passo`` px em x a cada quadro da
+    ordem de propagação, a partir da caixa de partida. Devolve vazio nas posições de ``vazios``."""
+
+    identificador = "e" * 64
+
+    def __init__(self, passo: int = 2, vazios: tuple[int, ...] = ()):
+        self.passo, self.vazios, self.iniciados = passo, set(vazios), 0
+
+    def iniciar(self, n_quadros, caixa_xyxy):
+        self.caixa, self.iniciados = [int(round(v)) for v in caixa_xyxy], self.iniciados + 1
+
+    def quadro(self, i, rgb, caminho):
+        h, w = rgb.shape[:2]
+        m = np.zeros((h, w), bool)
+        if i in self.vazios:
+            return m, 0.0
+        x1, y1, x2, y2 = self.caixa
+        d = self.passo * i
+        m[max(0, y1):min(h, y2), max(0, x1 + d):min(w, x2 + d)] = True
+        return m, 1.0

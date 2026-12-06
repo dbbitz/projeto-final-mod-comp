@@ -27,12 +27,14 @@ _DESPACHO = {
     "relatorio": ("plumas.relatorio", "cli_relatorio"),
     # etapa 003: "sam" importa o PyTorch só quando chamado
     "sam": ("plumas.segmentacao.cli", "cli_sam"),
+    # etapa 004: só "temporal propagar" importa o PyTorch
+    "temporal": ("plumas.temporal.cli", "cli_temporal"),
 }
 
 
 def montar_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(
-        prog="plumas", description="Dados, divisão, detector e segmentação do projeto de plumas (etapas 001–003)."
+        prog="plumas", description="Dados, divisão, detector e segmentação do projeto de plumas (etapas 001–004)."
     )
     p.add_argument("--raiz", help="raiz do repositório (padrão: diretório atual ou $PLUMAS_RAIZ)")
     p.add_argument("--config", help="arquivo de configuração (padrão: configs/dados.yaml)")
@@ -152,12 +154,31 @@ def montar_parser() -> argparse.ArgumentParser:
     a.add_argument("--detector", metavar="EXECUCAO", help="execução com caixas do detector")
     a.add_argument("--ajuste", action="store_true", help="avalia no subconjunto de ajuste, sem consulta numerada")
 
-    s = sub.add_parser("relatorio", help="relatórios de resultados (specs 002 e 003)")
+    s = sub.add_parser("temporal", help="propagação em vídeo, série temporal e deslocamento aparente (spec 004)")
+    ss = s.add_subparsers(dest="acao", required=True)
+    a = ss.add_parser("baixar", help="baixa e confere o checkpoint do SAM 2.1")
+    a.add_argument("--arquivo", help="usa um checkpoint já baixado")
+    a = ss.add_parser("propagar", help="propaga a máscara a partir da caixa revisada de um quadro")
+    a.add_argument("--partida", required=True, metavar="QUADRO")
+    a.add_argument("--lote", required=True)
+    a.add_argument("--caixa", type=int, help="índice da caixa, se o quadro tiver mais de uma")
+    a = ss.add_parser("comparar", help="concordância entre a propagação e a segmentação quadro a quadro")
+    a.add_argument("--execucao", required=True)
+    a.add_argument("--quadro-a-quadro", required=True, metavar="EXECUCAO")
+    a = ss.add_parser("serie", help="série temporal, associações e deslocamentos aparentes")
+    a.add_argument("--execucao", required=True)
+    a.add_argument("--permitir-pendentes", action="store_true", help="trata propostas pendentes como lacunas")
+    a = ss.add_parser("figuras", help="trajetória do centroide e séries no tempo")
+    a.add_argument("--execucao", required=True)
+
+    s = sub.add_parser("relatorio", help="relatórios de resultados (specs 002 a 004)")
     ss = s.add_subparsers(dest="acao", required=True)
     a = ss.add_parser("p1", help="relatório da P1 a partir das avaliações registradas")
     a.add_argument("--consultas", nargs="*", default=[], metavar="VERSAO:N")
     a = ss.add_parser("p2", help="relatório da P2 a partir das consultas da segmentação")
     a.add_argument("--consulta", type=int, help="padrão: a mais recente")
+    a = ss.add_parser("p3", help="relatório da P3 a partir da série temporal")
+    a.add_argument("--execucao", help="padrão: a execução de propagação mais recente com série")
     return p
 
 

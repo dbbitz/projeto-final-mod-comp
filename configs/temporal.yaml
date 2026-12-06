@@ -1,0 +1,21 @@
+# Configuração da análise temporal (spec 004; research R1–R7; contracts/formatos.md).
+# Mudar qualquer valor muda o identificador da execução de propagação: execuções antigas nunca são
+# sobrescritas.
+modelo:
+  nome: sam2.1_hiera_tiny.pt       # o nome precisa conter "sam2.1" (o Ultralytics liga as opções do 2.1 por ele)
+  arquitetura: sam2.1_t
+  url: https://dl.fbaipublicfiles.com/segment_anything_2/092824/sam2.1_hiera_tiny.pt
+  licenca: Apache-2.0
+  sha256: "7402e0d864fa82708a20fbd15bc84245c2f26dff0eb43a4b5b93452deb34be69"   # conferido em 2026-12-06
+  imgsz: 1024
+pos_processamento:                 # igual ao da etapa 003 (configs/segmentacao.yaml)
+  fechamento_frac: 0.01
+  ilha_frac: 0.01
+  preencher_buracos: true
+alertas:                           # igual ao da etapa 003
+  area_minima_px: 16
+  fora_maxima: 0.25
+  lado_pequeno_px: 32
+associacao:
+  iou_minimo: 0.3                  # R6: fixado em 2026-12-06, antes de olhar a série
+threads: 8

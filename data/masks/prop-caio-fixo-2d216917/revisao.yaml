@@ -1,0 +1,521 @@
+# Revisão das propostas de máscara (spec 003, FR-011). Veja docs/GUIA_ANOTACAO.md (revisão de máscaras).
+# Troque 'status' e, se rejeitar, 'motivo'; 'nota' é livre. Depois rode:
+#   uv run python -m plumas sam revisar --execucao <id> --revisor <nome>
+# status: pendente | aceita | corrigida | rejeitada
+# motivo (só rejeitada): nao_e_pluma | mascara_inutilizavel | outro
+# 'corrigida' exige a máscara corrigida (sam exportar-cvat → CVAT → sam importar-correcoes).
+# revisor, data, correcao e historico são preenchidos pelo programa: não edite.
+execucao: prop-caio-fixo-2d216917
+propostas:
+  caio-fixo_f000000-c0:
+    status: pendente
+    motivo: null
+    nota: null
+    revisor: null
+    data: null
+    correcao: null
+    historico: []
+  caio-fixo_f000015-c0:
+    status: pendente
+    motivo: null
+    nota: null
+    revisor: null
+    data: null
+    correcao: null
+    historico: []
+  caio-fixo_f000030-c0:
+    status: pendente
+    motivo: null
+    nota: null
+    revisor: null
+    data: null
+    correcao: null
+    historico: []
+  caio-fixo_f000045-c0:
+    status: pendente
+    motivo: null
+    nota: null
+    revisor: null
+    data: null
+    correcao: null
+    historico: []
+  caio-fixo_f000060-c0:
+    status: pendente
+    motivo: null
+    nota: null
+    revisor: null
+    data: null
+    correcao: null
+    historico: []
+  caio-fixo_f000075-c0:
+    status: pendente
+    motivo: null
+    nota: null
+    revisor: null
+    data: null
+    correcao: null
+    historico: []
+  caio-fixo_f000090-c0:
+    status: pendente
+    motivo: null
+    nota: null
+    revisor: null
+    data: null
+    correcao: null
+    historico: []
+  caio-fixo_f000105-c0:
+    status: pendente
+    motivo: null
+    nota: null
+    revisor: null
+    data: null
+    correcao: null
+    historico: []
+  caio-fixo_f000120-c0:
+    status: pendente
+    motivo: null
+    nota: null
+    revisor: null
+    data: null
+    correcao: null
+    historico: []
+  caio-fixo_f000135-c0:
+    status: pendente
+    motivo: null
+    nota: null
+    revisor: null
+    data: null
+    correcao: null
+    historico: []
+  caio-fixo_f000150-c0:
+    status: pendente
+    motivo: null
+    nota: null
+    revisor: null
+    data: null
+    correcao: null
+    historico: []
+  caio-fixo_f000165-c0:
+    status: pendente
+    motivo: null
+    nota: null
+    revisor: null
+    data: null
+    correcao: null
+    historico: []
+  caio-fixo_f000180-c0:
+    status: pendente
+    motivo: null
+    nota: null
+    revisor: null
+    data: null
+    correcao: null
+    historico: []
+  caio-fixo_f000195-c0:
+    status: pendente
+    motivo: null
+    nota: null
+    revisor: null
+    data: null
+    correcao: null
+    historico: []
+  caio-fixo_f000210-c0:
+    status: pendente
+    motivo: null
+    nota: null
+    revisor: null
+    data: null
+    correcao: null
+    historico: []
+  caio-fixo_f000225-c0:
+    status: pendente
+    motivo: null
+    nota: null
+    revisor: null
+    data: null
+    correcao: null
+    historico: []
+  caio-fixo_f000240-c0:
+    status: pendente
+    motivo: null
+    nota: null
+    revisor: null
+    data: null
+    correcao: null
+    historico: []
+  caio-fixo_f000255-c0:
+    status: pendente
+    motivo: null
+    nota: null
+    revisor: null
+    data: null
+    correcao: null
+    historico: []
+  caio-fixo_f000270-c0:
+    status: pendente
+    motivo: null
+    nota: null
+    revisor: null
+    data: null
+    correcao: null
+    historico: []
+  caio-fixo_f000285-c0:
+    status: pendente
+    motivo: null
+    nota: null
+    revisor: null
+    data: null
+    correcao: null
+    historico: []
+  caio-fixo_f000300-c0:
+    status: pendente
+    motivo: null
+    nota: null
+    revisor: null
+    data: null
+    correcao: null
+    historico: []
+  caio-fixo_f000315-c0:
+    status: pendente
+    motivo: null
+    nota: null
+    revisor: null
+    data: null
+    correcao: null
+    historico: []
+  caio-fixo_f000330-c0:
+    status: pendente
+    motivo: null
+    nota: null
+    revisor: null
+    data: null
+    correcao: null
+    historico: []
+  caio-fixo_f000345-c0:
+    status: pendente
+    motivo: null
+    nota: null
+    revisor: null
+    data: null
+    correcao: null
+    historico: []
+  caio-fixo_f000360-c0:
+    status: pendente
+    motivo: null
+    nota: null
+    revisor: null
+    data: null
+    correcao: null
+    historico: []
+  caio-fixo_f000375-c0:
+    status: pendente
+    motivo: null
+    nota: null
+    revisor: null
+    data: null
+    correcao: null
+    historico: []
+  caio-fixo_f000390-c0:
+    status: pendente
+    motivo: null
+    nota: null
+    revisor: null
+    data: null
+    correcao: null
+    historico: []
+  caio-fixo_f000405-c0:
+    status: pendente
+    motivo: null
+    nota: null
+    revisor: null
+    data: null
+    correcao: null
+    historico: []
+  caio-fixo_f000420-c0:
+    status: pendente
+    motivo: null
+    nota: null
+    revisor: null
+    data: null
+    correcao: null
+    historico: []
+  caio-fixo_f000435-c0:
+    status: pendente
+    motivo: null
+    nota: null
+    revisor: null
+    data: null
+    correcao: null
+    historico: []
+  caio-fixo_f000450-c0:
+    status: pendente
+    motivo: null
+    nota: null
+    revisor: null
+    data: null
+    correcao: null
+    historico: []
+  caio-fixo_f000465-c0:
+    status: pendente
+    motivo: null
+    nota: null
+    revisor: null
+    data: null
+    correcao: null
+    historico: []
+  caio-fixo_f000480-c0:
+    status: pendente
+    motivo: null
+    nota: null
+    revisor: null
+    data: null
+    correcao: null
+    historico: []
+  caio-fixo_f000495-c0:
+    status: pendente
+    motivo: null
+    nota: null
+    revisor: null
+    data: null
+    correcao: null
+    historico: []
+  caio-fixo_f000510-c0:
+    status: pendente
+    motivo: null
+    nota: null
+    revisor: null
+    data: null
+    correcao: null
+    historico: []
+  caio-fixo_f000525-c0:
+    status: pendente
+    motivo: null
+    nota: null
+    revisor: null
+    data: null
+    correcao: null
+    historico: []
+  caio-fixo_f000540-c0:
+    status: pendente
+    motivo: null
+    nota: null
+    revisor: null
+    data: null
+    correcao: null
+    historico: []
+  caio-fixo_f000555-c0:
+    status: pendente
+    motivo: null
+    nota: null
+    revisor: null
+    data: null
+    correcao: null
+    historico: []
+  caio-fixo_f000570-c0:
+    status: pendente
+    motivo: null
+    nota: null
+    revisor: null
+    data: null
+    correcao: null
+    historico: []
+  caio-fixo_f000585-c0:
+    status: pendente
+    motivo: null
+    nota: null
+    revisor: null
+    data: null
+    correcao: null
+    historico: []
+  caio-fixo_f000600-c0:
+    status: pendente
+    motivo: null
+    nota: null
+    revisor: null
+    data: null
+    correcao: null
+    historico: []
+  caio-fixo_f000615-c0:
+    status: pendente
+    motivo: null
+    nota: null
+    revisor: null
+    data: null
+    correcao: null
+    historico: []
+  caio-fixo_f000630-c0:
+    status: pendente
+    motivo: null
+    nota: null
+    revisor: null
+    data: null
+    correcao: null
+    historico: []
+  caio-fixo_f000645-c0:
+    status: pendente
+    motivo: null
+    nota: null
+    revisor: null
+    data: null
+    correcao: null
+    historico: []
+  caio-fixo_f000660-c0:
+    status: pendente
+    motivo: null
+    nota: null
+    revisor: null
+    data: null
+    correcao: null
+    historico: []
+  caio-fixo_f000675-c0:
+    status: pendente
+    motivo: null
+    nota: null
+    revisor: null
+    data: null
+    correcao: null
+    historico: []
+  caio-fixo_f000690-c0:
+    status: pendente
+    motivo: null
+    nota: null
+    revisor: null
+    data: null
+    correcao: null
+    historico: []
+  caio-fixo_f000705-c0:
+    status: pendente
+    motivo: null
+    nota: null
+    revisor: null
+    data: null
+    correcao: null
+    historico: []
+  caio-fixo_f000720-c0:
+    status: pendente
+    motivo: null
+    nota: null
+    revisor: null
+    data: null
+    correcao: null
+    historico: []
+  caio-fixo_f000735-c0:
+    status: pendente
+    motivo: null
+    nota: null
+    revisor: null
+    data: null
+    correcao: null
+    historico: []
+  caio-fixo_f000750-c0:
+    status: pendente
+    motivo: null
+    nota: null
+    revisor: null
+    data: null
+    correcao: null
+    historico: []
+  caio-fixo_f000765-c0:
+    status: pendente
+    motivo: null
+    nota: null
+    revisor: null
+    data: null
+    correcao: null
+    historico: []
+  caio-fixo_f000780-c0:
+    status: pendente
+    motivo: null
+    nota: null
+    revisor: null
+    data: null
+    correcao: null
+    historico: []
+  caio-fixo_f000795-c0:
+    status: pendente
+    motivo: null
+    nota: null
+    revisor: null
+    data: null
+    correcao: null
+    historico: []
+  caio-fixo_f000810-c0:
+    status: pendente
+    motivo: null
+    nota: null
+    revisor: null
+    data: null
+    correcao: null
+    historico: []
+  caio-fixo_f000825-c0:
+    status: pendente
+    motivo: null
+    nota: null
+    revisor: null
+    data: null
+    correcao: null
+    historico: []
+  caio-fixo_f000840-c0:
+    status: pendente
+    motivo: null
+    nota: null
+    revisor: null
+    data: null
+    correcao: null
+    historico: []
+  caio-fixo_f000855-c0:
+    status: pendente
+    motivo: null
+    nota: null
+    revisor: null
+    data: null
+    correcao: null
+    historico: []
+  caio-fixo_f000870-c0:
+    status: pendente
+    motivo: null
+    nota: null
+    revisor: null
+    data: null
+    correcao: null
+    historico: []
+  caio-fixo_f000885-c0:
+    status: pendente
+    motivo: null
+    nota: null
+    revisor: null
+    data: null
+    correcao: null
+    historico: []
+  caio-fixo_f000900-c0:
+    status: pendente
+    motivo: null
+    nota: null
+    revisor: null
+    data: null
+    correcao: null
+    historico: []
+  caio-fixo_f000915-c0:
+    status: pendente
+    motivo: null
+    nota: null
+    revisor: null
+    data: null
+    correcao: null
+    historico: []
+  caio-fixo_f000930-c0:
+    status: pendente
+    motivo: null
+    nota: null
+    revisor: null
+    data: null
+    correcao: null
+    historico: []
+  caio-fixo_f000945-c0:
+    status: pendente
+    motivo: null
+    nota: null
+    revisor: null
+    data: null
+    correcao: null
+    historico: []

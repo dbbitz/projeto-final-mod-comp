@@ -58,7 +58,7 @@
       "type": "array",
       "items": {
         "type": "object", "required": ["quadro", "motivo"],
-        "properties": {"quadro": {"type": "string"}, "motivo": {"enum": ["sem_deteccao"]}}
+        "properties": {"quadro": {"type": "string"}, "motivo": {"enum": ["sem_deteccao", "objeto_perdido", "mascara_vazia"]}}
       }
     }
   }

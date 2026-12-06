@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Resumo da série temporal (spec 004, data-model: Resumo)",
+  "type": "object",
+  "required": ["execucao", "original", "n_quadros", "intervalo_nominal_s", "cobertura_temporal", "n_com_mascara",
+               "lacunas", "n_quebras", "n_trechos", "n_deslocamentos", "n_deslocamentos_sem_truncada", "iou_minimo",
+               "modulo_px_aparente", "modulo_px_s_aparente", "direcao", "darea_relativa", "dorientacao_abs_graus",
+               "limitacoes"],
+  "$defs": {
+    "quartis": {"type": ["object", "null"], "required": ["n", "mediana", "q1", "q3"]}
+  },
+  "properties": {
+    "execucao": {"type": "string"},
+    "original": {"type": "string"},
+    "n_quadros": {"type": "integer", "minimum": 0},
+    "intervalo_nominal_s": {"type": "number", "minimum": 0},
+    "cobertura_temporal": {"type": "number", "minimum": 0, "maximum": 1},
+    "n_com_mascara": {"type": "integer", "minimum": 0},
+    "lacunas": {"type": "array", "items": {"type": "object",
+                "required": ["inicio", "fim", "n_quadros", "duracao_s", "motivos"]}},
+    "n_quebras": {"type": "integer", "minimum": 0},
+    "n_trechos": {"type": "integer", "minimum": 0},
+    "n_deslocamentos": {"type": "integer", "minimum": 0},
+    "n_deslocamentos_sem_truncada": {"type": "integer", "minimum": 0},
+    "iou_minimo": {"type": "number"},
+    "iou_consecutivos": {"$ref": "#/$defs/quartis"},
+    "modulo_px_aparente": {"$ref": "#/$defs/quartis"},
+    "modulo_px_aparente_sem_truncada": {"$ref": "#/$defs/quartis"},
+    "modulo_px_s_aparente": {"$ref": "#/$defs/quartis"},
+    "direcao": {"type": ["object", "null"]},
+    "darea_relativa": {"$ref": "#/$defs/quartis"},
+    "dorientacao_abs_graus": {"$ref": "#/$defs/quartis"},
+    "limitacoes": {"type": "array", "items": {"type": "string"}, "minItems": 1}
+  }
+}
