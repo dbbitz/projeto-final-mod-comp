@@ -29,12 +29,14 @@ _DESPACHO = {
     "sam": ("plumas.segmentacao.cli", "cli_sam"),
     # etapa 004: só "temporal propagar" importa o PyTorch
     "temporal": ("plumas.temporal.cli", "cli_temporal"),
+    # etapa 005: ERA5 (netCDF4 e cdsapi importados só quando usados)
+    "era5": ("plumas.era5.cli", "cli_era5"),
 }
 
 
 def montar_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(
-        prog="plumas", description="Dados, divisão, detector e segmentação do projeto de plumas (etapas 001–004)."
+        prog="plumas", description="Dados, divisão, detector e segmentação do projeto de plumas (etapas 001–005)."
     )
     p.add_argument("--raiz", help="raiz do repositório (padrão: diretório atual ou $PLUMAS_RAIZ)")
     p.add_argument("--config", help="arquivo de configuração (padrão: configs/dados.yaml)")
@@ -171,7 +173,23 @@ def montar_parser() -> argparse.ArgumentParser:
     a = ss.add_parser("figuras", help="trajetória do centroide e séries no tempo")
     a.add_argument("--execucao", required=True)
 
-    s = sub.add_parser("relatorio", help="relatórios de resultados (specs 002 a 004)")
+    s = sub.add_parser("era5", help="pedido, download, contexto meteorológico e P4 (spec 005)")
+    ss = s.add_subparsers(dest="acao", required=True)
+    a = ss.add_parser("pedido", help="monta o pedido ao ERA5 a partir da ficha do original")
+    a.add_argument("--original", required=True)
+    a = ss.add_parser("baixar", help="baixa pelo CDS (exige ~/.cdsapirc; veja docs/ERA5_CDS.md)")
+    a.add_argument("--pedido", required=True)
+    a = ss.add_parser("registrar", help="registra um arquivo ERA5 obtido por outro meio")
+    a.add_argument("--pedido", required=True)
+    a.add_argument("--arquivo", required=True)
+    a = ss.add_parser("contexto", help="vento e temperatura no local e no instante do vídeo")
+    a.add_argument("--pedido", required=True)
+    a = ss.add_parser("p4", help="compatibilidade de direções ou estado 'não testável'")
+    a.add_argument("--original", required=True)
+    a.add_argument("--execucao", help="série temporal da etapa 004 (só se a P4 for testável)")
+    a.add_argument("--pedido", help="padrão: o pedido mais recente do original")
+
+    s = sub.add_parser("relatorio", help="relatórios de resultados (specs 002 a 005)")
     ss = s.add_subparsers(dest="acao", required=True)
     a = ss.add_parser("p1", help="relatório da P1 a partir das avaliações registradas")
     a.add_argument("--consultas", nargs="*", default=[], metavar="VERSAO:N")
@@ -179,6 +197,8 @@ def montar_parser() -> argparse.ArgumentParser:
     a.add_argument("--consulta", type=int, help="padrão: a mais recente")
     a = ss.add_parser("p3", help="relatório da P3 a partir da série temporal")
     a.add_argument("--execucao", help="padrão: a execução de propagação mais recente com série")
+    a = ss.add_parser("p4", help="relatório do ERA5 (contexto) e da P4")
+    a.add_argument("--pedido", help="padrão: o pedido mais recente")
     return p
 
 

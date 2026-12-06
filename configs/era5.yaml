@@ -1,0 +1,27 @@
+# Integração com o ERA5 (spec 005; research R1–R9). Os limiares da P4 foram fixados em 2026-12-06,
+# antes de qualquer comparação com dados reais (FR-016); mudá-los exige nova versão com justificativa.
+produto:
+  nome: reanalysis-era5-single-levels
+  product_type: reanalysis
+  doi: 10.24381/cds.adbb2d47
+  licenca: CC-BY 4.0
+  citacao: "Hersbach, H. et al. (2020). The ERA5 global reanalysis. Q. J. R. Meteorol. Soc. 146(730): 1999–2049. doi:10.1002/qj.3803"
+  atribuicao: "Contém informação modificada do Copernicus Climate Change Service (2026). Hersbach, H. et al. (2023): ERA5 hourly data on single levels from 1940 to present. Copernicus Climate Change Service (C3S) Climate Data Store (CDS), doi:10.24381/cds.adbb2d47."
+variaveis:
+  10m_u_component_of_wind: {curto: u10, unidade: "m s-1"}
+  10m_v_component_of_wind: {curto: v10, unidade: "m s-1"}
+  100m_u_component_of_wind: {curto: u100, unidade: "m s-1"}
+  100m_v_component_of_wind: {curto: v100, unidade: "m s-1"}
+  2m_temperature: {curto: t2m, unidade: K}
+  geopotential: {curto: z, unidade: "m2 s-2"}
+grade_graus: 0.25
+area_margem_graus: 0.5
+janela_horas: 3
+formato: netcdf
+limite_versionar_mb: 5
+p4:
+  nivel_vento: 100m
+  limiar_graus: 45
+  dx_minimo_px: 1
+  calmaria_m_s: 0.5
+  fixado_em: "2026-12-06"

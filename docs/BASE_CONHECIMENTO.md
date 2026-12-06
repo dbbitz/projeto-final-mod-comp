@@ -232,6 +232,14 @@ mapa de erros colorido (acerto / vazamento / perdido).
   `dir = atan2(−u, −v)` em graus, módulo 360 (forma usada no notebook oficial do
   [ERA-Explorer](https://era-explorer.climate.copernicus.eu/notebooks/content/wind/wind_annual_climatology.html)).
   Para comparar com o deslocamento da pluma, usar o vetor "para onde vai" `(u, v)`, não `dir`.
+- **Acesso pelo CDS** (conferido em 2026-12-06 em [How to API](https://cds.climate.copernicus.eu/how-to-api)):
+  - `~/.cdsapirc` com duas linhas, `url: https://cds.climate.copernicus.eu/api` e
+    `key: <PERSONAL-ACCESS-TOKEN>`; a chave é só o *token*, sem `UID:`;
+  - cliente `cdsapi` ≥ 0.7.7;
+  - a licença do conjunto (CC-BY 4.0) precisa ser aceita à mão no fim do formulário de download.
+
+  O passo a passo do projeto está em `docs/ERA5_CDS.md`. A etapa 005 usa os níveis únicos `u10`,
+  `v10`, `u100`, `v100`, `t2m` e o geopotencial da superfície (relevo do modelo = `z / 9,80665`).
 - **Aviso do próprio catálogo**: o vento de 10 m do modelo difere de observações locais porque
   relevo e edificações são representados só em média → escala de grade (Princípio VII).
 
