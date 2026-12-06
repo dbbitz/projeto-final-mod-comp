@@ -1,0 +1,48 @@
+{
+ "execucao": "prop-caio-fixo-2d216917",
+ "convencoes": "Medidas aparentes, sem unidade física (Princípio III). Origem no canto superior esquerdo, x para a direita e y para baixo; o centro do pixel (coluna c, linha l) é (c + 0,5, l + 0,5). Largura e altura são as do retângulo alinhado aos eixos que envolve a máscara. A orientação é a do eixo principal pelos momentos centrais de segunda ordem, em graus no intervalo (−90°, 90°], medida a partir do eixo x; como y aponta para baixo, ângulo positivo gira no sentido horário na tela. (u, v) é reservado ao vento do ERA5 e não aparece aqui. A direção de Δc é a de tela: atan2(−Δy, Δx), 0° para a direita e 90° para cima. Δorientação é periódica de 180°.",
+ "serie.csv": {
+  "quadro": "id do quadro extraído",
+  "instante_s": "tempo relativo ao início do vídeo (s); sem UTC",
+  "pluma": "trecho contínuo da pluma acompanhada (p1, p2…); vazio em lacunas",
+  "area_px2_aparente": "área aparente: número de pixels da máscara (px²)",
+  "area_fracao_aparente": "área aparente ÷ área do quadro (fração)",
+  "largura_px_aparente": "largura aparente do retângulo envolvente (px)",
+  "altura_px_aparente": "altura aparente do retângulo envolvente (px)",
+  "largura_fracao_aparente": "largura aparente ÷ largura do quadro (fração)",
+  "altura_fracao_aparente": "altura aparente ÷ altura do quadro (fração)",
+  "razao_aspecto_aparente": "largura ÷ altura aparentes (adimensional)",
+  "centroide_x_px_aparente": "x do centroide aparente (px, origem à esquerda)",
+  "centroide_y_px_aparente": "y do centroide aparente (px, origem no topo, para baixo)",
+  "centroide_x_fracao_aparente": "x do centroide ÷ largura do quadro (fração)",
+  "centroide_y_fracao_aparente": "y do centroide ÷ altura do quadro (fração)",
+  "orientacao_graus_aparente": "orientação aparente do eixo principal, (−90°, 90°] a partir do eixo x (graus)",
+  "componentes": "número de componentes conexas (vizinhança 8)",
+  "truncada": "1 se a máscara toca a borda do quadro (área, altura e centroide subestimados)",
+  "pequena": "1 se o menor lado da caixa < limiar de pluma pequena",
+  "fundida": "1 se a caixa cobre plumas de mais de uma fonte",
+  "vazamento": "1 se a fração da máscara fora da caixa passa do limiar",
+  "lacuna": "motivo da lacuna (pendente, rejeitada, mascara_vazia, objeto_perdido) ou vazio"
+ },
+ "associacoes.csv": {
+  "quadro_a": "quadro t",
+  "quadro_b": "quadro t+1",
+  "iou_mascaras": "IoU das máscaras utilizáveis (fração)",
+  "distancia_centroides_px_aparente": "distância entre centroides (px aparente)",
+  "resultado": "associada, quebra (IoU abaixo do limiar) ou lacuna"
+ },
+ "deslocamentos.csv": {
+  "quadro_a": "quadro t",
+  "quadro_b": "quadro t+1",
+  "dt_s": "intervalo real entre os instantes (s)",
+  "dx_px_aparente": "Δx do centroide (px aparente; positivo para a direita)",
+  "dy_px_aparente": "Δy do centroide (px aparente; positivo para baixo)",
+  "modulo_px_aparente": "|Δc| (px aparente)",
+  "direcao_graus_tela": "direção de Δc na tela (graus; 0° direita, 90° cima, (−180°, 180°])",
+  "modulo_px_s_aparente": "|Δc| ÷ dt (px/s aparente)",
+  "darea_px2_aparente": "Δárea (px² aparente)",
+  "darea_relativa": "Δárea ÷ média das duas áreas (fração)",
+  "dorientacao_graus": "Δorientação periódica de 180°, em (−90°, 90°] (graus)",
+  "truncado": "1 se alguma das duas máscaras toca a borda da imagem"
+ }
+}

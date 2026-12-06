@@ -1,0 +1,106 @@
+{
+  "comando": "temporal_serie",
+  "argumentos": {
+    "raiz": null,
+    "config": null,
+    "comando": "temporal",
+    "acao": "serie",
+    "execucao": "prop-caio-fixo-2d216917",
+    "permitir_pendentes": false
+  },
+  "config": {
+    "extracao": {
+      "taxa_quadros": 2,
+      "formato": "png"
+    },
+    "quase_duplicatas": {
+      "algoritmo": "phash",
+      "hash_size": 8,
+      "limiar_hamming": 6,
+      "faixa_folha_contatos": [
+        4,
+        9
+      ]
+    },
+    "divisao": {
+      "semente": 42,
+      "proporcao_treino_validacao": [
+        0.8,
+        0.2
+      ]
+    },
+    "pluma_pequena": {
+      "entrada_detector_px": 640,
+      "menor_lado_px": 32,
+      "fracao_minima_p5": 0.2
+    },
+    "negativos_publicos": {
+      "fonte": "figlib",
+      "deslocamento_max_s": -600,
+      "espacamento_min_s": 300,
+      "por_sequencia": 5,
+      "sequencias": 10
+    },
+    "dfire": {
+      "repositorio": "https://github.com/gaia-solutions-on-demand/DFireDataset",
+      "url": "https://1drv.ms/u/c/c0bd25b6b048b01d/EbLgD7bES4FDvUN37Grxn8QBF5gIBBc7YV2qklF08GCiBw",
+      "licenca": "CC0-1.0",
+      "n_total": 1000,
+      "n_fumaca": 600,
+      "n_negativos": 400,
+      "semente": 42,
+      "excluir_prefixo": "PublicDataset",
+      "validacao": 0.2,
+      "classes": {
+        "smoke": 0,
+        "fire": 1
+      },
+      "caixas_readme": {
+        "smoke": 11865,
+        "fire": 14692
+      }
+    }
+  },
+  "semente": null,
+  "versoes": {
+    "python": "3.12.3",
+    "bibliotecas": {
+      "av": "19.0.2",
+      "ImageHash": "4.3.2",
+      "pillow": "13.0.0",
+      "numpy": "2.5.5",
+      "PyYAML": "6.0.4",
+      "jsonschema": "4.26.0",
+      "plumas": "0.1.0"
+    },
+    "git_commit": "da3b2f76c1d78ebd80f62e38418b0ec8e7271b04",
+    "git_sujo": true
+  },
+  "entradas": [],
+  "saidas": [
+    {
+      "caminho": "data/temporal/prop-caio-fixo-2d216917/serie.csv",
+      "sha256": "69e5f3f9061d060a760cf59bf933eea21bb87c967ec49bfdb6b20ebd9132a76e"
+    },
+    {
+      "caminho": "data/temporal/prop-caio-fixo-2d216917/associacoes.csv",
+      "sha256": "1c6dfec395109f00bdefd0b6a3d8ab5fdbda614431907ba74e147178f46f5888"
+    },
+    {
+      "caminho": "data/temporal/prop-caio-fixo-2d216917/deslocamentos.csv",
+      "sha256": "1f4c0423b0ce55d3d4d421ab647319e231d0bdc77ef4f3e6b83df6f04f2a0006"
+    },
+    {
+      "caminho": "data/temporal/prop-caio-fixo-2d216917/resumo.json",
+      "sha256": "971d14f98df2c96406eb757bed3b1b4c41733402e77fa36d5566672b161e78f4"
+    },
+    {
+      "caminho": "data/temporal/prop-caio-fixo-2d216917/dicionario.json",
+      "sha256": "2c6746468429242f2a7d0adba56970c0f9e79a7d360b9884502be8704f912b2b"
+    }
+  ],
+  "notas": [],
+  "inicio_utc": "2026-12-06T22:21:00.178386Z",
+  "fim_utc": "2026-12-06T22:21:00.211641Z",
+  "status": "ok"
+}

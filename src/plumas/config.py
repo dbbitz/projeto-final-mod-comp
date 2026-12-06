@@ -160,6 +160,15 @@ class Projeto:
     def avaliacoes_sam(self) -> Path:
         return self.caminho("experiments", "avaliacoes_sam")
 
+    # Etapa 004 (análise temporal)
+    @property
+    def temporal(self) -> Path:
+        return self.caminho("data", "temporal")
+
+    @property
+    def figuras_p3(self) -> Path:
+        return self.relatorios / "p3_figuras"
+
     def relativo(self, caminho: Path | str) -> str:
         """Caminho relativo à raiz, com ``/``, para gravar em metadados."""
         p = Path(caminho)
@@ -246,3 +255,20 @@ def validar_config_segmentacao(cfg: dict) -> None:
                       "não é escolhida pelo maior escore do segmentador)")
     if sel["cobertura_minima"] >= sel["cobertura_maxima"]:
         raise ErroUso("selecao.cobertura_minima deve ser menor que selecao.cobertura_maxima")
+
+
+CONFIG_TEMPORAL = Path("configs/temporal.yaml")
+
+
+def carregar_config_temporal(projeto: Projeto, caminho: Path | str | None = None) -> dict:
+    """Lê e valida ``configs/temporal.yaml`` (spec 004)."""
+    from . import schemas
+
+    caminho = Path(caminho) if caminho else projeto.raiz / CONFIG_TEMPORAL
+    if not caminho.exists():
+        raise ErroUso(f"configuração temporal não encontrada: {caminho}")
+    cfg = yaml.safe_load(caminho.read_text(encoding="utf-8")) or {}
+    problemas = schemas.erros("config_temporal", cfg)
+    if problemas:
+        raise ErroUso("configuração temporal inválida: " + "; ".join(problemas))
+    return cfg

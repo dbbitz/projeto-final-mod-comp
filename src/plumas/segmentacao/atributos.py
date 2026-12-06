@@ -152,13 +152,15 @@ def extrair(projeto: Projeto, execucao: str) -> dict:
                        **atributos_mascara(m), **{k: k in mk for k in ("truncada", "pequena", "fundida", "vazamento")},
                        "usos_permitidos": usos.get(p["original"], "")})
         com_linha.add(p["quadro"])
-    sem_deteccao = {lc["quadro"] for lc in prop["lacunas"]}
+    motivo_execucao = {lc["quadro"]: lc["motivo"] for lc in prop["lacunas"]}
     lacunas = []
     for q in reg["quadros"]:
         if q in com_linha:
             continue
         sts = status_por_quadro.get(q, [])
-        if q in sem_deteccao or not sts:
+        if q in motivo_execucao:
+            motivo = motivo_execucao[q]
+        elif not sts:
             motivo = "sem_deteccao"
         elif "pendente" in sts:
             motivo = "pendente"
@@ -186,6 +188,7 @@ def extrair(projeto: Projeto, execucao: str) -> dict:
                                  "pendente": "proposta ainda não revisada (ou corrigida sem máscara importada)",
                                  "rejeitada": "todas as propostas do quadro rejeitadas",
                                  "mascara_vazia": "máscara revisada sem nenhum pixel",
+                                 "objeto_perdido": "a propagação em vídeo não devolveu o objeto (spec 004)",
                                  "nao_anotado": "quadro do lote de referência sem anotação revisada (sem caixa para o SAM)"}}},
         ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     pendentes = sum(1 for p in prop["propostas"] if status_efetivo(rev[p["id"]]) == "pendente")

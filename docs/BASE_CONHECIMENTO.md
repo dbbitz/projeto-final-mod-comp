@@ -157,6 +157,16 @@ mapa de erros colorido (acerto / vazamento / perdido).
   (caixa, pontos ou máscara) em um quadro é propagado pelo vídeo, gerando máscaras consistentes no
   tempo. Candidato natural para §8, mas fumaça translúcida e sem borda pode quebrar a premissa de
   "objeto". Comparar com SAM por quadro + caixas do YOLO.
+  - **Checkpoint da etapa 004** (baixado em 2026-12-06): `sam2.1_hiera_tiny.pt`, SAM 2.1 *tiny*,
+    156 MB, licença Apache-2.0. Fonte:
+    `https://dl.fbaipublicfiles.com/segment_anything_2/092824/sam2.1_hiera_tiny.pt`; SHA-256
+    `7402e0d864fa82708a20fbd15bc84245c2f26dff0eb43a4b5b93452deb34be69`.
+  - **Adaptador** (`src/plumas/segmentacao/propagacao.py`): o `SAM2VideoPredictor` do Ultralytics
+    8.4.228 roda sobre os PNG extraídos com um *dataset* mínimo (`mode="video"`, `frames`, `frame`) e
+    `batch = ([caminho], [bgr], [""])`. O modelo é montado com `build_sam2_t`, e o nome do arquivo
+    precisa conter `sam2.1`. CPU: ~2,7 s por quadro e pico de 1,3 GB. O escore devolvido é binário.
+  - **Resultado no `caio-fixo`** (etapa 004): a máscara acompanha a coluna escura nos 64 quadros, sem
+    perder o objeto. Concorda com o SAM ViT-B por quadro (IoU 0,92 e 0,95 em f0 e f15).
 - **"Promptable Fire Segmentation: Unleashing SAM2's..." (2025).**
   [arXiv:2510.21782](https://arxiv.org/abs/2510.21782). Caixas como prompt para SAM 2 em vídeo de
   fogo (chamas, não fumaça). Modelo de pipeline YOLO → SAM 2. *Status: resumo pela busca.*

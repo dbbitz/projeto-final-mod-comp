@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Configuração da análise temporal (spec 004, contracts/formatos.md)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["modelo", "pos_processamento", "alertas", "associacao", "threads"],
+  "properties": {
+    "modelo": {
+      "type": "object", "additionalProperties": false,
+      "required": ["nome", "arquitetura", "url", "licenca", "sha256", "imgsz"],
+      "properties": {
+        "nome": {"type": "string", "pattern": "sam2\\.1"},
+        "arquitetura": {"enum": ["sam2.1_t", "sam2.1_s", "sam2.1_b", "sam2.1_l"]},
+        "url": {"type": "string"},
+        "licenca": {"type": "string"},
+        "sha256": {"type": ["string", "null"], "pattern": "^[0-9a-f]{64}$"},
+        "imgsz": {"type": "integer", "minimum": 256}
+      }
+    },
+    "pos_processamento": {
+      "type": "object", "required": ["fechamento_frac", "ilha_frac", "preencher_buracos"],
+      "properties": {"fechamento_frac": {"type": "number", "minimum": 0}, "ilha_frac": {"type": "number", "minimum": 0},
+                     "preencher_buracos": {"type": "boolean"}}
+    },
+    "alertas": {
+      "type": "object", "required": ["area_minima_px", "fora_maxima", "lado_pequeno_px"],
+      "properties": {"area_minima_px": {"type": "integer"}, "fora_maxima": {"type": "number"},
+                     "lado_pequeno_px": {"type": "integer"}}
+    },
+    "associacao": {
+      "type": "object", "additionalProperties": false, "required": ["iou_minimo"],
+      "properties": {"iou_minimo": {"type": "number", "exclusiveMinimum": 0, "maximum": 1}}
+    },
+    "threads": {"type": "integer", "minimum": 1}
+  }
+}
