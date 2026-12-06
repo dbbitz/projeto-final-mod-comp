@@ -1,0 +1,13 @@
+{
+  "divisao": 1,
+  "subconjunto": "validacao",
+  "pasta_envio": "data/derived/cvat/v1_validacao",
+  "n_quadros": 1,
+  "quadros": [
+    {
+      "quadro": "navio_f000000",
+      "subconjunto": "validacao",
+      "tipo": "original"
+    }
+  ]
+}
