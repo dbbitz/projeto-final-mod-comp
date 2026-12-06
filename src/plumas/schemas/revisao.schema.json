@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Revisão das propostas de máscara (spec 003, FR-011)",
+  "type": "object",
+  "required": ["execucao", "propostas"],
+  "properties": {
+    "execucao": {"type": "string"},
+    "propostas": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["status"],
+        "properties": {
+          "status": {"enum": ["pendente", "aceita", "corrigida", "rejeitada"]},
+          "motivo": {"enum": [null, "nao_e_pluma", "mascara_inutilizavel", "outro"]},
+          "nota": {"type": ["string", "null"]},
+          "revisor": {"type": ["string", "null"]},
+          "data": {"type": ["string", "null"]},
+          "correcao": {
+            "anyOf": [{"type": "null"},
+                      {"type": "object", "required": ["arquivo", "sha256"]}]
+          },
+          "historico": {"type": "array"}
+        }
+      }
+    }
+  }
+}

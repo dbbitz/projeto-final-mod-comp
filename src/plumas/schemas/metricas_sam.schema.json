@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Métricas de uma consulta da avaliação da P2 (spec 003, FR-021)",
+  "type": "object",
+  "required": ["consulta", "data", "fixado_em", "funcao", "por_fonte", "teto_anotadores", "revisao", "sem_referencia", "estabilidade_area", "avisos"],
+  "$defs": {
+    "metrica": {
+      "type": "object", "required": ["valor"],
+      "properties": {"valor": {"type": ["number", "null"]}, "ic95": {"type": ["array", "null"]}}
+    },
+    "fonte": {
+      "type": "object", "required": ["execucao", "n_quadros", "perdidas", "iou", "precisao", "revocacao", "por_quadro"],
+      "properties": {
+        "execucao": {"type": "string"},
+        "n_quadros": {"type": "integer", "minimum": 0},
+        "perdidas": {"type": "array", "items": {"type": "string"}},
+        "iou": {"$ref": "#/$defs/metrica"},
+        "precisao": {"$ref": "#/$defs/metrica"},
+        "revocacao": {"$ref": "#/$defs/metrica"},
+        "por_quadro": {"type": "object"}
+      }
+    }
+  },
+  "properties": {
+    "consulta": {"type": ["integer", "null"]},
+    "data": {"type": "string"},
+    "fixado_em": {"type": ["string", "null"]},
+    "funcao": {"enum": ["ajuste", "avaliacao"]},
+    "por_fonte": {
+      "type": "object",
+      "properties": {"referencia": {"$ref": "#/$defs/fonte"}, "detector": {"$ref": "#/$defs/fonte"}},
+      "required": ["referencia"]
+    },
+    "teto_anotadores": {"type": ["object", "null"]},
+    "revisao": {"type": "object"},
+    "sem_referencia": {"type": "object"},
+    "estabilidade_area": {"type": "object"},
+    "avisos": {"type": "array", "items": {"type": "string"}}
+  }
+}

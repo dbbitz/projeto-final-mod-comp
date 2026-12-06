@@ -36,11 +36,14 @@ class IntegridadeViolada(ErroPlumas):
 
     codigo_saida = 3
 
-    def __init__(self, caminho: Path, esperado: str, obtido: str):
-        super().__init__(
-            f"integridade violada em {caminho}: esperado {esperado}, obtido {obtido}"
-        )
-        self.caminho = Path(caminho)
+    def __init__(self, caminho: Path | str, esperado: str | None = None, obtido: str | None = None):
+        """``IntegridadeViolada(caminho, esperado, obtido)`` ou ``IntegridadeViolada(mensagem)``."""
+        if esperado is None and obtido is None:
+            super().__init__(str(caminho))
+            self.caminho = None
+        else:
+            super().__init__(f"integridade violada em {caminho}: esperado {esperado}, obtido {obtido}")
+            self.caminho = Path(caminho)
         self.esperado = esperado
         self.obtido = obtido
 

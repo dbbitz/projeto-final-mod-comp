@@ -25,12 +25,14 @@ _DESPACHO = {
     "dfire": ("plumas.dfire", "cli_dfire"),
     "detector": ("plumas.detector.cli", "cli_detector"),
     "relatorio": ("plumas.relatorio", "cli_relatorio"),
+    # etapa 003: "sam" importa o PyTorch só quando chamado
+    "sam": ("plumas.segmentacao.cli", "cli_sam"),
 }
 
 
 def montar_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(
-        prog="plumas", description="Dados, divisão e detector do projeto de plumas (etapas 001 e 002)."
+        prog="plumas", description="Dados, divisão, detector e segmentação do projeto de plumas (etapas 001–003)."
     )
     p.add_argument("--raiz", help="raiz do repositório (padrão: diretório atual ou $PLUMAS_RAIZ)")
     p.add_argument("--config", help="arquivo de configuração (padrão: configs/dados.yaml)")
@@ -112,10 +114,46 @@ def montar_parser() -> argparse.ArgumentParser:
     a = ss.add_parser("prever")
     a.add_argument("--versao", required=True)
 
-    s = sub.add_parser("relatorio", help="relatórios de resultados (spec 002)")
+    s = sub.add_parser("sam", help="segmentação com SAM, revisão, atributos e avaliação da P2 (spec 003)")
+    ss = s.add_subparsers(dest="acao", required=True)
+    a = ss.add_parser("baixar", help="baixa o checkpoint (confere espaço e SHA-256)")
+    a.add_argument("--arquivo", help="checkpoint já baixado")
+    a = ss.add_parser("segmentar", help="gera as propostas de máscara a partir das caixas")
+    a.add_argument("--detector", metavar="VERSAO", help="versão de pesos com previsões (spec 002)")
+    a.add_argument("--referencia", metavar="LOTE", help="lote de anotação com caixas de referência")
+    a.add_argument("--originais", nargs="*", help="restringe a estes originais")
+    a = ss.add_parser("figuras", help="figuras de revisão e folhas de contatos")
+    a.add_argument("--execucao", required=True)
+    a.add_argument("--so-pendentes", action="store_true")
+    a = ss.add_parser("revisar", help="aplica revisao.yaml (status, histórico) e mostra o resumo")
+    a.add_argument("--execucao", required=True)
+    a.add_argument("--revisor", required=True)
+    a = ss.add_parser("exportar-cvat", help="exporta propostas para correção no CVAT")
+    a.add_argument("--execucao", required=True)
+    a.add_argument("--status", default="corrigida", choices=["corrigida", "pendente", "aceita", "todas"])
+    a = ss.add_parser("importar-correcoes", help="importa máscaras corrigidas no CVAT")
+    a.add_argument("--execucao", required=True)
+    a.add_argument("--zip", required=True)
+    a.add_argument("--revisor", required=True)
+    a = ss.add_parser("importar-referencias", help="sorteia ou importa máscaras de referência")
+    a.add_argument("--sortear", action="store_true")
+    a.add_argument("--zip")
+    a.add_argument("--lote")
+    a.add_argument("--funcao", choices=["ajuste", "avaliacao", "dupla"])
+    a.add_argument("--anotador")
+    a = ss.add_parser("atributos", help="atributos aparentes das máscaras revisadas")
+    a.add_argument("--execucao", required=True)
+    a = ss.add_parser("avaliar", help="avaliação da P2 (ajuste ou consulta numerada)")
+    a.add_argument("--referencia", required=True, metavar="EXECUCAO", help="execução com caixas de referência")
+    a.add_argument("--detector", metavar="EXECUCAO", help="execução com caixas do detector")
+    a.add_argument("--ajuste", action="store_true", help="avalia no subconjunto de ajuste, sem consulta numerada")
+
+    s = sub.add_parser("relatorio", help="relatórios de resultados (specs 002 e 003)")
     ss = s.add_subparsers(dest="acao", required=True)
     a = ss.add_parser("p1", help="relatório da P1 a partir das avaliações registradas")
     a.add_argument("--consultas", nargs="*", default=[], metavar="VERSAO:N")
+    a = ss.add_parser("p2", help="relatório da P2 a partir das consultas da segmentação")
+    a.add_argument("--consulta", type=int, help="padrão: a mais recente")
     return p
 
 

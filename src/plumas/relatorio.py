@@ -156,7 +156,88 @@ def gerar(projeto: Projeto, consultas: dict[str, int] | None = None) -> tuple[Pa
     return caminho, {"configuracoes": {c: r["metricas"] for c, r in res.items()}, "comparacao": comp}
 
 
+# ---------------------------------------------------------------- P2 (spec 003)
+
+def consultas_p2(projeto: Projeto) -> list[tuple[Path, dict]]:
+    saida = []
+    for p in sorted(projeto.avaliacoes_sam.glob("*/consulta-*/metricas.json")):
+        saida.append((p, json.loads(p.read_text(encoding="utf-8"))))
+    return sorted(saida, key=lambda x: x[1]["data"])
+
+
+def _ic_p2(m: dict) -> str:
+    ic = m.get("ic95")
+    return f"{_f(m['valor'])} ({_f(ic[0])}–{_f(ic[1])})" if ic else _f(m["valor"])
+
+
+def markdown_p2(met: dict, caminho_met: str, todas: list[tuple[str, dict]]) -> str:
+    ln = [f"# Relatório da P2: segmentação com SAM ({date.today().isoformat()})", "",
+          "Gerado por `plumas relatorio p2`. A P2 pergunta se a segmentação com SAM, usando as caixas como "
+          "prompt, representa de forma consistente a forma visível da pluma. Medidas aparentes (pixels ou "
+          "fração da imagem); pixels `incerto` das referências ficam fora das métricas.", "",
+          f"Consulta {met['consulta']} à avaliação (`{caminho_met}`), critério fixado em {met['fixado_em']}.", "",
+          "## Métricas com referência (máscaras automáticas, antes da revisão)", "",
+          "| Caixas usadas como prompt | Execução | Quadros | Perdidas | IoU | Precisão | Revocação |",
+          "|---|---|---|---|---|---|---|"]
+    nomes = {"referencia": "referência (só o segmentador)", "detector": "detector (pipeline)"}
+    for fonte, m in met["por_fonte"].items():
+        ln.append(f"| {nomes.get(fonte, fonte)} | `{m['execucao']}` | {m['n_quadros']} | {len(m['perdidas'])} | "
+                  f"{_ic_p2(m['iou'])} | {_ic_p2(m['precisao'])} | {_ic_p2(m['revocacao'])} |")
+    ln += ["", "Na coluna do detector, um quadro com pluma de referência e sem caixa conta como máscara vazia (IoU 0)."]
+    t = met.get("teto_anotadores")
+    ln += ["", "## Teto entre anotadores", ""]
+    if t:
+        ln.append(f"IoU entre {' e '.join(t['anotadores'])} em {t['n_quadros']} quadros: média {_f(t['iou']['valor'])} "
+                  f"(mín. {_f(t['iou']['min'])}, máx. {_f(t['iou']['max'])}). Um IoU do segmentador perto desse "
+                  "valor está no limite da concordância humana.")
+    else:
+        ln.append("Não medido (sem a anotação em dobro).")
+    r = met["revisao"]
+    ln += ["", "## Revisão das máscaras", "", "| Status | Propostas | Proporção |", "|---|---|---|"]
+    for st, n in r["contagens"].items():
+        ln.append(f"| {st} | {n} | {_f(r['proporcoes'][st])} |")
+    ln += ["", "## Métricas sem referência, por status", "",
+           "| Status | n | Componentes (média) | Fração fora da caixa | Fração da imagem |", "|---|---|---|---|---|"]
+    for st, m in met["sem_referencia"].items():
+        ln.append(f"| {st} | {m['n']} | {_f(m['componentes_media'])} | {_f(m['fracao_fora_media'])} | "
+                  f"{_f(m['fracao_imagem_media'])} |")
+    ln += ["", "## Estabilidade da área aparente entre quadros consecutivos", "",
+           "Variação relativa |A₂ − A₁| ÷ média, por original.", "",
+           "| Original | Câmera | Pares | Mediana | Q1 | Q3 |", "|---|---|---|---|---|---|"]
+    for orig, e in met["estabilidade_area"].items():
+        ln.append(f"| {orig} | {e['camera']} | {e['n_pares']} | {_f(e['mediana'])} | {_f(e['q1'])} | {_f(e['q3'])} |")
+    ln += ["", "Com câmera móvel, a variação mistura o movimento da câmera com a da pluma.", "",
+           "## Limitações (Princípio VII)", ""] + [f"- {a}" for a in met["avisos"]]
+    ln += ["", "## Consultas à avaliação registradas", ""]
+    ln += [f"- `{c}`: consulta {m['consulta']} em {m['data']}" for c, m in todas]
+    ln += ["", "## Atribuições", "", "- Segmentador: SAM ViT-B, Kirillov et al. (2023), checkpoint oficial (Apache-2.0), "
+           "executado pelo Ultralytics (AGPL-3.0).", ""]
+    return "\n".join(ln)
+
+
+def gerar_p2(projeto: Projeto, consulta: int | None = None) -> tuple[Path, dict]:
+    todas = consultas_p2(projeto)
+    escolhidas = [x for x in todas if consulta is None or x[1]["consulta"] == consulta]
+    if not escolhidas:
+        raise ErroValidacao("nenhuma consulta à avaliação da P2 registrada" if consulta is None
+                            else f"consulta {consulta} da P2 não existe")
+    caminho_met, met = escolhidas[-1]
+    projeto.relatorios.mkdir(parents=True, exist_ok=True)
+    caminho = projeto.relatorios / f"p2_{date.today().strftime('%Y%m%d')}.md"
+    caminho.write_text(markdown_p2(met, projeto.relativo(caminho_met),
+                                   [(projeto.relativo(p), m) for p, m in todas]), encoding="utf-8")
+    return caminho, met
+
+
 def cli_relatorio(projeto: Projeto, args) -> int:
+    if args.acao == "p2":
+        with registrar_execucao(projeto, "relatorio_p2", vars(args)) as reg:
+            caminho, met = gerar_p2(projeto, args.consulta)
+            reg.adicionar_saida(caminho)
+        print(f"relatório P2: {projeto.relativo(caminho)} (consulta {met['consulta']})")
+        for fonte, m in met["por_fonte"].items():
+            print(f"  caixas {fonte}: IoU médio {_f(m['iou']['valor'])}")
+        return 0
     consultas = {}
     for c in args.consultas:
         versao, _, n = c.rpartition(":")
