@@ -1,0 +1,32 @@
+{
+ "pedido": "fogos-arena-d9fc4fd6",
+ "arquivo": "data/raw/era5/fogos-arena-d9fc4fd6.nc",
+ "sha256": "9d5012e6bc7d0cfd4e56ba9ebf5100a29a5636fc778438d42bb0d2d67ccef7ac",
+ "tamanho": 77551,
+ "obtido_por": "cds",
+ "obtido_em": "2026-12-06T23:35:29.538833Z",
+ "servico": "cds.climate.copernicus.eu",
+ "versionado": true,
+ "conferencia": {
+  "ok": true,
+  "variaveis": [
+   "t2m",
+   "u10",
+   "u100",
+   "v10",
+   "v100",
+   "z"
+  ],
+  "horas": 16,
+  "area": [
+   -23.0,
+   -47.0,
+   -24.25,
+   -45.75
+  ],
+  "expver": [
+   "0001"
+  ],
+  "problemas": []
+ }
+}

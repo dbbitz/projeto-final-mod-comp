@@ -1,0 +1,40 @@
+{
+ "pedido": "fogos-arena-d9fc4fd6",
+ "produto": {
+  "nome": "reanalysis-era5-single-levels",
+  "doi": "10.24381/cds.adbb2d47",
+  "licenca": "CC-BY 4.0"
+ },
+ "convencoes": "ERA5: u positivo = vento soprando para leste; v positivo = soprando para norte; o vetor (u, v) aponta para onde o vento vai. Direções em graus a partir do norte, no sentido horário, em [0, 360). As direções são calculadas depois de interpolar u e v; nunca se interpola a direção.",
+ "limitacoes": [
+  "escala de grade: o ERA5 tem resolução de ~31 km (distribuído em 0,25°); representa condições médias da célula, não o microambiente do local da câmera",
+  "nível do vento: 10 m e 100 m acima do relevo do modelo; a fumaça pode estar em outra altura",
+  "relevo e edificações representados só em média na célula; o local está a 791.8 m de altitude (ver dif_altitude_m)",
+  "horário: incerteza de ±60 s no início do vídeo; o efeito é medido nas pontas (início − incerteza e fim + incerteza)",
+  "o vento do ERA5 é uma grandeza distinta do deslocamento aparente na imagem e de qualquer trajetória de modelo físico; compatibilidade de direções é associação, não causalidade"
+ ],
+ "colunas": {
+  "instante_utc": "instante em UTC (ISO 8601)",
+  "tipo_instante": "hora (hora cheia da janela), video_meio, video_inicio_menos_incerteza ou video_fim_mais_incerteza",
+  "metodo_espacial": "mais_proxima (nó de menor distância de grande círculo) ou bilinear (4 nós vizinhos, pesos em lat/lon)",
+  "metodo_temporal": "hora_exata, mais_proxima (hora cheia mais próxima) ou linear (entre as horas vizinhas)",
+  "celulas": "nós da grade usados (lat/lon, graus), separados por ';'",
+  "pesos": "pesos da bilinear, na ordem de 'celulas'",
+  "distancia_km": "distância do local ao nó mais próximo (km, grande círculo)",
+  "u10_m_s": "componente u do vento a 10 m (m s⁻¹; positivo = para leste)",
+  "v10_m_s": "componente v do vento a 10 m (m s⁻¹; positivo = para norte)",
+  "u100_m_s": "componente u do vento a 100 m (m s⁻¹; positivo = para leste)",
+  "v100_m_s": "componente v do vento a 100 m (m s⁻¹; positivo = para norte)",
+  "vel10_m_s": "velocidade do vento a 10 m = √(u² + v²) (m s⁻¹)",
+  "vel100_m_s": "velocidade do vento a 100 m = √(u² + v²) (m s⁻¹)",
+  "dir_para10_graus": "direção para onde o vento a 10 m vai = atan2(u, v), 0° = norte, sentido horário (graus); vazia em calmaria",
+  "dir_de10_graus": "direção meteorológica (de onde vem) a 10 m = atan2(−u, −v) (graus); vazia em calmaria",
+  "dir_para100_graus": "direção para onde o vento a 100 m vai = atan2(u, v) (graus); vazia em calmaria",
+  "dir_de100_graus": "direção meteorológica (de onde vem) a 100 m = atan2(−u, −v) (graus); vazia em calmaria",
+  "t2m_k": "temperatura do ar a 2 m (K)",
+  "t2m_c": "temperatura do ar a 2 m (°C) = K − 273,15",
+  "relevo_modelo_m": "altitude do relevo do modelo = geopotencial da superfície ÷ 9,80665 (m)",
+  "dif_altitude_m": "altitude do local (ficha) − relevo do modelo (m)",
+  "lacuna": "motivo, se algum valor faltar no arquivo (nunca preenchido)"
+ }
+}
