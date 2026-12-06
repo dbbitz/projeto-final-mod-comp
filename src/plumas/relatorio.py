@@ -246,6 +246,10 @@ def _q(x: dict | None, casas: int = 3) -> str:
     return f"{fmt(x['mediana'])} [Q1 {fmt(x['q1'])}, Q3 {fmt(x['q3'])}] (n = {x['n']})"
 
 
+def _f1(v: float) -> str:
+    return f"{v:.1f}".replace(".", ",")
+
+
 def execucoes_com_serie(projeto: Projeto) -> list[str]:
     if not projeto.temporal.exists():
         return []
@@ -278,11 +282,11 @@ def markdown_p3(projeto: Projeto, execucao: str, r: dict, comp: dict | None, fig
           "Mediana [quartis] dos pares consecutivos associados.", "",
           "| Grandeza | Mediana [Q1, Q3] |", "|---|---|",
           f"| IoU entre máscaras consecutivas | {_q(r.get('iou_consecutivos'))} |",
-          f"| \|Δc\| (px aparente) | {_q(r['modulo_px_aparente'], 2)} |",
-          f"| \|Δc\| sem pares com máscara truncada (px aparente) | {_q(r.get('modulo_px_aparente_sem_truncada'), 2)} |",
-          f"| \|Δc\| ÷ Δt (px/s aparente) | {_q(r['modulo_px_s_aparente'], 2)} |",
+          f"| \\|Δc\\| (px aparente) | {_q(r['modulo_px_aparente'], 2)} |",
+          f"| \\|Δc\\| sem pares com máscara truncada (px aparente) | {_q(r.get('modulo_px_aparente_sem_truncada'), 2)} |",
+          f"| \\|Δc\\| ÷ Δt (px/s aparente) | {_q(r['modulo_px_s_aparente'], 2)} |",
           f"| Δárea relativa (fração) | {_q(r['darea_relativa'])} |",
-          f"| \|Δorientação\| (graus, periódica de 180°) | {_q(r['dorientacao_abs_graus'], 2)} |", ""]
+          f"| \\|Δorientação\\| (graus, periódica de 180°) | {_q(r['dorientacao_abs_graus'], 2)} |", ""]
     d = r.get("direcao")
     if d:
         L += [f"Direção média de Δc na tela (0° direita, 90° cima): {d['direcao_media_graus_tela']:.0f}°, "
@@ -291,7 +295,7 @@ def markdown_p3(projeto: Projeto, execucao: str, r: dict, comp: dict | None, fig
     tot = r.get("deslocamento_total_px_aparente")
     if tot:
         L += [f"Deslocamento do centroide entre o primeiro e o último quadro com máscara ({tot['de']} → {tot['ate']}): "
-              f"Δx = {tot['dx']:.1f} px, Δy = {tot['dy']:.1f} px (aparentes; y para baixo).".replace(".", ","), ""]
+              f"Δx = {_f1(tot['dx'])} px, Δy = {_f1(tot['dy'])} px (aparentes; y para baixo).", ""]
     L += ["## Concordância com a segmentação quadro a quadro", ""]
     if comp:
         L += [f"Comparação com `{comp['execucao_quadro_a_quadro']}` (SAM ViT-B com a caixa de referência). "

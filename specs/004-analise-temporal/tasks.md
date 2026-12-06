@@ -45,8 +45,8 @@ montado com `build_sam2_t(<caminho com "sam2.1">)` e passado a `setup_model`. Se
 ### Execução com os dados reais
 
 - [X] T012 [US1] Propagar a partir de `caio-fixo_f000000` (lote `treino-v1`), gerar as figuras e conferir o SC-007 (tempo e memória). **Resultado**: `prop-caio-fixo-2d216917`, 64 propostas, 0 lacunas, 2,9 min, pico de 1,3 GB
-- [ ] T013 [US1] **(humano)** Revisar as 64 propostas no `revisao.yaml` e registrar com `sam revisar`; extrair os atributos; conferir o SC-006
-- [ ] T014 [US1] Comparar com `ref-treino-v1-0f8081b0` (f0 e f15)
+- [X] T013 [US1] **(humano)** Revisar as 64 propostas no `revisao.yaml` e registrar com `sam revisar`; extrair os atributos; conferir o SC-006
+- [X] T014 [US1] Comparar com `ref-treino-v1-0f8081b0` (f0 e f15)
 
 **Checkpoint**: máscaras revisadas e atributos da sequência inteira.
 
@@ -61,7 +61,7 @@ montado com `build_sam2_t(<caminho com "sam2.1">)` e passado a `setup_model`. Se
 - [X] T016 [US2] Implementar `src/plumas/temporal/associacao.py` (IoU de máscaras e distância de centroides por par consecutivo; `associada`/`quebra`/`lacuna`)
 - [X] T017 [US2] Implementar `src/plumas/temporal/serie.py` (`montar_serie(projeto, execucao, permitir_pendentes=False)` → `serie.csv`, `associacoes.csv`, `deslocamentos.csv`, `resumo.json`, `dicionario.json`) e `schemas/serie_temporal.schema.json`; ligar `temporal serie`
 - [X] T018 [US2] Teste em `tests/unit/test_serie_temporal.py`: nenhuma coluna ou texto com `m/s`, ` m ` ou `(u, v)`; toda coluna de medida tem unidade aparente no dicionário (SC-005)
-- [ ] T019 [US2] Montar a série real da execução revisada no T013
+- [X] T019 [US2] Montar a série real da execução revisada no T013
 
 **Checkpoint**: P3 respondida em tabelas.
 
@@ -76,7 +76,7 @@ montado com `build_sam2_t(<caminho com "sam2.1">)` e passado a `setup_model`. Se
 - [X] T021 [US3] Implementar `src/plumas/temporal/figuras.py` (trajetória sobre o quadro de partida e séries de área, orientação e |Δc|, com Matplotlib em modo `Agg`) e ligar `temporal figuras`
 - [X] T022 [P] [US3] Teste em `tests/unit/test_relatorio.py`: `relatorio p3` com uma série sintética traz distribuições, cobertura, lacunas, comparação e todas as limitações do FR-013 (SC-008)
 - [X] T023 [US3] Implementar o relatório P3 em `src/plumas/relatorio.py` (`gerar_p3`)
-- [ ] T024 [US3] Gerar as figuras e o relatório P3 reais
+- [X] T024 [US3] Gerar as figuras e o relatório P3 reais
 
 **Checkpoint**: etapa 004 respondida.
 
@@ -84,9 +84,9 @@ montado com `build_sam2_t(<caminho com "sam2.1">)` e passado a `setup_model`. Se
 
 ## Phase 6: Polish
 
-- [ ] T025 Registrar em `docs/BASE_CONHECIMENTO.md` o SAM 2.1 *tiny* (link, data de acesso, SHA-256, licença Apache-2.0) e o adaptador sobre o Ultralytics
-- [ ] T026 Conferir o SC-002 com uma reexecução da propagação num clone limpo (mesmo id e mesmos SHA-256) e rodar `uv run pytest` completo, inclusive os lentos
-- [ ] T027 Registrar a conclusão da etapa 004 no `CLAUDE.md` (data, execução, resultado da P3 em uma linha, pendências) e atualizar a estrutura do repositório (`data/temporal/`, `src/plumas/temporal/`)
+- [X] T025 Registrar em `docs/BASE_CONHECIMENTO.md` o SAM 2.1 *tiny* (link, data de acesso, SHA-256, licença Apache-2.0) e o adaptador sobre o Ultralytics
+- [X] T026 Conferir o SC-002 com uma reexecução da propagação num clone limpo (mesmo id e mesmos SHA-256) e rodar `uv run pytest` completo, inclusive os lentos
+- [X] T027 Registrar a conclusão da etapa 004 no `CLAUDE.md` (data, execução, resultado da P3 em uma linha, pendências) e atualizar a estrutura do repositório (`data/temporal/`, `src/plumas/temporal/`)
 
 ## Dependencies & Execution Order
 

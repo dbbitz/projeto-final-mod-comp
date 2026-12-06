@@ -22,7 +22,7 @@ docs/
   templates/                      # modelos do Spec Kit (spec, plan, tasks)
 .claude/skills/                   # comandos /speckit-* do Spec Kit
 specs/001-dados/                  # spec, plano, pesquisa, modelo de dados e contratos da etapa 001
-specs/002-detector-yolo/, specs/003-segmentacao-sam/   # specs, planos e tarefas das etapas 002 e 003
+specs/002-detector-yolo/, specs/003-segmentacao-sam/, specs/004-analise-temporal/   # specs, planos e tarefas das etapas 002 a 004
 media/                            # vídeos e imagens de entrada (nunca alterados)
 docs/GUIA_ANOTACAO.md             # regras de anotação no CVAT (FR-018)
 src/plumas/                       # pacote e CLI `python -m plumas` (uv run python -m plumas --help)
@@ -43,6 +43,9 @@ data/annotations/mascaras/        # sorteio e lotes de máscaras de referência 
 data/atributos/<execucao>/        # atributos aparentes, lacunas e dicionário de colunas (versionado)
 data/derived/sam/                 # hipóteses, intermediárias e figuras do SAM (fora do git)
 experiments/avaliacoes_sam/<execucao>/  # consultas da P2 (métricas)
+src/plumas/temporal/               # associação, série temporal, comparação e figuras da P3 (spec 004)
+data/temporal/<execucao>/          # série, associações, deslocamentos, resumo e comparação (versionado)
+experiments/relatorios/p3_figuras/ # trajetória do centroide e séries no tempo
 tests/                            # pytest: unit/ e integration/
 CLAUDE.md                         # este arquivo: regras e registro do processo
 ```
@@ -108,6 +111,8 @@ Registrar aqui, em ordem cronológica, as etapas concluídas e as decisões toma
 | 2026-12-06 | P2 (consulta 1) | Consulta 1 na execução `ref-teste-v1-d522ee34` (caixas de referência; sem coluna do detector, que não detectou nada na P1). Relatório `experiments/relatorios/p2_20261206.md`: 4 de 4 propostas aceitas; 1,5 componente em média; 2,4 % da máscara fora da caixa; máscara ocupa 67 % da imagem; variação relativa da área entre quadros consecutivos com mediana 0,134 [Q1 0,096, Q3 0,197] em 3 pares (câmera móvel). **Limitações não automáticas**: só 4 quadros de um vídeo; as máscaras aceitas incluem rastros luminosos e tendas; a revisão seguiu a pré-revisão do Claude. |
 | 2026-12-06 | **Etapa 003 concluída** | Conferências finais: num clone limpo, os 131 quadros reextraídos são idênticos e as três execuções `ref-*` reproduzem o mesmo id e as mesmas máscaras byte a byte (SC-002). Os 154 testes passam, inclusive os lentos e o do SAM real; `uv lock --check` ok; checkpoint conferido. SC-007 estimado em ~10 min para 131 quadros (~5 s por caixa), não medido. **P2 em uma linha**: com as caixas de referência, o SAM respeita a caixa (2,4 % fora) e as 4 máscaras do teste foram aceitas, mas elas incluem rastros luminosos e tendas, e a área varia ~13 % entre quadros com câmera na mão; sem referências, não há medida de exatidão. **Pendências**: coluna do detector na P2 (depende de um detector que detecte); T040 parcial; T041 da 002 (escolha de versão) em aberto; o SAM exige ~3,3 GB livres (fechar o Chrome). |
 | 2026-12-06 | Spec e plano 004 | `specs/004-analise-temporal/`: **decisões do grupo**: vídeo `caio-fixo` em caráter exploratório (desvio do FR-005 da 001, justificado no plano) e máscaras por propagação em vídeo a partir da caixa de f0, revisadas como na 003. **Escolhas**: SAM 2.1 *tiny* (checkpoint oficial da Meta, Apache-2.0, ~156 MB) pelo Ultralytics já instalado, alimentado pelos 64 PNG da spec 001; só a coluna escura é acompanhada; associação por IoU ≥ 0,3; direção de Δc na convenção de tela (0° direita, 90° cima); Δorientação periódica de 180°. |
+| 2026-12-06 | Implementação 004 | `/speckit-implement`: comandos `temporal {baixar,propagar,comparar,serie,figuras}` e `relatorio p3`; propagação com SAM 2.1 *tiny* gravada no formato das execuções da 003 (revisão, figuras e atributos reaproveitados). **Propagação real** `prop-caio-fixo-2d216917`, partindo da caixa de `caio-fixo_f000000` (`treino-v1`): 64 propostas, 0 lacunas, 2,9 min, pico de 1,3 GB (o Chrome pode ficar aberto). **Revisão**: 64 de 64 aceitas (revisor daniel, seguindo a pré-revisão do Claude); a máscara segue a coluna escura e a pluma cinza fica fora, com fronteira incerta em f900–f945. Concordância com o SAM ViT-B por quadro: IoU 0,92 (f0) e 0,95 (f15). |
+| 2026-12-06 | **Etapa 004 concluída** | Série de 64 quadros: cobertura 100 %, 0 lacunas, 0 quebras (IoU consecutivo mediano 0,93); \|Δc\| mediano 1,7 px por par (3,4 px/s aparentes); área varia ~1 % por par e orientação ~0,6°. Relatório `experiments/relatorios/p3_20261206.md`. **Achado**: o fundo mostra que a **câmera se move nos primeiros ~5 s** (−15 px em x de f0 para f15), o que explica o maior \|Δc\| e o primeiro trecho da trajetória; a câmera não foi compensada (observação manual no relatório). 62 de 64 máscaras tocam o topo (topo cortado). **P3 em uma linha**: no `caio-fixo`, exploratório, a pluma escura muda pouco entre quadros, e na segunda metade a orientação cai ~20° (topo inclinando para a esquerda); as medidas são aparentes e misturam o movimento inicial da câmera. **Reprodutibilidade**: num clone limpo, a propagação reproduz o mesmo id e as mesmas máscaras byte a byte (SC-002); 170 testes passam, inclusive os lentos. **Pendências**: compensar o movimento da câmera (opcional); a P4 continua sem vídeo elegível. |
 
 ### Decisões em aberto
 
