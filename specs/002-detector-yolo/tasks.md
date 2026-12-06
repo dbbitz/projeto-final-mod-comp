@@ -54,7 +54,7 @@ dependem de julgamento ou trabalho manual do grupo e não são feitas pelo códi
 
 ### Execução com os dados reais
 
-- [ ] T017 [US1] **(humano)** Anotar no CVAT os quadros selecionados de treino, validação e teste da divisão v1 (`docs/GUIA_ANOTACAO.md`), importar como `treino-v1`, `validacao-v1` e `teste-v1` e validar cada lote sem erros
+- [X] T017 [US1] *(Parcial, 2026-12-06: o grupo anotou só alguns quadros por sequência, por serem quase idênticos, e sem a tag `revisado`; importados com `--revisao-implicita`. treino-v1: 3 quadros; validacao-v1: 1; teste-v1: 4 positivos + 50 negativos. `caio-fixo_f000045` excluído por caixa errada.)* **(humano)** Anotar no CVAT os quadros selecionados de treino, validação e teste da divisão v1 (`docs/GUIA_ANOTACAO.md`), importar como `treino-v1`, `validacao-v1` e `teste-v1` e validar cada lote sem erros
 - [ ] T018 [US1] Montar o conjunto da v1 (`--fontes projeto`) e treinar a configuração `projeto` com as sementes 42, 43 e 44; registrar o tempo de cada treino e conferir o SC-007 (≤ 2 h)
 
 **Checkpoint**: 3 versões `projeto-s4x-*` concluídas.

@@ -78,6 +78,10 @@ def montar_parser() -> argparse.ArgumentParser:
     a = ss.add_parser("importar")
     a.add_argument("xml")
     a.add_argument("--lote", required=True)
+    a.add_argument("--revisao-implicita", action="store_true",
+                   help="sem a tag 'revisado': quadro com caixa e negativo aprovado contam como revisados")
+    a.add_argument("--excluir", action="append", metavar="ID=MOTIVO",
+                   help="quadro que fica como não anotado (repetível; só com --revisao-implicita)")
     a = ss.add_parser("validar")
     a.add_argument("--lote", required=True)
 

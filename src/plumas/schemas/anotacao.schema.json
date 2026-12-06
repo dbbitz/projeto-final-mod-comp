@@ -17,6 +17,17 @@
     "unidade": {
       "const": "fração da imagem (aparente)"
     },
+    "revisao_implicita": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["regra", "por_caixa", "por_negativo_aprovado", "excluidos"],
+      "properties": {
+        "regra": {"type": "string"},
+        "por_caixa": {"type": "array", "items": {"type": "string"}},
+        "por_negativo_aprovado": {"type": "array", "items": {"type": "string"}},
+        "excluidos": {"type": "object", "additionalProperties": {"type": "string"}}
+      }
+    },
     "quadros": {
       "type": "object",
       "additionalProperties": {

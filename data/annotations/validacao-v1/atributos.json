@@ -1,0 +1,37 @@
+{
+  "lote": "validacao-v1",
+  "unidade": "fração da imagem (aparente)",
+  "quadros": {
+    "navio_f000000": {
+      "estado": "revisado",
+      "largura": 1086,
+      "altura": 652,
+      "caixas": [
+        {
+          "rotulo": "pluma",
+          "xc": 0.424802,
+          "yc": 0.382385,
+          "w": 0.497468,
+          "h": 0.750598,
+          "px": {
+            "xtl": 191.21,
+            "ytl": 4.62,
+            "xbr": 731.46,
+            "ybr": 494.01
+          },
+          "tipo_visual": "escura",
+          "fonte": "navio",
+          "fundida": "nao"
+        }
+      ]
+    }
+  },
+  "revisao_implicita": {
+    "regra": "revisão implícita (decisão do grupo de 2026-12-06): quadro com caixa conta como revisado; negativo público com revisao 'revisado_sem_fumaca' e sem caixa conta como negativo revisado; os demais quadros sem a tag ficam como não anotados (fora do treino e da avaliação)",
+    "por_caixa": [
+      "navio_f000000"
+    ],
+    "por_negativo_aprovado": [],
+    "excluidos": {}
+  }
+}

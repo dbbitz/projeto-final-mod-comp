@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<annotations>
+  <version>1.1</version>
+  <meta>
+    <job>
+      <id>4801861</id>
+      <size>1</size>
+      <mode>annotation</mode>
+      <overlap>0</overlap>
+      <bugtracker></bugtracker>
+      <created>2026-12-06 21:40:25.288980+00:00</created>
+      <updated>2026-12-06 21:41:11.667797+00:00</updated>
+      <subset>default</subset>
+      <start_frame>0</start_frame>
+      <stop_frame>0</stop_frame>
+      <frame_filter></frame_filter>
+      <segments>
+        <segment>
+          <id>4797194</id>
+          <start>0</start>
+          <stop>0</stop>
+          <url>https://app.cvat.ai/api/jobs/4801861/dataset/export/api/jobs/4801861</url>
+        </segment>
+      </segments>
+      <owner>
+        <username>daniel893</username>
+        <email>daniel.dr206@gmail.com</email>
+      </owner>
+      <assignee></assignee>
+      <labels>
+        <label>
+          <name>pluma</name>
+          <color>#1699ec</color>
+          <type>rectangle</type>
+          <attributes>
+            <attribute>
+              <name>tipo_visual</name>
+              <mutable>False</mutable>
+              <input_type>select</input_type>
+              <default_value>escura</default_value>
+              <values>escura
+cinza
+branca
+vapor
+translucida</values>
+            </attribute>
+            <attribute>
+              <name>fonte</name>
+              <mutable>False</mutable>
+              <input_type>select</input_type>
+              <default_value>chamine</default_value>
+              <values>chamine
+queimada
+incendio
+veiculo
+navio
+industrial
+pirotecnia
+outra
+desconhecida</values>
+            </attribute>
+            <attribute>
+              <name>fundida</name>
+              <mutable>False</mutable>
+              <input_type>select</input_type>
+              <default_value>nao</default_value>
+              <values>nao
+sim</values>
+            </attribute>
+          </attributes>
+        </label>
+        <label>
+          <name>revisado</name>
+          <color>#170371</color>
+          <type>tag</type>
+          <attributes>
+          </attributes>
+        </label>
+      </labels>
+    </job>
+    <dumped>2026-12-06 21:41:56.600875+00:00</dumped>
+  </meta>
+  <image id="0" name="navio_f000000.png" width="1086" height="652">
+    <box label="pluma" source="manual" occluded="0" xtl="191.21" ytl="4.62" xbr="731.46" ybr="494.01" z_order="0">
+      <attribute name="tipo_visual">escura</attribute>
+      <attribute name="fonte">navio</attribute>
+      <attribute name="fundida">nao</attribute>
+    </box>
+  </image>
+</annotations>
