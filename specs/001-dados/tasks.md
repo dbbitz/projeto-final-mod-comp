@@ -194,7 +194,7 @@ escreva os testes antes e confirme que falham.
 
 ## Phase 9: Polish & Cross-Cutting Concerns
 
-- [ ] T053 [P] Teste de ponta a ponta em `tests/integration/test_fluxo_completo.py`: catálogo sintético → validar → extrair → deduplicar → dividir, conferindo que o hash de todos os originais é o mesmo no início e no fim (SC-001) e que cada etapa gerou um registro em `experiments/runs/`
+- [X] T053 [P] Teste de ponta a ponta em `tests/integration/test_fluxo_completo.py`: catálogo sintético → validar → extrair → deduplicar → dividir, conferindo que o hash de todos os originais é o mesmo no início e no fim (SC-001) e que cada etapa gerou um registro em `experiments/runs/`
 - [ ] T054 [P] Atualizar `docs/ROTEIRO.md` (estado da etapa 001: implementada, divisão final v1, contagens) e `docs/BASE_CONHECIMENTO.md` (licenças conferidas: FIgLib CC BY-NC 4.0 com atribuição; D-Fire CC0 com ressalva `PublicDataset`)
 - [ ] T055 Rodar o `specs/001-dados/quickstart.md` inteiro do zero num clone limpo e corrigir divergências
 - [ ] T056 Registrar no `CLAUDE.md` (tabela "Registro do processo") a conclusão da 001, com data, versão da divisão, número de quadros e negativos, e a conferência do pHash; marcar como resolvidos os itens correspondentes em "Decisões em aberto" (portão 8 da constituição)

@@ -130,6 +130,7 @@ versionada em `data/metadata/negativos_publicos.yaml`.
 | `deslocamento_s` | ≤ −600 (R8) |
 | `url` | URL de download |
 | `sha256` | hash do arquivo baixado |
+| `phash` | pHash de 64 bits, calculado no download, usado na deduplicação |
 | `tipo_negativo` | nuvem, neblina, névoa seca, poeira, reflexo, céu claro (FR-019) |
 | `revisao` | `pendente` \| `revisado_sem_fumaca` \| `descartado` |
 | `proprio` | sempre `false` |
@@ -168,8 +169,7 @@ Arquivo versionado `data/splits/divisao_v<N>.yaml`.
 | `versao` | inteiro crescente |
 | `estado` | `provisoria` → `final` (transição única; uma final nunca é editada, FR-015) |
 | `semente` | inteiro |
-| `config` | cópia da configuração efetiva |
-| `criada_em` | ISO 8601 UTC |
+| `config` | cópia da configuração efetiva (data, versões e commit ficam no registro de execução de `dividir`, para que a mesma entrada gere o mesmo arquivo, SC-003) |
 | `justificativa` | obrigatória a partir da v2 |
 | `grupos` | lista de Grupo com subconjunto |
 | `contagens` | grupos e itens por subconjunto; desvio em relação a 80/20 |

@@ -23,7 +23,9 @@ docs/
 .claude/skills/                   # comandos /speckit-* do Spec Kit
 specs/001-dados/                  # spec, plano, pesquisa, modelo de dados e contratos da etapa 001
 media/                            # vídeos e imagens de entrada (nunca alterados)
-src/plumas/                       # pacote e CLI `python -m plumas` (planejado na spec 001)
+docs/GUIA_ANOTACAO.md             # regras de anotação no CVAT (FR-018)
+src/plumas/                       # pacote e CLI `python -m plumas` (uv run python -m plumas --help)
+pyproject.toml, uv.lock           # dependências fixadas; `uv sync` e `uv run pytest`
 configs/                          # configurações YAML versionadas
 data/raw/                         # cópias verificadas dos originais (versionado)
 data/metadata/, data/splits/, data/annotations/   # fichas, divisões e rótulos (versionados)
@@ -77,6 +79,7 @@ Registrar aqui, em ordem cronológica, as etapas concluídas e as decisões toma
 | 2026-12-05 | Decisão §3.1 | O grupo adotou `media/video-fogos.MP4` como o vídeo próprio, apesar das limitações. Ele entra no teste da P1, mas fica **bloqueado para P3/P4** (FR-005: câmera na mão, sem azimute). A P3 segue com `video-fabrica-caio.mp4` como piloto; a P4 fica sem vídeo elegível até haver um vídeo com câmera fixa e azimute. |
 | 2026-12-05 | Clarify 001 | `/speckit-clarify` na spec 001 (4 perguntas): (1) negativos **públicos** podem entrar no teste, marcados como não próprios, com falsos positivos informados por origem; positivos do teste só próprios; (2) plumas fundidas recebem **uma caixa** com atributo `fundida`; fonte `pirotecnia` adicionada; (3) nenhum arquivo de `media/` além de `video-fogos.MP4` é do grupo; (4) padrões propostos **confirmados** (2 quadros/s, pHash ≤ 6, 80/20, CVAT + YOLO, YAML/JSON, critério de pluma pequena e P5). |
 | 2026-12-05 | Plano 001 | Criados `plan.md`, `research.md`, `data-model.md`, `quickstart.md` e `contracts/` em `specs/001-dados/`. Stack: Python 3.12 + uv, PyAV (sem `ffmpeg` no sistema), ImageHash, jsonschema; CLI `python -m plumas`. **Negativos do teste**: 50 quadros do FIgLib (10 sequências, ≥ 10 min antes da pluma visível; CC BY-NC 4.0, atribuição obrigatória). D-Fire (CC0) só no treino, sem as imagens `PublicDataset*`. **Conflito apontado**: `caio-fixo` (topo cortado) é bloqueado para a P3 pelo FR-005, então seu uso como piloto passa a ser exploratório. |
+| 2026-12-06 | Implementação 001 | `/speckit-implement`: 46 de 56 tarefas concluídas (US6 opcional não iniciada). Pacote `plumas` (CLI `python -m plumas`) com catalogar, validar, extrair, deduplicar, negativos-publicos, dividir, anotacao e p5; 56 testes passando. 7 originais catalogados em `data/raw/` (`media/` intacto) e 131 quadros extraídos, de forma reprodutível. pHash: 258 pares com d ≤ 6, todos dentro da mesma sequência; 62 quadros redundantes. **Divisão v1 provisória**: treino = `caio-*` + `prototipo-*`, validação = `navio`, teste = `fogos-arena` (desvio −0,13 de 80/20). Criado `docs/GUIA_ANOTACAO.md`. **Pendentes (julgamento humano)**: conferir o limiar do pHash (T037), escolher e revisar os 50 negativos do FIgLib (T038–T039) e finalizar a divisão (T040). |
 
 ### Decisões em aberto
 

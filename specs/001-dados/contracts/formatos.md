@@ -100,7 +100,6 @@ observacoes: creation_time do contêiner (2026-12-05T22:57:15Z) é a data da exp
 versao: 1
 estado: provisoria
 semente: 42
-criada_em: "2026-12-06T12:00:00Z"
 pendencias: [sem_negativos_no_teste, limiar_phash_nao_conferido]
 grupos:
   - id: g-fogos-arena
