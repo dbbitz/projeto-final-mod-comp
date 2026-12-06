@@ -1,0 +1,451 @@
+{
+ "execucao": "ref-teste-v1-d522ee34",
+ "propostas": [
+  {
+   "id": "fogos-arena_f000000-c0",
+   "quadro": "fogos-arena_f000000",
+   "original": "fogos-arena",
+   "subconjunto": "teste",
+   "dentro_da_amostra": false,
+   "caixa_xyxy_px": [
+    0.0,
+    9.14,
+    700.8,
+    1103.26
+   ],
+   "escore_caixa": null,
+   "tipo_visual": "branca",
+   "largura": 720,
+   "altura": 1280,
+   "hipoteses": [
+    {
+     "escore_sam": 0.963605,
+     "area_px": 686506,
+     "cobertura_caixa": 0.867899,
+     "fracao_fora": 0.029586,
+     "componentes": 100,
+     "elegivel": true
+    },
+    {
+     "escore_sam": 0.932968,
+     "area_px": 534938,
+     "cobertura_caixa": 0.690236,
+     "fracao_fora": 0.009564,
+     "componentes": 36,
+     "elegivel": true
+    },
+    {
+     "escore_sam": 0.816635,
+     "area_px": 224346,
+     "cobertura_caixa": 0.276297,
+     "fracao_fora": 0.054657,
+     "componentes": 146,
+     "elegivel": true
+    }
+   ],
+   "escolhida": 1,
+   "maior_escore": 0,
+   "motivo": "menor fração fora da caixa 0.010 (tolerância 0.020): h1",
+   "metricas": {
+    "area_px": 697709,
+    "cobertura_caixa": 0.879894,
+    "fracao_fora": 0.031972,
+    "componentes": 1,
+    "fracao_imagem": 0.757063
+   },
+   "marcas": [
+    "truncada",
+    "fundida"
+   ],
+   "mascara": {
+    "arquivo": "mascaras/fogos-arena_f000000-c0.png",
+    "sha256": "18bcb37e6bba553de5b12df483f5fb40d6db767786d402a70dc2a3272e2ec12e"
+   }
+  },
+  {
+   "id": "fogos-arena_f000015-c0",
+   "quadro": "fogos-arena_f000015",
+   "original": "fogos-arena",
+   "subconjunto": "teste",
+   "dentro_da_amostra": false,
+   "caixa_xyxy_px": [
+    2.31,
+    45.9,
+    714.8,
+    1180.29
+   ],
+   "escore_caixa": null,
+   "tipo_visual": "branca",
+   "largura": 720,
+   "altura": 1280,
+   "hipoteses": [
+    {
+     "escore_sam": 0.973608,
+     "area_px": 653890,
+     "cobertura_caixa": 0.802686,
+     "fracao_fora": 0.00572,
+     "componentes": 74,
+     "elegivel": true
+    },
+    {
+     "escore_sam": 0.93338,
+     "area_px": 507030,
+     "cobertura_caixa": 0.624833,
+     "fracao_fora": 0.001844,
+     "componentes": 76,
+     "elegivel": true
+    },
+    {
+     "escore_sam": 0.766412,
+     "area_px": 298372,
+     "cobertura_caixa": 0.367979,
+     "fracao_fora": 0.001076,
+     "componentes": 251,
+     "elegivel": true
+    }
+   ],
+   "escolhida": 0,
+   "maior_escore": 0,
+   "motivo": "menor fração fora da caixa 0.001 (tolerância 0.020): h0, h1, h2; menos componentes (74): h0",
+   "metricas": {
+    "area_px": 610340,
+    "cobertura_caixa": 0.74402,
+    "fracao_fora": 0.012629,
+    "componentes": 3,
+    "fracao_imagem": 0.662261
+   },
+   "marcas": [
+    "truncada",
+    "fundida"
+   ],
+   "mascara": {
+    "arquivo": "mascaras/fogos-arena_f000015-c0.png",
+    "sha256": "7773f7e3b90541d11c415bf5532614c9df7bcb8da9279e7ab9c7120809d05674"
+   }
+  },
+  {
+   "id": "fogos-arena_f000030-c0",
+   "quadro": "fogos-arena_f000030",
+   "original": "fogos-arena",
+   "subconjunto": "teste",
+   "dentro_da_amostra": false,
+   "caixa_xyxy_px": [
+    0.0,
+    135.18,
+    709.55,
+    1152.28
+   ],
+   "escore_caixa": null,
+   "tipo_visual": "branca",
+   "largura": 720,
+   "altura": 1280,
+   "hipoteses": [
+    {
+     "escore_sam": 0.963504,
+     "area_px": 650130,
+     "cobertura_caixa": 0.883886,
+     "fracao_fora": 0.017343,
+     "componentes": 5,
+     "elegivel": true
+    },
+    {
+     "escore_sam": 0.89934,
+     "area_px": 522529,
+     "cobertura_caixa": 0.720139,
+     "fracao_fora": 0.003879,
+     "componentes": 100,
+     "elegivel": true
+    },
+    {
+     "escore_sam": 0.679269,
+     "area_px": 216329,
+     "cobertura_caixa": 0.297912,
+     "fracao_fora": 0.004641,
+     "componentes": 67,
+     "elegivel": true
+    }
+   ],
+   "escolhida": 0,
+   "maior_escore": 0,
+   "motivo": "menor fração fora da caixa 0.004 (tolerância 0.020): h0, h1, h2; menos componentes (5): h0",
+   "metricas": {
+    "area_px": 647546,
+    "cobertura_caixa": 0.882019,
+    "fracao_fora": 0.015505,
+    "componentes": 1,
+    "fracao_imagem": 0.702632
+   },
+   "marcas": [
+    "truncada",
+    "fundida"
+   ],
+   "mascara": {
+    "arquivo": "mascaras/fogos-arena_f000030-c0.png",
+    "sha256": "273d2665bc8e011a70c1bdb27126b687ba449e2dd861ad8dceb91489e1ece9f9"
+   }
+  },
+  {
+   "id": "fogos-arena_f000045-c0",
+   "quadro": "fogos-arena_f000045",
+   "original": "fogos-arena",
+   "subconjunto": "teste",
+   "dentro_da_amostra": false,
+   "caixa_xyxy_px": [
+    12.82,
+    115.93,
+    700.8,
+    1029.74
+   ],
+   "escore_caixa": null,
+   "tipo_visual": "branca",
+   "largura": 720,
+   "altura": 1280,
+   "hipoteses": [
+    {
+     "escore_sam": 0.976932,
+     "area_px": 494561,
+     "cobertura_caixa": 0.762339,
+     "fracao_fora": 0.028219,
+     "componentes": 8,
+     "elegivel": true
+    },
+    {
+     "escore_sam": 0.969556,
+     "area_px": 427986,
+     "cobertura_caixa": 0.667387,
+     "fracao_fora": 0.016921,
+     "componentes": 35,
+     "elegivel": true
+    },
+    {
+     "escore_sam": 0.758402,
+     "area_px": 325242,
+     "cobertura_caixa": 0.511575,
+     "fracao_fora": 0.008385,
+     "componentes": 47,
+     "elegivel": true
+    }
+   ],
+   "escolhida": 0,
+   "maior_escore": 0,
+   "motivo": "menor fração fora da caixa 0.008 (tolerância 0.020): h0, h1, h2; menos componentes (8): h0",
+   "metricas": {
+    "area_px": 498143,
+    "cobertura_caixa": 0.760373,
+    "fracao_fora": 0.037694,
+    "componentes": 1,
+    "fracao_imagem": 0.54052
+   },
+   "marcas": [
+    "truncada",
+    "fundida"
+   ],
+   "mascara": {
+    "arquivo": "mascaras/fogos-arena_f000045-c0.png",
+    "sha256": "2ab991acd9f20cfb205e2f8401992c72b624f483cf2116ac2489a11518162181"
+   }
+  }
+ ],
+ "lacunas": [
+  {
+   "quadro": "figlib-20171016_FIRE_sdsc-e-mobo-c_1508159031",
+   "motivo": "sem_deteccao"
+  },
+  {
+   "quadro": "figlib-20171016_FIRE_sdsc-e-mobo-c_1508159391",
+   "motivo": "sem_deteccao"
+  },
+  {
+   "quadro": "figlib-20171016_FIRE_sdsc-e-mobo-c_1508159751",
+   "motivo": "sem_deteccao"
+  },
+  {
+   "quadro": "figlib-20171016_FIRE_sdsc-e-mobo-c_1508160111",
+   "motivo": "sem_deteccao"
+  },
+  {
+   "quadro": "figlib-20171016_FIRE_sdsc-e-mobo-c_1508160471",
+   "motivo": "sem_deteccao"
+  },
+  {
+   "quadro": "figlib-20180813_FIRE_bh-s-mobo-c_1534194854",
+   "motivo": "sem_deteccao"
+  },
+  {
+   "quadro": "figlib-20180813_FIRE_bh-s-mobo-c_1534195214",
+   "motivo": "sem_deteccao"
+  },
+  {
+   "quadro": "figlib-20180813_FIRE_bh-s-mobo-c_1534195574",
+   "motivo": "sem_deteccao"
+  },
+  {
+   "quadro": "figlib-20180813_FIRE_bh-s-mobo-c_1534195934",
+   "motivo": "sem_deteccao"
+  },
+  {
+   "quadro": "figlib-20180813_FIRE_bh-s-mobo-c_1534196294",
+   "motivo": "sem_deteccao"
+  },
+  {
+   "quadro": "figlib-20190813_FIRE_69bravo-e-mobo-c_1565728784",
+   "motivo": "sem_deteccao"
+  },
+  {
+   "quadro": "figlib-20190813_FIRE_69bravo-e-mobo-c_1565729144",
+   "motivo": "sem_deteccao"
+  },
+  {
+   "quadro": "figlib-20190813_FIRE_69bravo-e-mobo-c_1565729504",
+   "motivo": "sem_deteccao"
+  },
+  {
+   "quadro": "figlib-20190813_FIRE_69bravo-e-mobo-c_1565729864",
+   "motivo": "sem_deteccao"
+  },
+  {
+   "quadro": "figlib-20190813_FIRE_69bravo-e-mobo-c_1565730224",
+   "motivo": "sem_deteccao"
+  },
+  {
+   "quadro": "figlib-20190925_FIRE_wc-e-mobo-c_1569440000",
+   "motivo": "sem_deteccao"
+  },
+  {
+   "quadro": "figlib-20190925_FIRE_wc-e-mobo-c_1569440360",
+   "motivo": "sem_deteccao"
+  },
+  {
+   "quadro": "figlib-20190925_FIRE_wc-e-mobo-c_1569440720",
+   "motivo": "sem_deteccao"
+  },
+  {
+   "quadro": "figlib-20190925_FIRE_wc-e-mobo-c_1569441080",
+   "motivo": "sem_deteccao"
+  },
+  {
+   "quadro": "figlib-20190925_FIRE_wc-e-mobo-c_1569441440",
+   "motivo": "sem_deteccao"
+  },
+  {
+   "quadro": "figlib-20201105_Roundfire_om-e-mobo-c_1604612197",
+   "motivo": "sem_deteccao"
+  },
+  {
+   "quadro": "figlib-20201105_Roundfire_om-e-mobo-c_1604612557",
+   "motivo": "sem_deteccao"
+  },
+  {
+   "quadro": "figlib-20201105_Roundfire_om-e-mobo-c_1604612917",
+   "motivo": "sem_deteccao"
+  },
+  {
+   "quadro": "figlib-20201105_Roundfire_om-e-mobo-c_1604613277",
+   "motivo": "sem_deteccao"
+  },
+  {
+   "quadro": "figlib-20201105_Roundfire_om-e-mobo-c_1604613637",
+   "motivo": "sem_deteccao"
+  },
+  {
+   "quadro": "figlib-20240721_EagleFire_stgo-n-mobo-c_1721545295",
+   "motivo": "sem_deteccao"
+  },
+  {
+   "quadro": "figlib-20240721_EagleFire_stgo-n-mobo-c_1721545715",
+   "motivo": "sem_deteccao"
+  },
+  {
+   "quadro": "figlib-20240721_EagleFire_stgo-n-mobo-c_1721546076",
+   "motivo": "sem_deteccao"
+  },
+  {
+   "quadro": "figlib-20240721_EagleFire_stgo-n-mobo-c_1721546495",
+   "motivo": "sem_deteccao"
+  },
+  {
+   "quadro": "figlib-20240721_EagleFire_stgo-n-mobo-c_1721546855",
+   "motivo": "sem_deteccao"
+  },
+  {
+   "quadro": "figlib-20240724_GroveFire_tp-w-mobo-c_1721849085",
+   "motivo": "sem_deteccao"
+  },
+  {
+   "quadro": "figlib-20240724_GroveFire_tp-w-mobo-c_1721849446",
+   "motivo": "sem_deteccao"
+  },
+  {
+   "quadro": "figlib-20240724_GroveFire_tp-w-mobo-c_1721849806",
+   "motivo": "sem_deteccao"
+  },
+  {
+   "quadro": "figlib-20240724_GroveFire_tp-w-mobo-c_1721850166",
+   "motivo": "sem_deteccao"
+  },
+  {
+   "quadro": "figlib-20240724_GroveFire_tp-w-mobo-c_1721850526",
+   "motivo": "sem_deteccao"
+  },
+  {
+   "quadro": "figlib-20240802_WarnersFire_sojr-s-mobo-c_1722629248",
+   "motivo": "sem_deteccao"
+  },
+  {
+   "quadro": "figlib-20240802_WarnersFire_sojr-s-mobo-c_1722629608",
+   "motivo": "sem_deteccao"
+  },
+  {
+   "quadro": "figlib-20240802_WarnersFire_sojr-s-mobo-c_1722630028",
+   "motivo": "sem_deteccao"
+  },
+  {
+   "quadro": "figlib-20240802_WarnersFire_sojr-s-mobo-c_1722630388",
+   "motivo": "sem_deteccao"
+  },
+  {
+   "quadro": "figlib-20240802_WarnersFire_sojr-s-mobo-c_1722630749",
+   "motivo": "sem_deteccao"
+  },
+  {
+   "quadro": "figlib-20250101_Fire_dwpgm-s-mobo-c_1735716752",
+   "motivo": "sem_deteccao"
+  },
+  {
+   "quadro": "figlib-20250101_Fire_dwpgm-s-mobo-c_1735717112",
+   "motivo": "sem_deteccao"
+  },
+  {
+   "quadro": "figlib-20250101_Fire_dwpgm-s-mobo-c_1735717473",
+   "motivo": "sem_deteccao"
+  },
+  {
+   "quadro": "figlib-20250101_Fire_dwpgm-s-mobo-c_1735717833",
+   "motivo": "sem_deteccao"
+  },
+  {
+   "quadro": "figlib-20250101_Fire_dwpgm-s-mobo-c_1735718193",
+   "motivo": "sem_deteccao"
+  },
+  {
+   "quadro": "figlib-20250617_MonteFire_cp-w-mobo-c_1750194270",
+   "motivo": "sem_deteccao"
+  },
+  {
+   "quadro": "figlib-20250617_MonteFire_cp-w-mobo-c_1750194690",
+   "motivo": "sem_deteccao"
+  },
+  {
+   "quadro": "figlib-20250617_MonteFire_cp-w-mobo-c_1750195050",
+   "motivo": "sem_deteccao"
+  },
+  {
+   "quadro": "figlib-20250617_MonteFire_cp-w-mobo-c_1750195410",
+   "motivo": "sem_deteccao"
+  },
+  {
+   "quadro": "figlib-20250617_MonteFire_cp-w-mobo-c_1750195770",
+   "motivo": "sem_deteccao"
+  }
+ ]
+}

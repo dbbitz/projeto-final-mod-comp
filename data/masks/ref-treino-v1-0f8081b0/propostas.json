@@ -1,0 +1,184 @@
+{
+ "execucao": "ref-treino-v1-0f8081b0",
+ "propostas": [
+  {
+   "id": "caio-fixo_f000000-c0",
+   "quadro": "caio-fixo_f000000",
+   "original": "caio-fixo",
+   "subconjunto": "treino",
+   "dentro_da_amostra": true,
+   "caixa_xyxy_px": [
+    100.6,
+    8.51,
+    256.38,
+    291.5
+   ],
+   "escore_caixa": null,
+   "tipo_visual": "escura",
+   "largura": 360,
+   "altura": 360,
+   "hipoteses": [
+    {
+     "escore_sam": 0.956659,
+     "area_px": 22380,
+     "cobertura_caixa": 0.500449,
+     "fracao_fora": 0.002949,
+     "componentes": 11,
+     "elegivel": true
+    },
+    {
+     "escore_sam": 0.951621,
+     "area_px": 20005,
+     "cobertura_caixa": 0.447206,
+     "fracao_fora": 0.003249,
+     "componentes": 13,
+     "elegivel": true
+    },
+    {
+     "escore_sam": 0.919028,
+     "area_px": 18359,
+     "cobertura_caixa": 0.410312,
+     "fracao_fora": 0.003486,
+     "componentes": 7,
+     "elegivel": true
+    }
+   ],
+   "escolhida": 2,
+   "maior_escore": 0,
+   "motivo": "menor fração fora da caixa 0.003 (tolerância 0.020): h0, h1, h2; menos componentes (7): h2",
+   "metricas": {
+    "area_px": 19856,
+    "cobertura_caixa": 0.443707,
+    "fracao_fora": 0.003626,
+    "componentes": 1,
+    "fracao_imagem": 0.15321
+   },
+   "marcas": [
+    "fundida"
+   ],
+   "mascara": {
+    "arquivo": "mascaras/caio-fixo_f000000-c0.png",
+    "sha256": "f016fd1fcd18f42c51a375f1e14b02df9b5d2973c7f0180f6eb2a830c49d583f"
+   }
+  },
+  {
+   "id": "caio-fixo_f000015-c0",
+   "quadro": "caio-fixo_f000015",
+   "original": "caio-fixo",
+   "subconjunto": "treino",
+   "dentro_da_amostra": true,
+   "caixa_xyxy_px": [
+    79.79,
+    19.15,
+    230.43,
+    297.02
+   ],
+   "escore_caixa": null,
+   "tipo_visual": "escura",
+   "largura": 360,
+   "altura": 360,
+   "hipoteses": [
+    {
+     "escore_sam": 0.953149,
+     "area_px": 21806,
+     "cobertura_caixa": 0.491983,
+     "fracao_fora": 0.043199,
+     "componentes": 7,
+     "elegivel": true
+    },
+    {
+     "escore_sam": 0.95043,
+     "area_px": 19728,
+     "cobertura_caixa": 0.447557,
+     "fracao_fora": 0.037916,
+     "componentes": 5,
+     "elegivel": true
+    },
+    {
+     "escore_sam": 0.924579,
+     "area_px": 18281,
+     "cobertura_caixa": 0.414167,
+     "fracao_fora": 0.039221,
+     "componentes": 3,
+     "elegivel": true
+    }
+   ],
+   "escolhida": 2,
+   "maior_escore": 0,
+   "motivo": "menor fração fora da caixa 0.038 (tolerância 0.020): h0, h1, h2; menos componentes (3): h2",
+   "metricas": {
+    "area_px": 18892,
+    "cobertura_caixa": 0.427018,
+    "fracao_fora": 0.041446,
+    "componentes": 1,
+    "fracao_imagem": 0.145772
+   },
+   "marcas": [
+    "fundida"
+   ],
+   "mascara": {
+    "arquivo": "mascaras/caio-fixo_f000015-c0.png",
+    "sha256": "768206c9741550cb183dd1b0f6c7c3707cb2ffac9a651d225f607b9fd8e208e1"
+   }
+  },
+  {
+   "id": "prototipo-2_f000000-c0",
+   "quadro": "prototipo-2_f000000",
+   "original": "prototipo-2",
+   "subconjunto": "treino",
+   "dentro_da_amostra": true,
+   "caixa_xyxy_px": [
+    176.04,
+    298.83,
+    389.18,
+    598.85
+   ],
+   "escore_caixa": null,
+   "tipo_visual": "branca",
+   "largura": 549,
+   "altura": 980,
+   "hipoteses": [
+    {
+     "escore_sam": 0.986232,
+     "area_px": 33591,
+     "cobertura_caixa": 0.512854,
+     "fracao_fora": 0.016552,
+     "componentes": 1,
+     "elegivel": true
+    },
+    {
+     "escore_sam": 0.994356,
+     "area_px": 33219,
+     "cobertura_caixa": 0.507234,
+     "fracao_fora": 0.016436,
+     "componentes": 1,
+     "elegivel": true
+    },
+    {
+     "escore_sam": 0.969721,
+     "area_px": 32591,
+     "cobertura_caixa": 0.49792,
+     "fracao_fora": 0.015894,
+     "componentes": 1,
+     "elegivel": true
+    }
+   ],
+   "escolhida": 1,
+   "maior_escore": 1,
+   "motivo": "menor fração fora da caixa 0.016 (tolerância 0.020): h0, h1, h2; menos componentes (1): h0, h1, h2; desempate pelo maior escore: h1",
+   "metricas": {
+    "area_px": 33290,
+    "cobertura_caixa": 0.508306,
+    "fracao_fora": 0.016461,
+    "componentes": 1,
+    "fracao_imagem": 0.061875
+   },
+   "marcas": [],
+   "mascara": {
+    "arquivo": "mascaras/prototipo-2_f000000-c0.png",
+    "sha256": "a126abb66a1f7cab3523bb3e890f6e6d4c9a99839850c08aa37afa9e2adeb5ae"
+   }
+  }
+ ],
+ "lacunas": []
+}

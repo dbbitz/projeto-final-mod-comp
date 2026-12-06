@@ -144,7 +144,7 @@ foi adiada para a etapa 004 na clarificação de 2026-12-06 e não tem tarefas a
 
 ### Execução com os dados reais
 
-- [ ] T024 [US2] Segmentar com as caixas de referência dos lotes `treino-v1`, `validacao-v1` e `teste-v1` (depende do T017 da spec 002) e gerar as figuras
+- [X] T024 [US2] *(2026-12-06: `ref-treino-v1-0f8081b0` (3), `ref-validacao-v1-f5845453` (1) e `ref-teste-v1-d522ee34` (4 + 50 lacunas dos negativos); 0,1–0,4 min cada; exigiu fechar o Chrome por falta de memória.)* Segmentar com as caixas de referência dos lotes `treino-v1`, `validacao-v1` e `teste-v1` (depende do T017 da spec 002) e gerar as figuras
 - [ ] T025 [US2] **(humano)** Revisar as propostas no `revisao.yaml`, corrigir no CVAT as marcadas como `corrigida` e importar; conferir o SC-006 (tempo de revisão de 60 quadros < 1 h)
 
 **Checkpoint**: propostas revisadas com status, histórico e correções.

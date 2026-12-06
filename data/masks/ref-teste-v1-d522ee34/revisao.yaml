@@ -1,0 +1,41 @@
+# Revisão das propostas de máscara (spec 003, FR-011). Veja docs/GUIA_ANOTACAO.md (revisão de máscaras).
+# Troque 'status' e, se rejeitar, 'motivo'; 'nota' é livre. Depois rode:
+#   uv run python -m plumas sam revisar --execucao <id> --revisor <nome>
+# status: pendente | aceita | corrigida | rejeitada
+# motivo (só rejeitada): nao_e_pluma | mascara_inutilizavel | outro
+# 'corrigida' exige a máscara corrigida (sam exportar-cvat → CVAT → sam importar-correcoes).
+# revisor, data, correcao e historico são preenchidos pelo programa: não edite.
+execucao: ref-teste-v1-d522ee34
+propostas:
+  fogos-arena_f000000-c0:
+    status: pendente
+    motivo: null
+    nota: null
+    revisor: null
+    data: null
+    correcao: null
+    historico: []
+  fogos-arena_f000015-c0:
+    status: pendente
+    motivo: null
+    nota: null
+    revisor: null
+    data: null
+    correcao: null
+    historico: []
+  fogos-arena_f000030-c0:
+    status: pendente
+    motivo: null
+    nota: null
+    revisor: null
+    data: null
+    correcao: null
+    historico: []
+  fogos-arena_f000045-c0:
+    status: pendente
+    motivo: null
+    nota: null
+    revisor: null
+    data: null
+    correcao: null
+    historico: []
