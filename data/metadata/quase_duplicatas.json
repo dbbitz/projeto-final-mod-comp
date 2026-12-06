@@ -1994,5 +1994,9 @@
       "mesma_sequencia": true
     }
   ],
-  "conferencia_visual": null
+  "conferencia_visual": {
+    "confirmada": true,
+    "observacao": "Limiar 6 confirmado pelo grupo em 2026-12-06 com base na folha de contatos: pares com d ≤ 6 são visualmente quase idênticos (mesma cena, mudança mínima de fumaça); com d = 8 o caio-movel já mostra cenas diferentes. 301 pares, todos dentro da mesma sequência.",
+    "em": "2026-12-06T17:26:43.213922Z"
+  }
 }
