@@ -1,0 +1,38 @@
+# Quadros sorteados para as máscaras de referência (spec 003, FR-019a). Não edite: faça o commit
+# antes de anotar. 'dupla' é anotada por outro integrante, sem ver a primeira referência.
+semente: 42
+data: '2026-12-06T21:13:56.226706Z'
+divisao: 1
+avisos: []
+ajuste:
+- caio-fixo_f000225
+- caio-fixo_f000345
+- caio-fixo_f000435
+- caio-movel_f000555
+- caio-movel_f000645
+- caio-movel_f000675
+- caio-rodovia_f000000
+- navio_f000000
+- prototipo-1_f000000
+- prototipo-2_f000000
+avaliacao:
+- fogos-arena_f000000
+- fogos-arena_f000015
+- fogos-arena_f000030
+- fogos-arena_f000045
+- fogos-arena_f000060
+- fogos-arena_f000075
+- fogos-arena_f000090
+- fogos-arena_f000105
+- fogos-arena_f000120
+- fogos-arena_f000135
+- fogos-arena_f000150
+- fogos-arena_f000165
+- fogos-arena_f000180
+- fogos-arena_f000195
+dupla:
+- fogos-arena_f000045
+- fogos-arena_f000060
+- fogos-arena_f000150
+- fogos-arena_f000180
+- fogos-arena_f000195
