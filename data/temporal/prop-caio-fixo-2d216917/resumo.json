@@ -1,0 +1,72 @@
+{
+ "execucao": "prop-caio-fixo-2d216917",
+ "original": "caio-fixo",
+ "n_quadros": 64,
+ "intervalo_nominal_s": 0.5,
+ "cobertura_temporal": 1.0,
+ "n_com_mascara": 64,
+ "lacunas": [],
+ "n_quebras": 0,
+ "n_trechos": 1,
+ "n_deslocamentos": 63,
+ "n_deslocamentos_sem_truncada": 1,
+ "iou_minimo": 0.3,
+ "iou_consecutivos": {
+  "n": 63,
+  "mediana": 0.926865,
+  "q1": 0.913391,
+  "q3": 0.936845
+ },
+ "modulo_px_aparente": {
+  "n": 63,
+  "mediana": 1.68333,
+  "q1": 1.094225,
+  "q3": 2.416608
+ },
+ "modulo_px_aparente_sem_truncada": {
+  "n": 1,
+  "mediana": 15.940982,
+  "q1": 15.940982,
+  "q3": 15.940982
+ },
+ "modulo_px_s_aparente": {
+  "n": 63,
+  "mediana": 3.366661,
+  "q1": 2.188449,
+  "q3": 4.833216
+ },
+ "direcao": {
+  "n": 63,
+  "direcao_media_graus_tela": 134.954143,
+  "comprimento_resultante": 0.422227
+ },
+ "darea_relativa": {
+  "n": 63,
+  "mediana": 0.00192,
+  "q1": -0.010271,
+  "q3": 0.010247
+ },
+ "dorientacao_abs_graus": {
+  "n": 63,
+  "mediana": 0.589953,
+  "q1": 0.276207,
+  "q3": 0.96553
+ },
+ "deslocamento_total_px_aparente": {
+  "de": "caio-fixo_f000000",
+  "ate": "caio-fixo_f000945",
+  "dx": -67.028552,
+  "dy": -32.305919,
+  "nota": "diferença entre o primeiro e o último quadro com máscara, não a soma dos Δc"
+ },
+ "limitacoes": [
+  "caráter exploratório: 'caio-fixo' não cumpre os requisitos da P3 (FR-005 da spec 001: pluma_cortada = true); uso decidido pelo grupo em 2026-12-06",
+  "topo da pluma cortado: quando a pluma sai pela borda, a área diminui e o centroide se desloca artificialmente; pares com máscara truncada são relatados à parte",
+  "câmera: câmera quase fixa, com pequenos deslocamentos; o deslocamento aparente mistura o movimento da câmera com o da pluma",
+  "duas plumas na cena: só a pluma da caixa de partida é acompanhada; a outra fica fora e, onde as duas se sobrepõem, a fronteira da máscara é incerta",
+  "tempo relativo ao início do vídeo: o horário UTC é desconhecido",
+  "vídeo de terceiros, com autoria e licença desconhecidas",
+  "medidas aparentes na imagem (px, px², px/s, graus), sem calibração: não são distâncias nem velocidades físicas, nem direção de vento (Princípios III e IV)",
+  "máscaras obtidas por propagação em vídeo a partir de uma única caixa e revisadas; a revisão não mede a exatidão do contorno"
+ ]
+}
