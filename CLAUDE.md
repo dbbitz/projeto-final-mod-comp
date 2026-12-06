@@ -22,7 +22,7 @@ docs/
   templates/                      # modelos do Spec Kit (spec, plan, tasks)
 .claude/skills/                   # comandos /speckit-* do Spec Kit
 specs/001-dados/                  # spec, plano, pesquisa, modelo de dados e contratos da etapa 001
-specs/002-detector-yolo/, specs/003-segmentacao-sam/, specs/004-analise-temporal/   # specs, planos e tarefas das etapas 002 a 004
+specs/002-detector-yolo/ … specs/005-era5/   # specs, planos e tarefas das etapas 002 a 005
 media/                            # vídeos e imagens de entrada (nunca alterados)
 docs/GUIA_ANOTACAO.md             # regras de anotação no CVAT (FR-018)
 src/plumas/                       # pacote e CLI `python -m plumas` (uv run python -m plumas --help)
@@ -46,6 +46,10 @@ experiments/avaliacoes_sam/<execucao>/  # consultas da P2 (métricas)
 src/plumas/temporal/               # associação, série temporal, comparação e figuras da P3 (spec 004)
 data/temporal/<execucao>/          # série, associações, deslocamentos, resumo e comparação (versionado)
 experiments/relatorios/p3_figuras/ # trajetória do centroide e séries no tempo
+src/plumas/era5/                   # pedido, arquivo, contexto meteorológico e P4 (spec 005)
+data/era5/                         # pedidos, contexto por pedido e estado da P4 (versionado)
+data/raw/era5/                     # arquivos ERA5 baixados (pequenos) e registros com SHA-256 (versionado, imutável)
+docs/ERA5_CDS.md                   # passo a passo da conta, licença e chave do CDS
 tests/                            # pytest: unit/ e integration/
 CLAUDE.md                         # este arquivo: regras e registro do processo
 ```
@@ -115,6 +119,7 @@ Registrar aqui, em ordem cronológica, as etapas concluídas e as decisões toma
 | 2026-12-06 | **Etapa 004 concluída** | Série de 64 quadros: cobertura 100 %, 0 lacunas, 0 quebras (IoU consecutivo mediano 0,93); \|Δc\| mediano 1,7 px por par (3,4 px/s aparentes); área varia ~1 % por par e orientação ~0,6°. Relatório `experiments/relatorios/p3_20261206.md`. **Achado**: o fundo mostra que a **câmera se move nos primeiros ~5 s** (−15 px em x de f0 para f15), o que explica o maior \|Δc\| e o primeiro trecho da trajetória; a câmera não foi compensada (observação manual no relatório). 62 de 64 máscaras tocam o topo (topo cortado). **P3 em uma linha**: no `caio-fixo`, exploratório, a pluma escura muda pouco entre quadros, e na segunda metade a orientação cai ~20° (topo inclinando para a esquerda); as medidas são aparentes e misturam o movimento inicial da câmera. **Reprodutibilidade**: num clone limpo, a propagação reproduz o mesmo id e as mesmas máscaras byte a byte (SC-002); 170 testes passam, inclusive os lentos. **Pendências**: compensar o movimento da câmera (opcional); a P4 continua sem vídeo elegível. |
 | 2026-12-06 | Spec 005 | `specs/005-era5/`. **Decisões do grupo**: nenhum vídeo permite a P4 (`caio-fixo` sem data, local e azimute; `fogos-arena` com câmera na mão, sem azimute e sem série). O ERA5 será montado por inteiro para o local e a hora do `fogos-arena` como **contexto meteorológico**, e a comparação de direções será validada só com dados sintéticos, com a P4 declarada **não testável**. Ainda não há conta no CDS: os testes usam um arquivo sintético, e o download real fica para depois, com o passo a passo da chave. **Padrões propostos**: níveis únicos `u10`/`v10`/`u100`/`v100`/`t2m` + relevo do modelo, ±0,5°, 22:00–05:00 UTC; célula mais próxima e bilinear; limiar de 45°, |Δx| ≥ 1 px e calmaria < 0,5 m s⁻¹. |
 | 2026-12-06 | Plano 005 | `specs/005-era5/`: plano, pesquisa (R1–R9), modelo de dados, contratos e quickstart. **Escolhas**: subpacote `plumas.era5`, sem PyTorch; dependências novas `netCDF4` 1.7.5.1.post1 e `cdsapi` 0.7.7 (mínima exigida pelo CDS); `~/.cdsapirc` com *personal access token*, fora do repositório; licença do conjunto aceita à mão na página do CDS (CC-BY 4.0); arquivo bruto pequeno versionado em `data/raw/era5/` com SHA-256; leitura tolerante (`valid_time`/`time`, longitude 0–360, zip); direção calculada depois de interpolar `u`/`v`; efeito de ±60 s do horário medido nas pontas; P4 por lado (Δx > 0 → azimute + 90°) e elegibilidade por `usos_permitidos` da spec 001. |
+| 2026-12-06 | Implementação 005 | `/speckit-implement`: comandos `era5 {pedido,baixar,registrar,contexto,p4}` e `relatorio p4`; dependências `netCDF4` e `cdsapi`; 210 testes passando, todos do ERA5 com NetCDF sintético e cliente CDS falso (sem rede). **Pedido** `fogos-arena-d9fc4fd6`: área `[-23.0, -47.0, -24.25, -45.75]` (6 × 6 células, arredondada para fora; a pesquisa dizia 5 × 5 por engano), 8 horas (2023-02-11 22:00 a 2023-02-12 05:00 UTC), variáveis `u10`, `v10`, `u100`, `v100`, `t2m`, `z`; o `caio-fixo` é recusado (sem local nem horário). **P4 não testável** nos dois originais: `fogos-arena` (câmera na mão, azimute desconhecido, sem série) e `caio-fixo` (pluma cortada, sem horário, local e azimute). Relatório `experiments/relatorios/p4_20261206.md`, com o contexto pendente do download. Limiares da P4 fixados em 2026-12-06 (45°, 1 px, 0,5 m s⁻¹, vento a 100 m). **Pendências**: criar a conta no CDS e seguir `docs/ERA5_CDS.md` (download, contexto e relatório reais, T025). |
 
 ### Decisões em aberto
 

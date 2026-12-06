@@ -42,12 +42,12 @@ Validado por `schemas/config_era5.schema.json`.
   "ponto": {"lat": -23.5457, "lon": -46.4726, "alt_m": 791.8, "incerteza_m": "desconhecido"},
   "inicio_utc": "2023-02-12T01:07:00Z", "fim_utc": "2023-02-12T01:07:06.668Z", "incerteza_s": 60,
   "janela": {"inicio": "2023-02-11T22:00:00Z", "fim": "2023-02-12T05:00:00Z", "horas": ["…"]},
-  "area": [-23.0, -47.0, -24.0, -46.0],
+  "area": [-23.0, -47.0, -24.25, -45.75],
   "cds": {"dataset": "reanalysis-era5-single-levels",
           "request": {"product_type": ["reanalysis"], "variable": ["…"], "year": ["2023"],
                       "month": ["02"], "day": ["11", "12"], "time": ["00:00", "…", "23:00"],
                       "data_format": "netcdf", "download_format": "unarchived",
-                      "area": [-23.0, -47.0, -24.0, -46.0]}},
+                      "area": [-23.0, -47.0, -24.25, -45.75]}},
   "produto": {"nome": "…", "doi": "…", "licenca": "…"},
   "variaveis": {"u10": "m s-1", "…": "…"}
 }
@@ -61,7 +61,7 @@ Validado por `schemas/config_era5.schema.json`.
 {"pedido": "fogos-arena-1a2b3c4d", "arquivo": "data/raw/era5/fogos-arena-1a2b3c4d.nc",
  "sha256": "…", "tamanho": 41234, "obtido_por": "cds", "obtido_em": "…",
  "servico": "cds.climate.copernicus.eu", "versionado": true,
- "conferencia": {"ok": true, "variaveis": ["u10", "…"], "horas": 16, "area": [-23.0, -47.0, -24.0, -46.0],
+ "conferencia": {"ok": true, "variaveis": ["u10", "…"], "horas": 16, "area": [-23.0, -47.0, -24.25, -45.75],
                  "expver": ["0001"], "problemas": []}}
 ```
 

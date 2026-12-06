@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Registro do arquivo ERA5 (spec 005)",
+  "type": "object",
+  "required": ["pedido", "arquivo", "sha256", "tamanho", "obtido_por", "obtido_em", "servico", "versionado",
+               "conferencia"],
+  "properties": {
+    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "tamanho": {"type": "integer", "minimum": 1},
+    "obtido_por": {"enum": ["cds", "manual"]},
+    "servico": {"anyOf": [{"type": "null"}, {"type": "string", "not": {"pattern": "key|token|:.*@"}}]},
+    "conferencia": {"type": "object", "required": ["ok", "variaveis", "horas", "area", "expver", "problemas"]}
+  }
+}

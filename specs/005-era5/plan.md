@@ -65,7 +65,7 @@ costuma levar minutos (SC-007: < 30 min do zero ao registro).
 - medidas da imagem só aparentes;
 - unidades físicas só para o ERA5.
 
-**Scale/Scope**: 1 pedido (`fogos-arena`), 5 × 5 células, 16 horas no arquivo e 8 na janela; P4
+**Scale/Scope**: 1 pedido (`fogos-arena`), 6 × 6 células, 16 horas no arquivo e 8 na janela; P4
 avaliada para 2 originais (ambos não testáveis).
 
 ## Constitution Check

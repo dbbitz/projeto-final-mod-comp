@@ -165,6 +165,19 @@ class Projeto:
     def temporal(self) -> Path:
         return self.caminho("data", "temporal")
 
+    # Etapa 005 (ERA5)
+    @property
+    def era5(self) -> Path:
+        return self.caminho("data", "era5")
+
+    @property
+    def raw_era5(self) -> Path:
+        return self.caminho("data", "raw", "era5")
+
+    @property
+    def external_era5(self) -> Path:
+        return self.caminho("data", "external", "era5")
+
     @property
     def figuras_p3(self) -> Path:
         return self.relatorios / "p3_figuras"
@@ -271,4 +284,21 @@ def carregar_config_temporal(projeto: Projeto, caminho: Path | str | None = None
     problemas = schemas.erros("config_temporal", cfg)
     if problemas:
         raise ErroUso("configuração temporal inválida: " + "; ".join(problemas))
+    return cfg
+
+
+CONFIG_ERA5 = Path("configs/era5.yaml")
+
+
+def carregar_config_era5(projeto: Projeto, caminho: Path | str | None = None) -> dict:
+    """Lê e valida ``configs/era5.yaml`` (spec 005)."""
+    from . import schemas
+
+    caminho = Path(caminho) if caminho else projeto.raiz / CONFIG_ERA5
+    if not caminho.exists():
+        raise ErroUso(f"configuração do ERA5 não encontrada: {caminho}")
+    cfg = yaml.safe_load(caminho.read_text(encoding="utf-8")) or {}
+    problemas = schemas.erros("config_era5", cfg)
+    if problemas:
+        raise ErroUso("configuração do ERA5 inválida: " + "; ".join(problemas))
     return cfg

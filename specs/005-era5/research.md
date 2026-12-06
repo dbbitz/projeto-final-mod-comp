@@ -32,7 +32,7 @@ Decisões da Fase 0. Cada uma traz a escolha, a justificativa e as alternativas 
 
 - **Decisão**:
   - **Área**: `[N, O, S, L]` = ponto ± 0,5°, arredondado para a grade de 0,25° para fora. Para o
-    `fogos-arena`, isso dá `[-23.0, -47.0, -24.0, -46.0]`, uma grade de 5 × 5 células.
+    `fogos-arena`, isso dá `[-23.0, -47.0, -24.25, -45.75]`, uma grade de 6 × 6 células (o ponto não cai num nó).
   - **Horas**: horas cheias de `floor(início) − 3 h` a `ceil(início + duração) + 3 h`. Para o
     `fogos-arena`, de 2023-02-11 22:00 a 2023-02-12 05:00 UTC, ou seja, 8 horas.
   - **Pedido ao CDS**: dias, meses e anos em listas e as horas em `time`. O CDS devolve o produto

@@ -333,7 +333,129 @@ def gerar_p3(projeto: Projeto, execucao: str | None = None) -> tuple[Path, dict]
     return caminho, r
 
 
+# ---------------------------------------------------------------- P4 e contexto do ERA5 (spec 005)
+
+
+def _n(v, casas=1, sufixo=""):
+    return "—" if v is None else f"{v:.{casas}f}".replace(".", ",") + sufixo
+
+
+def markdown_p4(projeto: Projeto, cfg: dict, pedido: dict | None, reg: dict | None, ctx: dict | None,
+                linhas: list[dict], p4s: list[dict]) -> str:
+    L = ["# Relatório P4 — ERA5: contexto meteorológico e compatibilidade de direções", "",
+         f"Gerado em {date.today().isoformat()}.", "",
+         "> Três grandezas distintas: (i) o **deslocamento aparente** na imagem (px); (ii) o **vento do ERA5**, "
+         "em escala de grade (m s⁻¹); (iii) uma trajetória de modelo físico (não usada). Compatibilidade de "
+         "direções é **associação**, nunca causalidade.", "",
+         "## Estado da P4", ""]
+    if not p4s:
+        L += ["Nenhuma avaliação registrada (`plumas era5 p4`).", ""]
+    for d in p4s:
+        if d["estado"] == "nao_testavel":
+            L += [f"**{d['original']}: não testável.** Motivos:", ""] + [f"- {m}" for m in d["motivos"]] + [""]
+        else:
+            r = d["resumo"]
+            L += [f"**{d['original']}: testável** (série `{d['execucao_temporal']}`, pedido `{d['pedido']}`, "
+                  f"azimute {d['azimute_graus']:g}°, {d['metodo_vento']}).", "",
+                  f"- compatíveis: {r['n_compativel']}; incompatíveis: "
+                  f"{r['n_incompativel']}; indeterminados: {r['n_indeterminado']}",
+                  f"- fração de compatíveis entre os determinados: {_n(r['fracao_compativel'], 2)}; "
+                  f"fração com sinal lateral concordante: {_n(r['fracao_sinal_concordante'], 2)}", ""]
+    lim = cfg["p4"]
+    L += [f"Limiares fixados em {lim.get('fixado_em')}, antes de qualquer comparação real: diferença angular ≤ "
+          f"{lim['limiar_graus']}°, |Δx| ≥ {lim['dx_minimo_px']} px, calmaria < {_n(lim['calmaria_m_s'])} m s⁻¹, "
+          f"vento a {lim['nivel_vento']}. Só o lado do deslocamento (Δx) entra: Δx > 0 → azimute + 90°; "
+          "Δx < 0 → azimute − 90°.", "",
+          "## Pedido ao ERA5", ""]
+    if pedido is None:
+        L += ["Nenhum pedido gravado (`plumas era5 pedido`).", ""]
+    else:
+        L += [f"- Pedido `{pedido['id']}` para `{pedido['original']}`: ponto ({pedido['ponto']['lat']}, "
+              f"{pedido['ponto']['lon']}), altitude {pedido['ponto'].get('alt_m')} m.",
+              f"- Vídeo: {pedido['inicio_utc']} a {pedido['fim_utc']} (UTC; incerteza ±{pedido['incerteza_s']:g} s).",
+              f"- Produto: {pedido['produto']['nome']} (doi:{pedido['produto']['doi']}; {pedido['produto']['licenca']}); "
+              f"grade de {_n(cfg['grade_graus'], 2)}°, horária.",
+              f"- Variáveis: " + ", ".join(f"`{k}` ({u})" for k, u in pedido["variaveis"].items()) + ".",
+              f"- Área [N, O, S, L]: {pedido['area']}; janela {pedido['janela']['inicio']} a {pedido['janela']['fim']} "
+              f"({len(pedido['janela']['horas'])} horas).", ""]
+        if reg is None:
+            L += ["**Contexto pendente**: o arquivo ainda não foi baixado. Siga `docs/ERA5_CDS.md` e rode "
+                  f"`plumas era5 baixar --pedido {pedido['id']}` e `plumas era5 contexto --pedido {pedido['id']}`.", ""]
+        else:
+            L += [f"- Arquivo: `{reg['arquivo']}` ({reg['tamanho']} bytes, SHA-256 `{reg['sha256']}`), obtido por "
+                  f"{reg['obtido_por']} em {reg['obtido_em']}.", ""]
+    if ctx:
+        L += ["## Contexto meteorológico no meio do vídeo", "",
+              f"Instante: {ctx['instante_meio_utc']} (interpolação linear no tempo).", "",
+              "| Método espacial | Vento 10 m | De onde vem (10 m) | Vento 100 m | De onde vem (100 m) | Temp. 2 m | Relevo do modelo | Local − modelo |",
+              "|---|---|---|---|---|---|---|---|"]
+        for m, x in ctx["meio_do_video"].items():
+            L.append(f"| {m} | {_n(x['vel10_m_s'])} m s⁻¹ | {_n(x['dir_de10_graus'], 0)}° | {_n(x['vel100_m_s'])} m s⁻¹ | "
+                     f"{_n(x['dir_de100_graus'], 0)}° | {_n(x['t2m_c'])} °C | {_n(x['relevo_modelo_m'], 0)} m | "
+                     f"{_n(x['dif_altitude_m'], 0)} m |")
+        dm, inc, cel = ctx["diferenca_entre_metodos"], ctx["variacao_na_incerteza_do_horario"], ctx["amplitude_entre_as_4_celulas"]
+        L += ["", f"- Diferença entre os métodos (100 m): {_n(dm['vel100_m_s'], 2)} m s⁻¹ e {_n(dm['dir100_graus'], 1)}°.",
+              f"- Variação dentro da incerteza do horário (100 m): {_n(inc['vel100_m_s'], 2)} m s⁻¹ e {_n(inc['dir100_graus'], 1)}°.",
+              f"- Amplitude entre as 4 células vizinhas (100 m): {_n(cel['vel100_m_s'], 2)} m s⁻¹ e {_n(cel['dir100_graus'], 1)}°.", "",
+              "### Janela de horas (bilinear)", "",
+              "| Hora (UTC) | Vento 10 m | De onde vem | Vento 100 m | De onde vem | Temp. 2 m |", "|---|---|---|---|---|---|"]
+        for ln in linhas:
+            if ln["tipo_instante"] == "hora" and ln["metodo_espacial"] == "bilinear":
+                f = lambda c: float(ln[c]) if ln[c] != "" else None
+                L.append(f"| {ln['instante_utc']} | {_n(f('vel10_m_s'))} m s⁻¹ | {_n(f('dir_de10_graus'), 0)}° | "
+                         f"{_n(f('vel100_m_s'))} m s⁻¹ | {_n(f('dir_de100_graus'), 0)}° | {_n(f('t2m_c'))} °C |")
+        L += ["", "Direção meteorológica: de onde o vento vem, 0° = norte, sentido horário. Convenção do ERA5: "
+              "u positivo = para leste; v positivo = para norte.", ""]
+    L += ["## Limitações", ""]
+    lims = (ctx["limitacoes"] if ctx else []) + (p4s[0]["limitacoes"] if p4s else [])
+    L += [f"- {x}" for x in dict.fromkeys(lims)] + [
+        "- O contexto do `fogos-arena` descreve o vento em escala de grade na hora dos fogos; ele **não** responde "
+        "à P4, que é não testável com os dados atuais.", "",
+        "## Citação e licença", "",
+        f"- {cfg['produto']['citacao']}", f"- {cfg['produto']['atribuicao']}",
+        f"- Licença do conjunto: {cfg['produto']['licenca']}.", ""]
+    return "\n".join(L)
+
+
+def gerar_p4(projeto: Projeto, pedido_id: str | None = None) -> tuple[Path, dict]:
+    import csv as _csv
+
+    from .config import carregar_config_era5
+
+    cfg = carregar_config_era5(projeto)
+    pasta_ped = projeto.era5 / "pedidos"
+    ids = sorted((c.stem for c in pasta_ped.glob("*.json")), key=lambda i: (pasta_ped / f"{i}.json").stat().st_mtime) \
+        if pasta_ped.exists() else []
+    if pedido_id and pedido_id not in ids:
+        raise ErroValidacao(f"pedido não encontrado: {pedido_id}")
+    pedido_id = pedido_id or (ids[-1] if ids else None)
+    pedido = json.loads((pasta_ped / f"{pedido_id}.json").read_text("utf-8")) if pedido_id else None
+    c_reg = projeto.raw_era5 / f"{pedido_id}.registro.json"
+    reg = json.loads(c_reg.read_text("utf-8")) if pedido_id and c_reg.exists() else None
+    pasta_ctx = projeto.era5 / str(pedido_id)
+    ctx, linhas = None, []
+    if reg and (pasta_ctx / "resumo.json").exists():
+        ctx = json.loads((pasta_ctx / "resumo.json").read_text("utf-8"))
+        with open(pasta_ctx / "contexto.csv", encoding="utf-8") as f:
+            linhas = list(_csv.DictReader(f))
+    p4s = [json.loads(c.read_text("utf-8")) for c in sorted((projeto.era5 / "p4").glob("*.json"))] \
+        if (projeto.era5 / "p4").exists() else []
+    if pedido is None and not p4s:
+        raise ErroValidacao("nada a relatar: rode 'plumas era5 pedido' e 'plumas era5 p4'")
+    projeto.relatorios.mkdir(parents=True, exist_ok=True)
+    caminho = projeto.relatorios / f"p4_{date.today().strftime('%Y%m%d')}.md"
+    caminho.write_text(markdown_p4(projeto, cfg, pedido, reg, ctx, linhas, p4s), encoding="utf-8")
+    return caminho, {"pedido": pedido_id, "contexto": ctx is not None, "p4": [d["estado"] for d in p4s]}
+
+
 def cli_relatorio(projeto: Projeto, args) -> int:
+    if args.acao == "p4":
+        with registrar_execucao(projeto, "relatorio_p4", vars(args)) as reg:
+            caminho, r = gerar_p4(projeto, args.pedido)
+            reg.adicionar_saida(caminho)
+        print(f"relatório P4: {projeto.relativo(caminho)} (pedido {r['pedido']}; contexto "
+              f"{'incluído' if r['contexto'] else 'pendente do download'}; P4: {', '.join(r['p4']) or '—'})")
+        return 0
     if args.acao == "p3":
         with registrar_execucao(projeto, "relatorio_p3", vars(args)) as reg:
             caminho, r = gerar_p3(projeto, args.execucao)

@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Configuração do ERA5 (spec 005)",
+  "type": "object",
+  "required": ["produto", "variaveis", "grade_graus", "area_margem_graus", "janela_horas", "formato",
+               "limite_versionar_mb", "p4"],
+  "properties": {
+    "produto": {"type": "object", "required": ["nome", "product_type", "doi", "licenca", "citacao", "atribuicao"]},
+    "variaveis": {"type": "object", "minProperties": 1,
+                  "additionalProperties": {"type": "object", "required": ["curto", "unidade"]}},
+    "grade_graus": {"type": "number", "exclusiveMinimum": 0},
+    "area_margem_graus": {"type": "number", "exclusiveMinimum": 0},
+    "janela_horas": {"type": "integer", "minimum": 0},
+    "formato": {"enum": ["netcdf"]},
+    "limite_versionar_mb": {"type": "number", "minimum": 0},
+    "p4": {"type": "object", "required": ["nivel_vento", "limiar_graus", "dx_minimo_px", "calmaria_m_s"],
+           "properties": {"nivel_vento": {"enum": ["10m", "100m"]},
+                          "limiar_graus": {"type": "number", "minimum": 0, "maximum": 180},
+                          "dx_minimo_px": {"type": "number", "minimum": 0},
+                          "calmaria_m_s": {"type": "number", "minimum": 0},
+                          "fixado_em": {"type": ["string", "null"]}}}
+  }
+}
