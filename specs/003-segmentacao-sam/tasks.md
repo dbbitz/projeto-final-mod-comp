@@ -236,9 +236,9 @@ foi adiada para a etapa 004 na clarificação de 2026-12-06 e não tem tarefas a
 ## Phase 7: Polish & Cross-Cutting
 
 - [X] T041 [P] Atualizar `docs/ROTEIRO.md` (estado da etapa 003) e a estrutura do `CLAUDE.md` (`configs/segmentacao.yaml`, `data/masks/`, `data/annotations/mascaras/`, `data/atributos/`, `experiments/avaliacoes_sam/`, `src/plumas/segmentacao/`)
-- [ ] T042 Conferir o SC-007 (131 quadros em < 30 min) com a execução do detector e o SC-002 com uma reexecução num clone limpo (mesmo id e mesmos SHA-256 das máscaras)
-- [ ] T043 Rodar `specs/003-segmentacao-sam/quickstart.md` do início ao fim e `uv run pytest` completo (incluindo `-m lento`)
-- [ ] T044 Registrar a conclusão da etapa 003 no `CLAUDE.md` (data, execução usada, resultado da P2 em uma linha, pendências)
+- [X] T042 *(2026-12-06: SC-002 ok num clone limpo, com mesmos ids e máscaras idênticas. SC-007 não medido nos 131 quadros, porque só 8 têm caixa: cerca de 5 s por caixa, com a carga do modelo incluída, o que projeta uns 10 min para 131 quadros. O pico de memória é de ~3,3 GB.)* Conferir o SC-007 (131 quadros em < 30 min) com a execução do detector e o SC-002 com uma reexecução num clone limpo (mesmo id e mesmos SHA-256 das máscaras)
+- [X] T043 *(2026-12-06: passos 0, 1, 3 (revisão e atributos), 4 (sem referências) e 5 executados; passo 2 não se aplica; `uv lock --check` ok; 154 testes passando, inclusive os lentos e o do SAM real.)* Rodar `specs/003-segmentacao-sam/quickstart.md` do início ao fim e `uv run pytest` completo (incluindo `-m lento`)
+- [X] T044 Registrar a conclusão da etapa 003 no `CLAUDE.md` (data, execução usada, resultado da P2 em uma linha, pendências)
 
 ---
 
