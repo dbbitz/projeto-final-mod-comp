@@ -31,7 +31,7 @@ Vídeo ou imagem imutável. Ficha em `data/metadata/originais/<id>.yaml`; arquiv
 | `arquivo` | caminho relativo a `data/raw/` | |
 | `origem_em_media` | caminho em `media/` | de onde foi copiado |
 | `sha256` | hex de 64 caracteres | conferido antes de cada processamento (FR-002) |
-| `autoria` | `grupo` \| `terceiros` \| `desconhecida` | FR-006: só `video-fogos.MP4` é `grupo` |
+| `autoria` | `grupo` \| `terceiros` \| `desconhecida` | FR-006: só `video-fogos.MP4` é `grupo`; os demais de `media/` são `terceiros` (clarificação 3) |
 | `fonte` | texto | quem gravou ou de onde veio |
 | `licenca` | texto ou `desconhecido` | |
 | `inicio_utc` | ISO 8601 UTC, estimado ou `desconhecido` | início da gravação |
@@ -72,7 +72,7 @@ Cada uso bloqueado vem acompanhado dos campos que o bloqueiam.
 | `caio-movel` (`pluma-incendio-fabrica.mp4`) | terceiros | treino_validacao | P3: câmera em veículo |
 | `caio-rodovia` (`novo-projeto-2-.avif`) | terceiros | treino_validacao | imagem |
 | `navio` | terceiros | treino_validacao | imagem |
-| `prototipo-1`, `prototipo-2` | desconhecida | treino_validacao | imagem; sem metadados |
+| `prototipo-1`, `prototipo-2` | terceiros | treino_validacao | imagem; sem metadados |
 
 **Conflito com o roteiro**: o `docs/ROTEIRO.md` e o registro de 2026-12-05 usam o `caio-fixo` como
 piloto da P3, mas o topo cortado o bloqueia pelo FR-005. O plano trata esse uso como **exploratório**

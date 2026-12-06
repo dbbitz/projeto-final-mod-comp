@@ -1,0 +1,76 @@
+{
+  "comando": "catalogar",
+  "argumentos": {
+    "origem": "media/novo-projeto-2-.avif",
+    "id": "caio-rodovia"
+  },
+  "config": {
+    "extracao": {
+      "taxa_quadros": 2,
+      "formato": "png"
+    },
+    "quase_duplicatas": {
+      "algoritmo": "phash",
+      "hash_size": 8,
+      "limiar_hamming": 6,
+      "faixa_folha_contatos": [
+        4,
+        9
+      ]
+    },
+    "divisao": {
+      "semente": 42,
+      "proporcao_treino_validacao": [
+        0.8,
+        0.2
+      ]
+    },
+    "pluma_pequena": {
+      "entrada_detector_px": 640,
+      "menor_lado_px": 32,
+      "fracao_minima_p5": 0.2
+    },
+    "negativos_publicos": {
+      "fonte": "figlib",
+      "deslocamento_max_s": -600,
+      "espacamento_min_s": 300,
+      "por_sequencia": 5,
+      "sequencias": 10
+    }
+  },
+  "semente": null,
+  "versoes": {
+    "python": "3.12.3",
+    "bibliotecas": {
+      "av": "19.0.2",
+      "ImageHash": "4.3.2",
+      "pillow": "13.0.0",
+      "numpy": "2.5.5",
+      "PyYAML": "6.0.4",
+      "jsonschema": "4.26.0",
+      "plumas": "0.1.0"
+    },
+    "git_commit": "04a043ecac83abb82e1b3696f0bd3ef96876b5a2",
+    "git_sujo": true
+  },
+  "entradas": [
+    {
+      "caminho": "media/novo-projeto-2-.avif",
+      "sha256": "20337576802eaa2bb8a576d2b5ec1aa4bb736fdfe8f2730e18148267855f475a"
+    }
+  ],
+  "saidas": [
+    {
+      "caminho": "data/raw/caio-rodovia/novo-projeto-2-.avif",
+      "sha256": "20337576802eaa2bb8a576d2b5ec1aa4bb736fdfe8f2730e18148267855f475a"
+    },
+    {
+      "caminho": "data/metadata/originais/caio-rodovia.yaml",
+      "sha256": "8c4b15ac995b52cef2e745ddf565857f619db8aeb39b5cb48fcfccb92315e5e9"
+    }
+  ],
+  "notas": [],
+  "inicio_utc": "2026-12-06T16:07:39.420368Z",
+  "fim_utc": "2026-12-06T16:07:39.444070Z",
+  "status": "ok"
+}

@@ -1,0 +1,76 @@
+{
+  "comando": "catalogar",
+  "argumentos": {
+    "origem": "media/pluma-2.jpg",
+    "id": "prototipo-2"
+  },
+  "config": {
+    "extracao": {
+      "taxa_quadros": 2,
+      "formato": "png"
+    },
+    "quase_duplicatas": {
+      "algoritmo": "phash",
+      "hash_size": 8,
+      "limiar_hamming": 6,
+      "faixa_folha_contatos": [
+        4,
+        9
+      ]
+    },
+    "divisao": {
+      "semente": 42,
+      "proporcao_treino_validacao": [
+        0.8,
+        0.2
+      ]
+    },
+    "pluma_pequena": {
+      "entrada_detector_px": 640,
+      "menor_lado_px": 32,
+      "fracao_minima_p5": 0.2
+    },
+    "negativos_publicos": {
+      "fonte": "figlib",
+      "deslocamento_max_s": -600,
+      "espacamento_min_s": 300,
+      "por_sequencia": 5,
+      "sequencias": 10
+    }
+  },
+  "semente": null,
+  "versoes": {
+    "python": "3.12.3",
+    "bibliotecas": {
+      "av": "19.0.2",
+      "ImageHash": "4.3.2",
+      "pillow": "13.0.0",
+      "numpy": "2.5.5",
+      "PyYAML": "6.0.4",
+      "jsonschema": "4.26.0",
+      "plumas": "0.1.0"
+    },
+    "git_commit": "04a043ecac83abb82e1b3696f0bd3ef96876b5a2",
+    "git_sujo": true
+  },
+  "entradas": [
+    {
+      "caminho": "media/pluma-2.jpg",
+      "sha256": "e7023c7339384a5da3966f9dbab7d1de6fd4ee82676650b2be4691442a1f7b84"
+    }
+  ],
+  "saidas": [
+    {
+      "caminho": "data/raw/prototipo-2/pluma-2.jpg",
+      "sha256": "e7023c7339384a5da3966f9dbab7d1de6fd4ee82676650b2be4691442a1f7b84"
+    },
+    {
+      "caminho": "data/metadata/originais/prototipo-2.yaml",
+      "sha256": "6e2ae8c9499810d3c15705808d242c9595937093526397d9cf992bfbc911877b"
+    }
+  ],
+  "notas": [],
+  "inicio_utc": "2026-12-06T16:07:40.002030Z",
+  "fim_utc": "2026-12-06T16:07:40.010906Z",
+  "status": "ok"
+}

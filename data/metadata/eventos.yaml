@@ -1,0 +1,15 @@
+# Eventos físicos observados (specs/001-dados/data-model.md, Evento).
+# "suspeito" agrupa por precaução (caso-limite "evento incerto" da spec).
+eventos:
+  - id: incendio-caio
+    descricao: incêndio na fábrica da Caio; os dois vídeos e o .avif aparentam mostrar o mesmo evento
+    certeza: suspeito
+  - id: fogos-arena-2023-02-11
+    descricao: queima de fogos no estacionamento da Neo Química Arena, São Paulo, 2023-02-11 22:07 (−03:00)
+    certeza: confirmado
+  - id: navio
+    descricao: pluma escura de navio (origem desconhecida)
+    certeza: confirmado
+  - id: prototipo
+    descricao: imagens do protótipo SAM, sem metadados; agrupadas por precaução
+    certeza: suspeito

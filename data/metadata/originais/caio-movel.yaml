@@ -1,0 +1,33 @@
+id: caio-movel
+tipo: video
+arquivo: caio-movel/pluma-incendio-fabrica.mp4
+origem_em_media: media/pluma-incendio-fabrica.mp4
+sha256: e2adb471bf29db16a9ca8affb6d7a72e5aa3495797e1b9ffa302ea44188dae29
+autoria: terceiros
+fonte: terceiros não identificados; arquivo recebido pelo grupo (ver docs/ROTEIRO.md, achados de 2026-12-01)
+licenca: desconhecido
+inicio_utc: desconhecido
+fuso_original: desconhecido
+local: desconhecido
+azimute_graus: desconhecido
+inclinacao_graus: desconhecido
+camera: desconhecido
+resolucao:
+  largura: 720
+  altura: 1272
+taxa_quadros: 30.0
+duracao_s: 24.1255
+rotacao_graus: 0
+condicoes:
+- camera_em_veiculo
+- texto_sobreposto
+- retrovisor
+- topo_cortado
+- duas_plumas
+- nuvens
+camera_estavel: false
+pluma_cortada: true
+posicao_fonte: desconhecido
+evento: incendio-caio
+sequencia: caio-movel
+observacoes: ''

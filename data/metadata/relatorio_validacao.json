@@ -1,0 +1,257 @@
+{
+  "gerado_em": "2026-12-06T16:08:01.752207Z",
+  "originais": [
+    {
+      "id": "caio-fixo",
+      "valida": true,
+      "erros": [],
+      "integridade": "ok",
+      "autoria": "terceiros",
+      "usos": [
+        "treino_validacao"
+      ],
+      "bloqueios": {
+        "teste_positivo": [
+          "autoria = terceiros (o teste exige material do grupo)"
+        ],
+        "P3": [
+          "pluma_cortada = true"
+        ],
+        "P4": [
+          "P3 bloqueada",
+          "inicio_utc = desconhecido",
+          "local = desconhecido",
+          "azimute_graus = desconhecido"
+        ]
+      },
+      "desconhecidos": [
+        "licenca",
+        "inicio_utc",
+        "fuso_original",
+        "local",
+        "azimute_graus",
+        "inclinacao_graus",
+        "camera",
+        "posicao_fonte"
+      ]
+    },
+    {
+      "id": "caio-movel",
+      "valida": true,
+      "erros": [],
+      "integridade": "ok",
+      "autoria": "terceiros",
+      "usos": [
+        "treino_validacao"
+      ],
+      "bloqueios": {
+        "teste_positivo": [
+          "autoria = terceiros (o teste exige material do grupo)"
+        ],
+        "P3": [
+          "camera_estavel = false",
+          "pluma_cortada = true"
+        ],
+        "P4": [
+          "P3 bloqueada",
+          "inicio_utc = desconhecido",
+          "local = desconhecido",
+          "azimute_graus = desconhecido"
+        ]
+      },
+      "desconhecidos": [
+        "licenca",
+        "inicio_utc",
+        "fuso_original",
+        "local",
+        "azimute_graus",
+        "inclinacao_graus",
+        "camera",
+        "posicao_fonte"
+      ]
+    },
+    {
+      "id": "caio-rodovia",
+      "valida": true,
+      "erros": [],
+      "integridade": "ok",
+      "autoria": "terceiros",
+      "usos": [
+        "treino_validacao"
+      ],
+      "bloqueios": {
+        "teste_positivo": [
+          "autoria = terceiros (o teste exige material do grupo)",
+          "tipo = imagem (positivos do teste vêm do vídeo próprio)"
+        ],
+        "P3": [
+          "tipo = imagem (P3 exige vídeo)",
+          "camera_estavel = desconhecido",
+          "pluma_cortada = true"
+        ],
+        "P4": [
+          "P3 bloqueada",
+          "inicio_utc = desconhecido",
+          "local = desconhecido",
+          "azimute_graus = desconhecido"
+        ]
+      },
+      "desconhecidos": [
+        "licenca",
+        "inicio_utc",
+        "fuso_original",
+        "local",
+        "azimute_graus",
+        "inclinacao_graus",
+        "camera",
+        "camera_estavel",
+        "posicao_fonte"
+      ]
+    },
+    {
+      "id": "fogos-arena",
+      "valida": true,
+      "erros": [],
+      "integridade": "ok",
+      "autoria": "grupo",
+      "usos": [
+        "teste_positivo"
+      ],
+      "bloqueios": {
+        "treino_validacao": [
+          "autoria = grupo (reservado ao teste)"
+        ],
+        "P3": [
+          "camera_estavel = false"
+        ],
+        "P4": [
+          "P3 bloqueada",
+          "azimute_graus = desconhecido"
+        ]
+      },
+      "desconhecidos": [
+        "azimute_graus",
+        "inclinacao_graus",
+        "camera",
+        "local.incerteza_m"
+      ]
+    },
+    {
+      "id": "navio",
+      "valida": true,
+      "erros": [],
+      "integridade": "ok",
+      "autoria": "terceiros",
+      "usos": [
+        "treino_validacao"
+      ],
+      "bloqueios": {
+        "teste_positivo": [
+          "autoria = terceiros (o teste exige material do grupo)",
+          "tipo = imagem (positivos do teste vêm do vídeo próprio)"
+        ],
+        "P3": [
+          "tipo = imagem (P3 exige vídeo)",
+          "camera_estavel = desconhecido",
+          "pluma_cortada = desconhecido"
+        ],
+        "P4": [
+          "P3 bloqueada",
+          "inicio_utc = desconhecido",
+          "local = desconhecido",
+          "azimute_graus = desconhecido"
+        ]
+      },
+      "desconhecidos": [
+        "licenca",
+        "inicio_utc",
+        "fuso_original",
+        "local",
+        "azimute_graus",
+        "inclinacao_graus",
+        "camera",
+        "camera_estavel",
+        "pluma_cortada",
+        "posicao_fonte"
+      ]
+    },
+    {
+      "id": "prototipo-1",
+      "valida": true,
+      "erros": [],
+      "integridade": "ok",
+      "autoria": "terceiros",
+      "usos": [
+        "treino_validacao"
+      ],
+      "bloqueios": {
+        "teste_positivo": [
+          "autoria = terceiros (o teste exige material do grupo)",
+          "tipo = imagem (positivos do teste vêm do vídeo próprio)"
+        ],
+        "P3": [
+          "tipo = imagem (P3 exige vídeo)",
+          "camera_estavel = desconhecido",
+          "pluma_cortada = desconhecido"
+        ],
+        "P4": [
+          "P3 bloqueada",
+          "inicio_utc = desconhecido",
+          "local = desconhecido",
+          "azimute_graus = desconhecido"
+        ]
+      },
+      "desconhecidos": [
+        "licenca",
+        "inicio_utc",
+        "fuso_original",
+        "local",
+        "azimute_graus",
+        "inclinacao_graus",
+        "camera",
+        "camera_estavel",
+        "pluma_cortada",
+        "posicao_fonte"
+      ]
+    },
+    {
+      "id": "prototipo-2",
+      "valida": true,
+      "erros": [],
+      "integridade": "ok",
+      "autoria": "terceiros",
+      "usos": [
+        "treino_validacao"
+      ],
+      "bloqueios": {
+        "teste_positivo": [
+          "autoria = terceiros (o teste exige material do grupo)",
+          "tipo = imagem (positivos do teste vêm do vídeo próprio)"
+        ],
+        "P3": [
+          "tipo = imagem (P3 exige vídeo)",
+          "camera_estavel = desconhecido",
+          "pluma_cortada = desconhecido"
+        ],
+        "P4": [
+          "P3 bloqueada",
+          "inicio_utc = desconhecido",
+          "local = desconhecido",
+          "azimute_graus = desconhecido"
+        ]
+      },
+      "desconhecidos": [
+        "licenca",
+        "inicio_utc",
+        "fuso_original",
+        "local",
+        "azimute_graus",
+        "inclinacao_graus",
+        "camera",
+        "camera_estavel",
+        "pluma_cortada",
+        "posicao_fonte"
+      ]
+    }
+  ]
+}
