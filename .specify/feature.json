@@ -1,3 +1,3 @@
 {
-  "feature_directory": "specs/002-detector-yolo"
+  "feature_directory": "specs/003-segmentacao-sam"
 }
