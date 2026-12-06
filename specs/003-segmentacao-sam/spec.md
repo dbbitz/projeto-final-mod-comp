@@ -10,6 +10,9 @@
 ### Session 2026-12-06
 
 - Q: Com quais caixas avaliar a P2? → A: Com as duas, lado a lado: as caixas de referência isolam o segmentador e as do detector medem o pipeline; positivos perdidos pelo detector contam como máscara vazia na segunda coluna.
+- Q: Quais quadros segmentar e revisar? → A: Todos os 131 quadros extraídos, inclusive os marcados como redundantes pelo pHash, para que a série temporal da etapa 004 fique completa.
+- Q: Como medir a variação da própria referência? → A: 14 quadros do teste (avaliação) e 10 de treino/validação (ajuste) com um anotador; 5 quadros do teste anotados de novo, às cegas, por outro integrante; o IoU entre anotadores é o teto de referência da P2.
+- Q: A propagação em vídeo (US5) entra nesta etapa? → A: Não; fica adiada para a etapa 004, a retomar se houver um vídeo com câmera fixa elegível para a P3. A US5 e o FR-023 ficam registrados, fora do escopo desta implementação.
 
 ## User Scenarios & Testing *(mandatory)*
 
@@ -134,7 +137,11 @@ consecutivos.
 
 ---
 
-### User Story 5 - Comparar com a propagação em vídeo (Priority: H3, opcional)
+### User Story 5 - Comparar com a propagação em vídeo (Priority: H3, adiada para a etapa 004)
+
+> **Adiada** (clarificação de 2026-12-06): fora do escopo da implementação da etapa 003. Os vídeos
+> atuais não servem (câmera na mão em `fogos-arena`, topo cortado em `caio-fixo`), e o disco tem
+> pouco espaço para um segundo modelo. Fica registrada para a etapa 004.
 
 Um integrante segmenta uma sequência a partir de um único prompt no primeiro quadro com detecção,
 propagando a máscara pelo vídeo. Depois compara o resultado com a segmentação quadro a quadro: na
@@ -202,6 +209,7 @@ tempo), mas fumaça translúcida e sem borda pode quebrar a premissa de "objeto"
   - fração da máscara fora da caixa;
   - fração da imagem;
   - as marcas `truncada`, `pequena`, `fundida`, `vazia` e `vazamento`, quando se aplicarem.
+- **FR-007a**: A segmentação MUST cobrir todos os quadros extraídos com previsões, inclusive os marcados como redundantes pelo pHash (spec 001). Toda proposta resultante MUST ser revisada. A redundância só importa para não contar duas vezes, na avaliação da P2, quadros quase idênticos.
 - **FR-008**: Quadros sem caixa acima do limiar MUST ser registrados como lacunas, com o motivo.
 - **FR-009**: O gerador automático de máscaras sem prompt MUST NOT ser usado para produzir propostas. No protótipo, nenhuma das 58 máscaras que ele gerou era a pluma (lição 3).
 - **FR-010**: A segmentação MUST ser determinística no mesmo ambiente: as mesmas entradas e a mesma configuração dão as mesmas máscaras.
@@ -234,6 +242,7 @@ tempo), mas fumaça translúcida e sem borda pode quebrar a premissa de "objeto"
 **Avaliação (P2)**
 
 - **FR-019**: Máscaras de referência MUST ser anotadas à mão com três classes: `pluma`, `incerto` (franja sem limite objetivo) e `fundo`. Os pixels `incerto` ficam fora de IoU, precisão e revocação.
+- **FR-019a**: O subconjunto de avaliação MUST ter 14 quadros (todos os positivos do teste) e o de ajuste 10 quadros de treino e validação de sequências diferentes. Cinco quadros da avaliação MUST ser anotados de novo por outro integrante, sem ver a primeira referência. O relatório MUST trazer o IoU entre os dois anotadores (fora os pixels `incerto` de qualquer um deles) como teto de concordância, ao lado do IoU do segmentador.
 - **FR-020**: Os quadros com referência MUST formar dois subconjuntos fixados antes da avaliação:
   - **ajuste**: só quadros de treino e validação, usados para escolher o critério e os parâmetros;
   - **avaliação**: só quadros do teste da divisão final.
@@ -245,9 +254,9 @@ tempo), mas fumaça translúcida e sem borda pode quebrar a premissa de "objeto"
   Na segunda fonte, cada referência sem caixa do detector conta como máscara vazia (IoU 0) e é listada à parte. Assim a diferença entre as duas colunas mostra o efeito do detector.
 - **FR-022**: O relatório da P2 MUST declarar as limitações: tamanho do subconjunto de avaliação, domínio do teste (pirotecnia noturna, câmera na mão), fração incerta das referências e a origem das caixas usadas como prompt.
 
-**Propagação em vídeo (opcional)**
+**Propagação em vídeo (adiada para a etapa 004)**
 
-- **FR-023**: Se a propagação em vídeo for implementada, as máscaras propagadas MUST passar pela mesma revisão e pelas mesmas métricas. A comparação com a segmentação quadro a quadro MUST usar os mesmos quadros e referências.
+- **FR-023**: Fora do escopo desta implementação (clarificação de 2026-12-06). Se a propagação em vídeo for implementada, as máscaras propagadas MUST passar pela mesma revisão e pelas mesmas métricas. A comparação com a segmentação quadro a quadro MUST usar os mesmos quadros e referências.
 
 ### Key Entities *(include if feature involves data)*
 
@@ -276,7 +285,8 @@ tempo), mas fumaça translúcida e sem borda pode quebrar a premissa de "objeto"
   - as proporções de revisão e a estabilidade da área;
   - as limitações;
   - a lista numerada das consultas à avaliação;
-  - as duas colunas por fonte de caixas (referência e detector).
+  - as duas colunas por fonte de caixas (referência e detector);
+  - o IoU entre os dois anotadores nos 5 quadros anotados em dobro.
   Nenhum parâmetro tem data de mudança posterior à primeira consulta sem uma nova versão registrada.
 - **SC-009**: Todo quadro extraído aparece ou na tabela de atributos ou na de lacunas, com o motivo.
 
@@ -288,7 +298,11 @@ tempo), mas fumaça translúcida e sem borda pode quebrar a premissa de "objeto"
   - o pouco espaço em disco: 1,6 GB livres, o que exclui modelos grandes como o `vit_h`.
 - **Critério de seleção**: ponto de partida, a confirmar no subconjunto de ajuste. Ele combina pouca área fora da caixa, poucas componentes e boa cobertura da caixa, a partir das lições 1, 2, 5 e 8 do protótipo. O pós-processamento parte do usado no protótipo: fechamento com borda replicada, ilhas < 1 % da maior componente e preenchimento de buracos.
 - **Ferramenta**: a correção de máscaras e a anotação das referências usam o CVAT, já adotado na spec 001, com regras novas em `docs/GUIA_ANOTACAO.md`.
-- **Tamanho do subconjunto de referência**: como padrão, todos os 14 positivos do teste (avaliação) e 10 quadros de treino e validação de sequências diferentes (ajuste). O grupo pode mudar esse número no `/speckit-clarify`.
+- **Tamanho do subconjunto de referência**: definido na clarificação de 2026-12-06 (FR-019a): 14 + 10 quadros, com 5 anotados em dobro.
 - **Dependência da etapa 002**: a etapa depende de uma versão do detector escolhida no T041 da spec 002. Antes disso, a segmentação pode partir das caixas de referência dos lotes do CVAT, o que permite revisar e ajustar sem esperar o treino.
 - **Super-resolução**: fica de fora; é a etapa 006. As caixas e as máscaras usam a resolução original dos quadros extraídos.
-- **Fora do escopo**: associação entre quadros e deslocamento `Δc_t` (etapa 004); qualquer conversão para metros; uso do gerador automático de máscaras.
+- **Fora do escopo**:
+  - associação entre quadros e deslocamento `Δc_t` (etapa 004);
+  - propagação em vídeo (US5, adiada para a 004);
+  - qualquer conversão para metros;
+  - uso do gerador automático de máscaras.
