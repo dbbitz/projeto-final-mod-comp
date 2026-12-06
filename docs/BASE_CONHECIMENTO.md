@@ -145,6 +145,13 @@ mapa de erros colorido (acerto / vazamento / perdido).
 
 - **Kirillov et al. (2023). *Segment Anything*.** ICCV. [arXiv:2304.02643](https://arxiv.org/abs/2304.02643).
   Modelo usado no protótipo.
+  - **Checkpoint da etapa 003** (baixado em 2026-12-06): `sam_vit_b_01ec64.pth`, ViT-B, 375 MB,
+    licença Apache-2.0. Fonte: `https://dl.fbaipublicfiles.com/segment_anything/sam_vit_b_01ec64.pth`.
+    SHA-256 `ec2df62732614e57411cdcf32a23ffdf28910380d03139ee0f4fcbe91eb8c912`, gravado em
+    `configs/segmentacao.yaml`. O arquivo fica fora do git, em `data/external/modelos/`, e roda pelo
+    Ultralytics (`build_sam_vit_b`): as chaves batem com as do checkpoint da Meta.
+  - O escore de cada hipótese é a IoU *prevista* pelo modelo, sem limite superior: no teste com o
+    checkpoint real, saíram valores um pouco acima de 1. Não interpretar como probabilidade.
 - **Ravi et al. (2024). *SAM 2: Segment Anything in Images and Videos*.**
   [arXiv:2408.00714](https://arxiv.org/abs/2408.00714) (ICLR 2025). Memória em fluxo: um prompt
   (caixa, pontos ou máscara) em um quadro é propagado pelo vídeo, gerando máscaras consistentes no

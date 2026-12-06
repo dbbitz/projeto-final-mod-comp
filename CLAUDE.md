@@ -25,9 +25,10 @@ specs/001-dados/                  # spec, plano, pesquisa, modelo de dados e con
 media/                            # vídeos e imagens de entrada (nunca alterados)
 docs/GUIA_ANOTACAO.md             # regras de anotação no CVAT (FR-018)
 src/plumas/                       # pacote e CLI `python -m plumas` (uv run python -m plumas --help)
-src/plumas/detector/              # detector YOLO (único subpacote que importa Ultralytics/PyTorch)
+src/plumas/detector/              # detector YOLO (importa Ultralytics/PyTorch)
+src/plumas/segmentacao/           # SAM ViT-B, revisão, atributos e P2 (também importa PyTorch)
 pyproject.toml, uv.lock           # dependências fixadas; `uv sync` e `uv run pytest`
-configs/                          # configurações YAML versionadas (dados.yaml, detector.yaml)
+configs/                          # configurações YAML versionadas (dados.yaml, detector.yaml, segmentacao.yaml)
 data/raw/                         # cópias verificadas dos originais (versionado)
 data/metadata/, data/splits/, data/annotations/   # fichas, divisões e rótulos (versionados)
 data/derived/, data/external/     # quadros e downloads públicos, regeneráveis (fora do git)
@@ -36,6 +37,11 @@ experiments/modelos/<versao>/     # pesos, registro e configuração de cada tre
 experiments/avaliacoes/<versao>/  # consultas ao teste: métricas, caixas, folhas FP/FN, observações
 experiments/relatorios/           # relatórios da P1
 data/predictions/<versao>/        # previsões do detector por original, para o SAM (versionado)
+data/masks/<execucao>/            # propostas do SAM, máscaras, revisão e correções (versionado)
+data/annotations/mascaras/        # sorteio e lotes de máscaras de referência da P2 (versionado)
+data/atributos/<execucao>/        # atributos aparentes, lacunas e dicionário de colunas (versionado)
+data/derived/sam/                 # hipóteses, intermediárias e figuras do SAM (fora do git)
+experiments/avaliacoes_sam/<execucao>/  # consultas da P2 (métricas)
 tests/                            # pytest: unit/ e integration/
 CLAUDE.md                         # este arquivo: regras e registro do processo
 ```
@@ -91,6 +97,7 @@ Registrar aqui, em ordem cronológica, as etapas concluídas e as decisões toma
 | 2026-12-06 | Spec e plano 002 | `specs/002-detector-yolo/`: spec com 5 clarificações (D-Fire como comparação em duas fases, `smoke` → `pluma` e `fire` descartado, recorte de 1.000 imagens, 3 sementes no projeto e no ajuste) e plano. **Escolhas**: Ultralytics 8.4.228 com **YOLO26n** (AGPL-3.0), PyTorch só CPU; 640 px; mosaico e inversão vertical desligados; limiar 0,25 e última época fixados antes do teste; avaliador próprio com *bootstrap*; divisão v2 herda os subconjuntos da v1. **Achados do ambiente**: RTX 4050 sem driver ativo e só 3,1 GB livres em disco (risco para o zip do D-Fire). |
 | 2026-12-06 | Implementação 002 (código) | `/speckit-implement`: 32 de 46 tarefas; 104 testes passando (inclusive treinos curtos sintéticos). Comandos `detector montar/treinar/avaliar/inspecionar/prever`, `dfire baixar/recortar`, `dividir --herdar` e `relatorio p1`. **Achados**: o `model.val()` do YOLO26 avalia previsões diferentes das do `predict`, então o avaliador próprio é conferido contra `match_predictions` + `ap_per_class` (R7); o Ultralytics troca o `PIL.Image.open` global e tenta `pip install` sozinho, o que foi neutralizado em `carregar_yolo()`; figuras por quadro ficam fora do git. **Pendentes**: anotação no CVAT (T017) e espaço para o zip do D-Fire (T034; 1,6 GB livres). |
 | 2026-12-06 | Spec e plano 003 | `specs/003-segmentacao-sam/`: spec com 4 clarificações (P2 com caixas de referência e do detector lado a lado; segmentar e revisar os 131 quadros; referência 14 + 10 quadros, 5 em dobro como teto entre anotadores; propagação em vídeo adiada para a 004) e plano. **Escolhas**: SAM ViT-B (checkpoint oficial da Meta, Apache-2.0) executado pelo Ultralytics já instalado, sem dependência nova; critério lexicográfico de seleção fixado no ajuste; revisão em YAML versionado e correções pelo CVAT (*Segmentation mask 1.1*). |
+| 2026-12-06 | Implementação 003 (código) | `/speckit-implement`: comandos `sam` (baixar, segmentar, figuras, revisar, exportar-cvat, importar-correcoes, importar-referencias, atributos, avaliar) e `relatorio p2`; 146 testes passando com um segmentador falso. **Decisões**: a P2 usa as máscaras automáticas (união das propostas por quadro), e a revisão é informada à parte; o CVAT exporta uma classe por pixel, então `incerto` é desenhado por cima de `pluma` (`docs/GUIA_ANOTACAO.md` §9); um quadro com referência e sem caixa do detector conta como IoU 0. Corrigido um defeito da 002: `IntegridadeViolada` chamada com um só argumento. **Checkpoint baixado e conferido (T010); o teste com o SAM real passa. **Pendentes**: segmentação real, revisão e anotação das referências. |
 
 ### Decisões em aberto
 

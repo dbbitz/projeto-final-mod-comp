@@ -5,7 +5,7 @@ modelo:
   arquitetura: vit_b
   url: https://dl.fbaipublicfiles.com/segment_anything/sam_vit_b_01ec64.pth
   licenca: Apache-2.0
-  sha256: ""                      # preenchido depois de 'plumas sam baixar' (T010)
+  sha256: "ec2df62732614e57411cdcf32a23ffdf28910380d03139ee0f4fcbe91eb8c912"   # conferido em 2026-12-06 (T010)
 prompts:
   pontos: nenhum                  # R3: só a caixa
 selecao:                          # R4: fixado no subconjunto de ajuste, antes da avaliação
