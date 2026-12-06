@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Recorte do D-Fire para o treino (spec 002, data-model)",
+  "type": "object",
+  "required": ["fonte", "sorteio", "itens", "removidos", "contagens"],
+  "properties": {
+    "fonte": {"type": "object", "required": ["repositorio", "licenca", "zip", "sha256_zip", "tamanho_zip"]},
+    "sorteio": {"type": "object", "required": ["semente", "n_total", "n_fumaca", "n_negativos"]},
+    "itens": {"type": "array", "items": {
+      "type": "object",
+      "required": ["id", "arquivo", "sha256", "phash", "categoria", "n_caixas_pluma", "n_caixas_fogo_descartadas"],
+      "properties": {
+        "id": {"type": "string", "pattern": "^dfire-"},
+        "arquivo": {"type": "string", "not": {"pattern": "(^|/)PublicDataset"}},
+        "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "phash": {"type": "string", "pattern": "^[0-9a-f]{16}$"},
+        "categoria": {"enum": ["so_fumaca", "fogo_e_fumaca", "so_fogo", "nada"]},
+        "n_caixas_pluma": {"type": "integer", "minimum": 0},
+        "n_caixas_fogo_descartadas": {"type": "integer", "minimum": 0}
+      }}},
+    "removidos": {"type": "array"},
+    "contagens": {"type": "object"}
+  }
+}

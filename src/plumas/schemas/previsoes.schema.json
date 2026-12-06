@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Previsões de uma versão de pesos para um original (spec 002, data-model)",
+  "type": "object",
+  "required": ["versao", "original", "limiar_operacional", "escore_minimo", "unidade", "divisao", "quadros"],
+  "properties": {
+    "versao": {"type": "string"},
+    "original": {"type": "string"},
+    "limiar_operacional": {"type": "number"},
+    "escore_minimo": {"type": "number"},
+    "unidade": {"type": "string"},
+    "divisao": {"type": "integer"},
+    "quadros": {"type": "array", "items": {
+      "type": "object",
+      "required": ["id", "subconjunto", "dentro_da_amostra", "largura", "altura", "caixas"],
+      "properties": {
+        "id": {"type": "string"},
+        "subconjunto": {"enum": ["treino", "validacao", "teste", "fora_da_divisao"]},
+        "dentro_da_amostra": {"type": "boolean"},
+        "largura": {"type": "integer"}, "altura": {"type": "integer"},
+        "caixas": {"type": "array", "items": {
+          "type": "object", "required": ["xyxy_px", "xywh_frac", "escore", "acima_do_limiar"],
+          "properties": {
+            "xyxy_px": {"type": "array", "items": {"type": "number"}, "minItems": 4, "maxItems": 4},
+            "xywh_frac": {"type": "array", "items": {"type": "number"}, "minItems": 4, "maxItems": 4},
+            "escore": {"type": "number"}, "acima_do_limiar": {"type": "boolean"}}}}
+      }}}
+  }
+}

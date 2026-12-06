@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Métricas de uma consulta ao teste (spec 002, data-model)",
+  "type": "object",
+  "required": ["versao", "consulta", "unidade", "divisao", "lote_teste", "limiares", "geral", "negativos",
+               "estratos", "avisos"],
+  "$defs": {
+    "valor": {"type": "object", "required": ["valor"],
+              "properties": {"valor": {"type": ["number", "null"]},
+                             "ic95": {"type": ["array", "null"], "items": {"type": ["number", "null"]}}}}
+  },
+  "properties": {
+    "versao": {"type": "string"},
+    "consulta": {"type": "integer", "minimum": 1},
+    "unidade": {"type": "string"},
+    "divisao": {"type": "object"},
+    "lote_teste": {"type": "object"},
+    "limiares": {"type": "object", "required": ["confianca", "iou"]},
+    "geral": {"type": "object",
+              "required": ["precisao", "revocacao", "f1", "map50", "map50_95", "n_quadros", "n_caixas_ref"],
+              "properties": {"precisao": {"$ref": "#/$defs/valor"}, "revocacao": {"$ref": "#/$defs/valor"},
+                             "f1": {"$ref": "#/$defs/valor"}, "map50": {"$ref": "#/$defs/valor"},
+                             "map50_95": {"$ref": "#/$defs/valor"}}},
+    "negativos": {"type": "object", "required": ["por_tipo", "por_origem"]},
+    "estratos": {"type": "object"},
+    "avisos": {"type": "array", "items": {"type": "string"}}
+  }
+}

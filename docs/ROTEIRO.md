@@ -178,6 +178,11 @@ experimentos; critério de "pluma pequena" que decide se P5 entra.
 
 **Objetivo**: treinar e avaliar um detector da classe "pluma" e entender onde ele erra.
 
+**Estado (2026-12-06)**: spec, plano e tarefas em `specs/002-detector-yolo/`; código implementado
+(`plumas detector montar|treinar|avaliar|inspecionar|prever`, `plumas dfire`, `plumas relatorio p1`)
+e testado com dados sintéticos. Os treinos reais esperam a anotação no CVAT (T017) e, para a
+comparação com o D-Fire, espaço em disco para o zip (T034).
+
 **Escopo**
 - Escolha e registro da versão (pacote Ultralytics e modelo base).
 - Treino com configuração versionada: `imgsz`, épocas, semente, aumento de dados plausível.

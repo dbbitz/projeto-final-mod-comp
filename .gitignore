@@ -17,3 +17,8 @@ Thumbs.db
 *.tmp
 .vscode/
 .idea/
+
+# Etapa 002: conjuntos montados e saídas brutas do treino (regeneráveis)
+data/derived/yolo/
+data/derived/treinos/
+/runs/

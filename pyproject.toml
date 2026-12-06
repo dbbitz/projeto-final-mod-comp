@@ -10,6 +10,9 @@ dependencies = [
     "numpy==2.5.5",
     "PyYAML==6.0.4",
     "jsonschema==4.26.0",
+    "ultralytics==8.4.228",
+    "torch==2.15.0",
+    "torchvision==0.29.2",
 ]
 
 [dependency-groups]
@@ -24,3 +27,14 @@ module-root = "src"
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+markers = ["lento: treino real curto (minutos no processador)"]
+
+# PyTorch só CPU: as rodas com CUDA não cabem no disco da estação (spec 002, R2).
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.uv.sources]
+torch = { index = "pytorch-cpu" }
+torchvision = { index = "pytorch-cpu" }

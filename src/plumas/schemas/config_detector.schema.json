@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Configuração do detector (spec 002, data-model)",
+  "type": "object",
+  "required": ["modelo_base", "comum", "avaliacao", "minimo_quadros_revisados", "configuracoes"],
+  "properties": {
+    "modelo_base": {
+      "type": "object",
+      "required": ["nome", "pacote", "sha256"],
+      "properties": {"nome": {"type": "string"}, "pacote": {"type": "string"}, "url": {"type": "string"},
+                     "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}}
+    },
+    "comum": {
+      "type": "object",
+      "required": ["imgsz", "lote", "otimizador", "lr0", "momentum", "workers", "threads", "deterministic", "aumento"],
+      "properties": {
+        "imgsz": {"type": "integer", "minimum": 32},
+        "lote": {"type": "integer", "minimum": 1},
+        "otimizador": {"type": "string"},
+        "lr0": {"type": "number", "exclusiveMinimum": 0},
+        "momentum": {"type": "number", "minimum": 0},
+        "workers": {"type": "integer", "minimum": 0},
+        "threads": {"type": "integer", "minimum": 1},
+        "deterministic": {"type": "boolean"},
+        "aumento": {"type": "object", "additionalProperties": {"type": "number"}},
+        "justificativa_aumento": {"type": "string"}
+      }
+    },
+    "avaliacao": {
+      "type": "object",
+      "required": ["limiar_confianca", "limiar_iou", "escore_minimo", "regra_epoca", "estrato_minimo", "bootstrap"],
+      "properties": {
+        "limiar_confianca": {"type": "number", "minimum": 0, "maximum": 1},
+        "limiar_iou": {"type": "number", "exclusiveMinimum": 0, "maximum": 1},
+        "escore_minimo": {"type": "number", "minimum": 0, "maximum": 1},
+        "regra_epoca": {"enum": ["ultima"]},
+        "estrato_minimo": {"type": "integer", "minimum": 1},
+        "bootstrap": {"type": "object", "required": ["n", "semente"],
+                      "properties": {"n": {"type": "integer", "minimum": 1}, "semente": {"type": "integer"}}}
+      }
+    },
+    "minimo_quadros_revisados": {"type": "integer", "minimum": 1},
+    "configuracoes": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "type": "object",
+        "required": ["partida", "epocas", "sementes", "fontes"],
+        "properties": {
+          "partida": {"type": "string"},
+          "epocas": {"type": "integer", "minimum": 1},
+          "sementes": {"type": "array", "items": {"type": "integer"}, "minItems": 1},
+          "fontes": {"type": "array", "items": {"enum": ["projeto", "dfire"]}, "minItems": 1}
+        }
+      }
+    }
+  }
+}

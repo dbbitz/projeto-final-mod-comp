@@ -21,12 +21,16 @@ _DESPACHO = {
     "dividir": ("plumas.divisao", "cli_dividir"),
     "anotacao": ("plumas.anotacao", "cli_anotacao"),
     "p5": ("plumas.p5", "cli_p5"),
+    # etapa 002: "detector" e "relatorio" importam o PyTorch só quando chamados
+    "dfire": ("plumas.dfire", "cli_dfire"),
+    "detector": ("plumas.detector.cli", "cli_detector"),
+    "relatorio": ("plumas.relatorio", "cli_relatorio"),
 }
 
 
 def montar_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(
-        prog="plumas", description="Dados, metadados e divisão do projeto de plumas (etapa 001)."
+        prog="plumas", description="Dados, divisão e detector do projeto de plumas (etapas 001 e 002)."
     )
     p.add_argument("--raiz", help="raiz do repositório (padrão: diretório atual ou $PLUMAS_RAIZ)")
     p.add_argument("--config", help="arquivo de configuração (padrão: configs/dados.yaml)")
@@ -61,6 +65,8 @@ def montar_parser() -> argparse.ArgumentParser:
     s.add_argument("--semente", type=int)
     s.add_argument("--finalizar", action="store_true")
     s.add_argument("--justificativa", help="obrigatória a partir da versão 2")
+    s.add_argument("--herdar", type=int, metavar="V",
+                   help="mantém os subconjuntos da versão final V e sorteia só os grupos novos (spec 002)")
 
     s = sub.add_parser("anotacao", help="preparar, importar e validar anotações do CVAT")
     ss = s.add_subparsers(dest="acao", required=True)
@@ -75,6 +81,41 @@ def montar_parser() -> argparse.ArgumentParser:
 
     s = sub.add_parser("p5", help="aplica o critério de pluma pequena (FR-021)")
     s.add_argument("--lote", required=True)
+
+    s = sub.add_parser("dfire", help="recorte do D-Fire para o treino (spec 002)")
+    ss = s.add_subparsers(dest="acao", required=True)
+    a = ss.add_parser("baixar", help="baixa o zip oficial (confere o espaço) ou registra um zip local")
+    a.add_argument("--destino", help="pasta de download (padrão: data/external/dfire)")
+    a.add_argument("--zip", help="zip já baixado (ex.: num disco externo)")
+    a = ss.add_parser("recortar", help="sorteia, extrai e converte as 1.000 imagens")
+    a.add_argument("--semente", type=int)
+    a.add_argument("--zip", help="zip a usar (padrão: o registrado por 'baixar')")
+
+    s = sub.add_parser("detector", help="treino, avaliação, inspeção e previsões (spec 002)")
+    ss = s.add_subparsers(dest="acao", required=True)
+    a = ss.add_parser("montar", help="monta o conjunto YOLO a partir da divisão e dos lotes")
+    a.add_argument("--divisao", type=int, required=True)
+    a.add_argument("--lotes", nargs="*", default=[], help="lotes de anotação de treino e validação")
+    a.add_argument("--fontes", default="projeto", help="projeto, dfire ou projeto,dfire")
+    a = ss.add_parser("treinar")
+    a.add_argument("--configuracao", required=True)
+    a.add_argument("--conjunto", required=True)
+    a.add_argument("--semente", type=int, help="padrão: todas as sementes da configuração")
+    a.add_argument("--partida", help="versão de pesos de partida (exigida por dfire_ajuste)")
+    a = ss.add_parser("avaliar")
+    a.add_argument("--versao", required=True)
+    a.add_argument("--lote-teste", required=True)
+    a = ss.add_parser("inspecionar")
+    a.add_argument("--versao", required=True)
+    a.add_argument("--consulta", type=int, help="padrão: a última")
+    a.add_argument("--nota", help="acrescenta uma observação datada (FR-015)")
+    a = ss.add_parser("prever")
+    a.add_argument("--versao", required=True)
+
+    s = sub.add_parser("relatorio", help="relatórios de resultados (spec 002)")
+    ss = s.add_subparsers(dest="acao", required=True)
+    a = ss.add_parser("p1", help="relatório da P1 a partir das avaliações registradas")
+    a.add_argument("--consultas", nargs="*", default=[], metavar="VERSAO:N")
     return p
 
 
