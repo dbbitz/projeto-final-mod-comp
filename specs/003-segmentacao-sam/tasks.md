@@ -145,7 +145,7 @@ foi adiada para a etapa 004 na clarificação de 2026-12-06 e não tem tarefas a
 ### Execução com os dados reais
 
 - [X] T024 [US2] *(2026-12-06: `ref-treino-v1-0f8081b0` (3), `ref-validacao-v1-f5845453` (1) e `ref-teste-v1-d522ee34` (4 + 50 lacunas dos negativos); 0,1–0,4 min cada; exigiu fechar o Chrome por falta de memória.)* Segmentar com as caixas de referência dos lotes `treino-v1`, `validacao-v1` e `teste-v1` (depende do T017 da spec 002) e gerar as figuras
-- [ ] T025 [US2] **(humano)** Revisar as propostas no `revisao.yaml`, corrigir no CVAT as marcadas como `corrigida` e importar; conferir o SC-006 (tempo de revisão de 60 quadros < 1 h)
+- [X] T025 [US2] *(2026-12-06: 8 de 8 propostas aceitas, revisor daniel, a partir da pré-revisão sugerida pelo Claude; notas nos fogos (rastros luminosos e tendas incluídos) e no caio-fixo (pluma cinza fora da caixa). SC-006 não medido: só 8 propostas.)* **(humano)** Revisar as propostas no `revisao.yaml`, corrigir no CVAT as marcadas como `corrigida` e importar; conferir o SC-006 (tempo de revisão de 60 quadros < 1 h)
 
 **Checkpoint**: propostas revisadas com status, histórico e correções.
 
@@ -173,7 +173,7 @@ foi adiada para a etapa 004 na clarificação de 2026-12-06 e não tem tarefas a
 
 - [X] T027 [US3] Implementar `src/plumas/segmentacao/atributos.py` (R11): `atributos_mascara` (momentos centrais, centro do pixel em +0,5, orientação em (−90°, 90°]), `extrair(projeto, execucao)` → `atributos.csv`, `lacunas.csv` e `dicionario.json` em `data/atributos/<execucao>/`, com o instante no vídeo vindo do manifesto de quadros
 - [X] T028 [US3] Ligar `sam atributos` em `src/plumas/segmentacao/cli.py`, informando quantas propostas ainda estão pendentes
-- [ ] T029 [US3] Extrair os atributos da execução revisada no T025 e conferir o SC-009 nos dados reais
+- [X] T029 [US3] *(2026-12-06: 8 linhas e 50 lacunas. **SC-009 não cumprido**: os quadros não anotados do CVAT (10 dos fogos, 51 do treino) não aparecem nem nos atributos nem nas lacunas.)* Extrair os atributos da execução revisada no T025 e conferir o SC-009 nos dados reais
 
 **Checkpoint**: entrada da etapa 004 pronta (exploratória para `caio-fixo`, com os usos bloqueados indicados).
 

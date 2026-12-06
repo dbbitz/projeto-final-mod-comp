@@ -8,26 +8,41 @@
 execucao: ref-treino-v1-0f8081b0
 propostas:
   caio-fixo_f000000-c0:
-    status: pendente
+    status: aceita
     motivo: null
-    nota: null
-    revisor: null
-    data: null
+    nota: a pluma cinza à esquerda ficou fora porque a caixa não a inclui (problema da anotação, não do SAM)
+    revisor: daniel
+    data: '2026-12-06T21:55:51.527808Z'
     correcao: null
-    historico: []
+    historico:
+    - status: pendente
+      motivo: null
+      nota: null
+      revisor: null
+      data: null
   caio-fixo_f000015-c0:
-    status: pendente
+    status: aceita
     motivo: null
-    nota: null
-    revisor: null
-    data: null
+    nota: a pluma cinza à esquerda ficou fora porque a caixa não a inclui (problema da anotação, não do SAM)
+    revisor: daniel
+    data: '2026-12-06T21:55:51.527808Z'
     correcao: null
-    historico: []
+    historico:
+    - status: pendente
+      motivo: null
+      nota: null
+      revisor: null
+      data: null
   prototipo-2_f000000-c0:
-    status: pendente
+    status: aceita
     motivo: null
     nota: null
-    revisor: null
-    data: null
+    revisor: daniel
+    data: '2026-12-06T21:55:51.527808Z'
     correcao: null
-    historico: []
+    historico:
+    - status: pendente
+      motivo: null
+      nota: null
+      revisor: null
+      data: null
