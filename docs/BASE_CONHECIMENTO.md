@@ -145,11 +145,28 @@ mapa de erros colorido (acerto / vazamento / perdido).
 
 - **Kirillov et al. (2023). *Segment Anything*.** ICCV. [arXiv:2304.02643](https://arxiv.org/abs/2304.02643).
   Modelo usado no protótipo.
+  - **Checkpoint da etapa 003** (baixado em 2026-12-06): `sam_vit_b_01ec64.pth`, ViT-B, 375 MB,
+    licença Apache-2.0. Fonte: `https://dl.fbaipublicfiles.com/segment_anything/sam_vit_b_01ec64.pth`.
+    SHA-256 `ec2df62732614e57411cdcf32a23ffdf28910380d03139ee0f4fcbe91eb8c912`, gravado em
+    `configs/segmentacao.yaml`. O arquivo fica fora do git, em `data/external/modelos/`, e roda pelo
+    Ultralytics (`build_sam_vit_b`): as chaves batem com as do checkpoint da Meta.
+  - O escore de cada hipótese é a IoU *prevista* pelo modelo, sem limite superior: no teste com o
+    checkpoint real, saíram valores um pouco acima de 1. Não interpretar como probabilidade.
 - **Ravi et al. (2024). *SAM 2: Segment Anything in Images and Videos*.**
   [arXiv:2408.00714](https://arxiv.org/abs/2408.00714) (ICLR 2025). Memória em fluxo: um prompt
   (caixa, pontos ou máscara) em um quadro é propagado pelo vídeo, gerando máscaras consistentes no
   tempo. Candidato natural para §8, mas fumaça translúcida e sem borda pode quebrar a premissa de
   "objeto". Comparar com SAM por quadro + caixas do YOLO.
+  - **Checkpoint da etapa 004** (baixado em 2026-12-06): `sam2.1_hiera_tiny.pt`, SAM 2.1 *tiny*,
+    156 MB, licença Apache-2.0. Fonte:
+    `https://dl.fbaipublicfiles.com/segment_anything_2/092824/sam2.1_hiera_tiny.pt`; SHA-256
+    `7402e0d864fa82708a20fbd15bc84245c2f26dff0eb43a4b5b93452deb34be69`.
+  - **Adaptador** (`src/plumas/segmentacao/propagacao.py`): o `SAM2VideoPredictor` do Ultralytics
+    8.4.228 roda sobre os PNG extraídos com um *dataset* mínimo (`mode="video"`, `frames`, `frame`) e
+    `batch = ([caminho], [bgr], [""])`. O modelo é montado com `build_sam2_t`, e o nome do arquivo
+    precisa conter `sam2.1`. CPU: ~2,7 s por quadro e pico de 1,3 GB. O escore devolvido é binário.
+  - **Resultado no `caio-fixo`** (etapa 004): a máscara acompanha a coluna escura nos 64 quadros, sem
+    perder o objeto. Concorda com o SAM ViT-B por quadro (IoU 0,92 e 0,95 em f0 e f15).
 - **"Promptable Fire Segmentation: Unleashing SAM2's..." (2025).**
   [arXiv:2510.21782](https://arxiv.org/abs/2510.21782). Caixas como prompt para SAM 2 em vídeo de
   fogo (chamas, não fumaça). Modelo de pipeline YOLO → SAM 2. *Status: resumo pela busca.*

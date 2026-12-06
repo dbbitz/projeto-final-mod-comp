@@ -1,0 +1,328 @@
+{
+  "divisao": 1,
+  "subconjunto": "teste",
+  "pasta_envio": "data/derived/cvat/v1_teste",
+  "n_quadros": 64,
+  "quadros": [
+    {
+      "quadro": "figlib-20171016_FIRE_sdsc-e-mobo-c_1508159031",
+      "subconjunto": "teste",
+      "tipo": "negativo_publico"
+    },
+    {
+      "quadro": "figlib-20171016_FIRE_sdsc-e-mobo-c_1508159391",
+      "subconjunto": "teste",
+      "tipo": "negativo_publico"
+    },
+    {
+      "quadro": "figlib-20171016_FIRE_sdsc-e-mobo-c_1508159751",
+      "subconjunto": "teste",
+      "tipo": "negativo_publico"
+    },
+    {
+      "quadro": "figlib-20171016_FIRE_sdsc-e-mobo-c_1508160111",
+      "subconjunto": "teste",
+      "tipo": "negativo_publico"
+    },
+    {
+      "quadro": "figlib-20171016_FIRE_sdsc-e-mobo-c_1508160471",
+      "subconjunto": "teste",
+      "tipo": "negativo_publico"
+    },
+    {
+      "quadro": "figlib-20180813_FIRE_bh-s-mobo-c_1534194854",
+      "subconjunto": "teste",
+      "tipo": "negativo_publico"
+    },
+    {
+      "quadro": "figlib-20180813_FIRE_bh-s-mobo-c_1534195214",
+      "subconjunto": "teste",
+      "tipo": "negativo_publico"
+    },
+    {
+      "quadro": "figlib-20180813_FIRE_bh-s-mobo-c_1534195574",
+      "subconjunto": "teste",
+      "tipo": "negativo_publico"
+    },
+    {
+      "quadro": "figlib-20180813_FIRE_bh-s-mobo-c_1534195934",
+      "subconjunto": "teste",
+      "tipo": "negativo_publico"
+    },
+    {
+      "quadro": "figlib-20180813_FIRE_bh-s-mobo-c_1534196294",
+      "subconjunto": "teste",
+      "tipo": "negativo_publico"
+    },
+    {
+      "quadro": "figlib-20190813_FIRE_69bravo-e-mobo-c_1565728784",
+      "subconjunto": "teste",
+      "tipo": "negativo_publico"
+    },
+    {
+      "quadro": "figlib-20190813_FIRE_69bravo-e-mobo-c_1565729144",
+      "subconjunto": "teste",
+      "tipo": "negativo_publico"
+    },
+    {
+      "quadro": "figlib-20190813_FIRE_69bravo-e-mobo-c_1565729504",
+      "subconjunto": "teste",
+      "tipo": "negativo_publico"
+    },
+    {
+      "quadro": "figlib-20190813_FIRE_69bravo-e-mobo-c_1565729864",
+      "subconjunto": "teste",
+      "tipo": "negativo_publico"
+    },
+    {
+      "quadro": "figlib-20190813_FIRE_69bravo-e-mobo-c_1565730224",
+      "subconjunto": "teste",
+      "tipo": "negativo_publico"
+    },
+    {
+      "quadro": "figlib-20190925_FIRE_wc-e-mobo-c_1569440000",
+      "subconjunto": "teste",
+      "tipo": "negativo_publico"
+    },
+    {
+      "quadro": "figlib-20190925_FIRE_wc-e-mobo-c_1569440360",
+      "subconjunto": "teste",
+      "tipo": "negativo_publico"
+    },
+    {
+      "quadro": "figlib-20190925_FIRE_wc-e-mobo-c_1569440720",
+      "subconjunto": "teste",
+      "tipo": "negativo_publico"
+    },
+    {
+      "quadro": "figlib-20190925_FIRE_wc-e-mobo-c_1569441080",
+      "subconjunto": "teste",
+      "tipo": "negativo_publico"
+    },
+    {
+      "quadro": "figlib-20190925_FIRE_wc-e-mobo-c_1569441440",
+      "subconjunto": "teste",
+      "tipo": "negativo_publico"
+    },
+    {
+      "quadro": "figlib-20201105_Roundfire_om-e-mobo-c_1604612197",
+      "subconjunto": "teste",
+      "tipo": "negativo_publico"
+    },
+    {
+      "quadro": "figlib-20201105_Roundfire_om-e-mobo-c_1604612557",
+      "subconjunto": "teste",
+      "tipo": "negativo_publico"
+    },
+    {
+      "quadro": "figlib-20201105_Roundfire_om-e-mobo-c_1604612917",
+      "subconjunto": "teste",
+      "tipo": "negativo_publico"
+    },
+    {
+      "quadro": "figlib-20201105_Roundfire_om-e-mobo-c_1604613277",
+      "subconjunto": "teste",
+      "tipo": "negativo_publico"
+    },
+    {
+      "quadro": "figlib-20201105_Roundfire_om-e-mobo-c_1604613637",
+      "subconjunto": "teste",
+      "tipo": "negativo_publico"
+    },
+    {
+      "quadro": "figlib-20240721_EagleFire_stgo-n-mobo-c_1721545295",
+      "subconjunto": "teste",
+      "tipo": "negativo_publico"
+    },
+    {
+      "quadro": "figlib-20240721_EagleFire_stgo-n-mobo-c_1721545715",
+      "subconjunto": "teste",
+      "tipo": "negativo_publico"
+    },
+    {
+      "quadro": "figlib-20240721_EagleFire_stgo-n-mobo-c_1721546076",
+      "subconjunto": "teste",
+      "tipo": "negativo_publico"
+    },
+    {
+      "quadro": "figlib-20240721_EagleFire_stgo-n-mobo-c_1721546495",
+      "subconjunto": "teste",
+      "tipo": "negativo_publico"
+    },
+    {
+      "quadro": "figlib-20240721_EagleFire_stgo-n-mobo-c_1721546855",
+      "subconjunto": "teste",
+      "tipo": "negativo_publico"
+    },
+    {
+      "quadro": "figlib-20240724_GroveFire_tp-w-mobo-c_1721849085",
+      "subconjunto": "teste",
+      "tipo": "negativo_publico"
+    },
+    {
+      "quadro": "figlib-20240724_GroveFire_tp-w-mobo-c_1721849446",
+      "subconjunto": "teste",
+      "tipo": "negativo_publico"
+    },
+    {
+      "quadro": "figlib-20240724_GroveFire_tp-w-mobo-c_1721849806",
+      "subconjunto": "teste",
+      "tipo": "negativo_publico"
+    },
+    {
+      "quadro": "figlib-20240724_GroveFire_tp-w-mobo-c_1721850166",
+      "subconjunto": "teste",
+      "tipo": "negativo_publico"
+    },
+    {
+      "quadro": "figlib-20240724_GroveFire_tp-w-mobo-c_1721850526",
+      "subconjunto": "teste",
+      "tipo": "negativo_publico"
+    },
+    {
+      "quadro": "figlib-20240802_WarnersFire_sojr-s-mobo-c_1722629248",
+      "subconjunto": "teste",
+      "tipo": "negativo_publico"
+    },
+    {
+      "quadro": "figlib-20240802_WarnersFire_sojr-s-mobo-c_1722629608",
+      "subconjunto": "teste",
+      "tipo": "negativo_publico"
+    },
+    {
+      "quadro": "figlib-20240802_WarnersFire_sojr-s-mobo-c_1722630028",
+      "subconjunto": "teste",
+      "tipo": "negativo_publico"
+    },
+    {
+      "quadro": "figlib-20240802_WarnersFire_sojr-s-mobo-c_1722630388",
+      "subconjunto": "teste",
+      "tipo": "negativo_publico"
+    },
+    {
+      "quadro": "figlib-20240802_WarnersFire_sojr-s-mobo-c_1722630749",
+      "subconjunto": "teste",
+      "tipo": "negativo_publico"
+    },
+    {
+      "quadro": "figlib-20250101_Fire_dwpgm-s-mobo-c_1735716752",
+      "subconjunto": "teste",
+      "tipo": "negativo_publico"
+    },
+    {
+      "quadro": "figlib-20250101_Fire_dwpgm-s-mobo-c_1735717112",
+      "subconjunto": "teste",
+      "tipo": "negativo_publico"
+    },
+    {
+      "quadro": "figlib-20250101_Fire_dwpgm-s-mobo-c_1735717473",
+      "subconjunto": "teste",
+      "tipo": "negativo_publico"
+    },
+    {
+      "quadro": "figlib-20250101_Fire_dwpgm-s-mobo-c_1735717833",
+      "subconjunto": "teste",
+      "tipo": "negativo_publico"
+    },
+    {
+      "quadro": "figlib-20250101_Fire_dwpgm-s-mobo-c_1735718193",
+      "subconjunto": "teste",
+      "tipo": "negativo_publico"
+    },
+    {
+      "quadro": "figlib-20250617_MonteFire_cp-w-mobo-c_1750194270",
+      "subconjunto": "teste",
+      "tipo": "negativo_publico"
+    },
+    {
+      "quadro": "figlib-20250617_MonteFire_cp-w-mobo-c_1750194690",
+      "subconjunto": "teste",
+      "tipo": "negativo_publico"
+    },
+    {
+      "quadro": "figlib-20250617_MonteFire_cp-w-mobo-c_1750195050",
+      "subconjunto": "teste",
+      "tipo": "negativo_publico"
+    },
+    {
+      "quadro": "figlib-20250617_MonteFire_cp-w-mobo-c_1750195410",
+      "subconjunto": "teste",
+      "tipo": "negativo_publico"
+    },
+    {
+      "quadro": "figlib-20250617_MonteFire_cp-w-mobo-c_1750195770",
+      "subconjunto": "teste",
+      "tipo": "negativo_publico"
+    },
+    {
+      "quadro": "fogos-arena_f000000",
+      "subconjunto": "teste",
+      "tipo": "original"
+    },
+    {
+      "quadro": "fogos-arena_f000015",
+      "subconjunto": "teste",
+      "tipo": "original"
+    },
+    {
+      "quadro": "fogos-arena_f000030",
+      "subconjunto": "teste",
+      "tipo": "original"
+    },
+    {
+      "quadro": "fogos-arena_f000045",
+      "subconjunto": "teste",
+      "tipo": "original"
+    },
+    {
+      "quadro": "fogos-arena_f000060",
+      "subconjunto": "teste",
+      "tipo": "original"
+    },
+    {
+      "quadro": "fogos-arena_f000075",
+      "subconjunto": "teste",
+      "tipo": "original"
+    },
+    {
+      "quadro": "fogos-arena_f000090",
+      "subconjunto": "teste",
+      "tipo": "original"
+    },
+    {
+      "quadro": "fogos-arena_f000105",
+      "subconjunto": "teste",
+      "tipo": "original"
+    },
+    {
+      "quadro": "fogos-arena_f000120",
+      "subconjunto": "teste",
+      "tipo": "original"
+    },
+    {
+      "quadro": "fogos-arena_f000135",
+      "subconjunto": "teste",
+      "tipo": "original"
+    },
+    {
+      "quadro": "fogos-arena_f000150",
+      "subconjunto": "teste",
+      "tipo": "original"
+    },
+    {
+      "quadro": "fogos-arena_f000165",
+      "subconjunto": "teste",
+      "tipo": "original"
+    },
+    {
+      "quadro": "fogos-arena_f000180",
+      "subconjunto": "teste",
+      "tipo": "original"
+    },
+    {
+      "quadro": "fogos-arena_f000195",
+      "subconjunto": "teste",
+      "tipo": "original"
+    }
+  ]
+}

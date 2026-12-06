@@ -1,0 +1,8 @@
+quadro,tipo,x1_px,y1_px,x2_px,y2_px,xc_frac,yc_frac,w_frac,h_frac,escore,classe,iou,tipo_visual,fundida,tipo_negativo,origem
+figlib-20240802_WarnersFire_sojr-s-mobo-c_1722629608,prev,603.1,31.5,1243.2,576.0,0.300498,0.1483,0.208377,0.265871,0.3347,FP,0.0,,,nuvem,publico
+figlib-20240802_WarnersFire_sojr-s-mobo-c_1722630749,prev,632.1,31.9,1189.6,575.9,0.296507,0.148391,0.181481,0.265591,0.4509,FP,0.0,,,nuvem,publico
+figlib-20240802_WarnersFire_sojr-s-mobo-c_1722630749,prev,215.8,34.1,713.6,634.6,0.151265,0.163245,0.162047,0.293196,0.375,FP,0.0,,,nuvem,publico
+fogos-arena_f000000,ref,0.0,9.1,700.8,1103.3,0.486667,0.434531,0.973333,0.854781,,FN,0.0,branca,sim,,proprio
+fogos-arena_f000015,ref,2.3,45.9,714.8,1180.3,0.497993,0.47898,0.989569,0.886242,,FN,0.0,branca,sim,,proprio
+fogos-arena_f000030,ref,0.0,135.2,709.5,1152.3,0.492743,0.502914,0.985486,0.794609,,FN,0.0,branca,sim,,proprio
+fogos-arena_f000045,ref,12.8,115.9,700.8,1029.7,0.495569,0.447527,0.955528,0.713914,,FN,0.0,branca,sim,,proprio

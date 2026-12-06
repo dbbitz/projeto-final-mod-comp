@@ -1,0 +1,149 @@
+{
+  "versao": "projeto-s44-454fdd7c",
+  "consulta": 1,
+  "configuracao": "projeto",
+  "semente": 44,
+  "unidade": "caixas em pixels e fração da imagem (aparente)",
+  "divisao": {
+    "versao": 1,
+    "sha256": "2d9aa506fa898b8ba030fc4a9c38134a318513ad45accf11a71acf58561e3d14"
+  },
+  "lote_teste": {
+    "nome": "teste-v1",
+    "sha256": "f61072eccff4a9fd086e3478ff4cf9b5648be349e7844293aedf2980549cfa84"
+  },
+  "limiares": {
+    "confianca": 0.25,
+    "iou": 0.5,
+    "escore_minimo_ap": 0.001,
+    "regra_epoca": "ultima"
+  },
+  "bootstrap": {
+    "n": 1000,
+    "semente": 42
+  },
+  "geral": {
+    "precisao": {
+      "valor": 0.0,
+      "ic95": [
+        0.0,
+        0.0
+      ]
+    },
+    "revocacao": {
+      "valor": 0.0,
+      "ic95": [
+        0.0,
+        0.0
+      ]
+    },
+    "f1": {
+      "valor": 0.0,
+      "ic95": [
+        0.0,
+        0.0
+      ]
+    },
+    "map50": {
+      "valor": 0.023121387283236997,
+      "ic95": [
+        0.006012372844672101,
+        0.05138957816377169
+      ]
+    },
+    "map50_95": {
+      "valor": 0.008108718386289498,
+      "ic95": [
+        0.0013147088103534095,
+        0.021716087643729714
+      ]
+    },
+    "vp": 0,
+    "fp": 32,
+    "fn": 4,
+    "n_quadros": 54,
+    "n_caixas_ref": 4
+  },
+  "negativos": {
+    "por_tipo": {
+      "ceu_claro": {
+        "n": 10,
+        "taxa_fp": 0.5,
+        "deteccoes_por_imagem": 1.0
+      },
+      "nevoa_seca": {
+        "n": 15,
+        "taxa_fp": 0.3333333333333333,
+        "deteccoes_por_imagem": 0.3333333333333333
+      },
+      "nuvem": {
+        "n": 25,
+        "taxa_fp": 0.56,
+        "deteccoes_por_imagem": 0.64
+      }
+    },
+    "por_origem": {
+      "publico": {
+        "n": 50,
+        "taxa_fp": 0.48,
+        "deteccoes_por_imagem": 0.62
+      }
+    },
+    "geral": {
+      "n": 50,
+      "taxa_fp": 0.48,
+      "ic95": [
+        0.34,
+        0.62
+      ]
+    }
+  },
+  "estratos": {
+    "camera_estavel": {
+      "nao": {
+        "precisao": 0.0,
+        "revocacao": 0.0,
+        "f1": 0.0,
+        "map50": 0.2666666666666666,
+        "n": 4,
+        "n_caixas_ref": 4,
+        "descritivo": true
+      }
+    },
+    "fundida": {
+      "sim": {
+        "precisao": 0.0,
+        "revocacao": 0.0,
+        "f1": 0.0,
+        "map50": 0.2666666666666666,
+        "n": 4,
+        "n_caixas_ref": 4,
+        "descritivo": true
+      }
+    },
+    "iluminacao": {
+      "noite": {
+        "precisao": 0.0,
+        "revocacao": 0.0,
+        "f1": 0.0,
+        "map50": 0.2666666666666666,
+        "n": 4,
+        "n_caixas_ref": 4,
+        "descritivo": true
+      }
+    },
+    "tipo_visual": {
+      "branca": {
+        "revocacao": 0.0,
+        "n_caixas_ref": 4,
+        "descritivo": true
+      }
+    }
+  },
+  "avisos": [
+    "os 4 quadros positivos do teste vêm de um único original (fogos-arena); os intervalos são largos e a generalização para outras cenas não é medida",
+    "negativos públicos (FIgLib) são diurnos, de câmeras fixas na Califórnia; a taxa de falsos positivos neles é relatada separada por origem (Princípio VII)",
+    "10 quadros do teste sem a tag 'revisado' ficaram fora da avaliação",
+    "estratos com menos de 5 unidades são descritivos: camera_estavel=nao, fundida=sim, iluminacao=noite, tipo_visual=branca"
+  ]
+}

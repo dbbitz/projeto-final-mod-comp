@@ -1,0 +1,520 @@
+{
+  "lote": "teste-v1",
+  "unidade": "fração da imagem (aparente)",
+  "quadros": {
+    "figlib-20171016_FIRE_sdsc-e-mobo-c_1508159031": {
+      "estado": "revisado",
+      "largura": 2048,
+      "altura": 1536,
+      "caixas": []
+    },
+    "figlib-20171016_FIRE_sdsc-e-mobo-c_1508159391": {
+      "estado": "revisado",
+      "largura": 2048,
+      "altura": 1536,
+      "caixas": []
+    },
+    "figlib-20171016_FIRE_sdsc-e-mobo-c_1508159751": {
+      "estado": "revisado",
+      "largura": 2048,
+      "altura": 1536,
+      "caixas": []
+    },
+    "figlib-20171016_FIRE_sdsc-e-mobo-c_1508160111": {
+      "estado": "revisado",
+      "largura": 2048,
+      "altura": 1536,
+      "caixas": []
+    },
+    "figlib-20171016_FIRE_sdsc-e-mobo-c_1508160471": {
+      "estado": "revisado",
+      "largura": 2048,
+      "altura": 1536,
+      "caixas": []
+    },
+    "figlib-20180813_FIRE_bh-s-mobo-c_1534194854": {
+      "estado": "revisado",
+      "largura": 2048,
+      "altura": 1536,
+      "caixas": []
+    },
+    "figlib-20180813_FIRE_bh-s-mobo-c_1534195214": {
+      "estado": "revisado",
+      "largura": 2048,
+      "altura": 1536,
+      "caixas": []
+    },
+    "figlib-20180813_FIRE_bh-s-mobo-c_1534195574": {
+      "estado": "revisado",
+      "largura": 2048,
+      "altura": 1536,
+      "caixas": []
+    },
+    "figlib-20180813_FIRE_bh-s-mobo-c_1534195934": {
+      "estado": "revisado",
+      "largura": 2048,
+      "altura": 1536,
+      "caixas": []
+    },
+    "figlib-20180813_FIRE_bh-s-mobo-c_1534196294": {
+      "estado": "revisado",
+      "largura": 2048,
+      "altura": 1536,
+      "caixas": []
+    },
+    "figlib-20190813_FIRE_69bravo-e-mobo-c_1565728784": {
+      "estado": "revisado",
+      "largura": 3072,
+      "altura": 2048,
+      "caixas": []
+    },
+    "figlib-20190813_FIRE_69bravo-e-mobo-c_1565729144": {
+      "estado": "revisado",
+      "largura": 3072,
+      "altura": 2048,
+      "caixas": []
+    },
+    "figlib-20190813_FIRE_69bravo-e-mobo-c_1565729504": {
+      "estado": "revisado",
+      "largura": 3072,
+      "altura": 2048,
+      "caixas": []
+    },
+    "figlib-20190813_FIRE_69bravo-e-mobo-c_1565729864": {
+      "estado": "revisado",
+      "largura": 3072,
+      "altura": 2048,
+      "caixas": []
+    },
+    "figlib-20190813_FIRE_69bravo-e-mobo-c_1565730224": {
+      "estado": "revisado",
+      "largura": 3072,
+      "altura": 2048,
+      "caixas": []
+    },
+    "figlib-20190925_FIRE_wc-e-mobo-c_1569440000": {
+      "estado": "revisado",
+      "largura": 3072,
+      "altura": 2048,
+      "caixas": []
+    },
+    "figlib-20190925_FIRE_wc-e-mobo-c_1569440360": {
+      "estado": "revisado",
+      "largura": 3072,
+      "altura": 2048,
+      "caixas": []
+    },
+    "figlib-20190925_FIRE_wc-e-mobo-c_1569440720": {
+      "estado": "revisado",
+      "largura": 3072,
+      "altura": 2048,
+      "caixas": []
+    },
+    "figlib-20190925_FIRE_wc-e-mobo-c_1569441080": {
+      "estado": "revisado",
+      "largura": 3072,
+      "altura": 2048,
+      "caixas": []
+    },
+    "figlib-20190925_FIRE_wc-e-mobo-c_1569441440": {
+      "estado": "revisado",
+      "largura": 3072,
+      "altura": 2048,
+      "caixas": []
+    },
+    "figlib-20201105_Roundfire_om-e-mobo-c_1604612197": {
+      "estado": "revisado",
+      "largura": 3072,
+      "altura": 2048,
+      "caixas": []
+    },
+    "figlib-20201105_Roundfire_om-e-mobo-c_1604612557": {
+      "estado": "revisado",
+      "largura": 3072,
+      "altura": 2048,
+      "caixas": []
+    },
+    "figlib-20201105_Roundfire_om-e-mobo-c_1604612917": {
+      "estado": "revisado",
+      "largura": 3072,
+      "altura": 2048,
+      "caixas": []
+    },
+    "figlib-20201105_Roundfire_om-e-mobo-c_1604613277": {
+      "estado": "revisado",
+      "largura": 3072,
+      "altura": 2048,
+      "caixas": []
+    },
+    "figlib-20201105_Roundfire_om-e-mobo-c_1604613637": {
+      "estado": "revisado",
+      "largura": 3072,
+      "altura": 2048,
+      "caixas": []
+    },
+    "figlib-20240721_EagleFire_stgo-n-mobo-c_1721545295": {
+      "estado": "revisado",
+      "largura": 3072,
+      "altura": 2048,
+      "caixas": []
+    },
+    "figlib-20240721_EagleFire_stgo-n-mobo-c_1721545715": {
+      "estado": "revisado",
+      "largura": 3072,
+      "altura": 2048,
+      "caixas": []
+    },
+    "figlib-20240721_EagleFire_stgo-n-mobo-c_1721546076": {
+      "estado": "revisado",
+      "largura": 3072,
+      "altura": 2048,
+      "caixas": []
+    },
+    "figlib-20240721_EagleFire_stgo-n-mobo-c_1721546495": {
+      "estado": "revisado",
+      "largura": 3072,
+      "altura": 2048,
+      "caixas": []
+    },
+    "figlib-20240721_EagleFire_stgo-n-mobo-c_1721546855": {
+      "estado": "revisado",
+      "largura": 3072,
+      "altura": 2048,
+      "caixas": []
+    },
+    "figlib-20240724_GroveFire_tp-w-mobo-c_1721849085": {
+      "estado": "revisado",
+      "largura": 3072,
+      "altura": 2048,
+      "caixas": []
+    },
+    "figlib-20240724_GroveFire_tp-w-mobo-c_1721849446": {
+      "estado": "revisado",
+      "largura": 3072,
+      "altura": 2048,
+      "caixas": []
+    },
+    "figlib-20240724_GroveFire_tp-w-mobo-c_1721849806": {
+      "estado": "revisado",
+      "largura": 3072,
+      "altura": 2048,
+      "caixas": []
+    },
+    "figlib-20240724_GroveFire_tp-w-mobo-c_1721850166": {
+      "estado": "revisado",
+      "largura": 3072,
+      "altura": 2048,
+      "caixas": []
+    },
+    "figlib-20240724_GroveFire_tp-w-mobo-c_1721850526": {
+      "estado": "revisado",
+      "largura": 3072,
+      "altura": 2048,
+      "caixas": []
+    },
+    "figlib-20240802_WarnersFire_sojr-s-mobo-c_1722629248": {
+      "estado": "revisado",
+      "largura": 3072,
+      "altura": 2048,
+      "caixas": []
+    },
+    "figlib-20240802_WarnersFire_sojr-s-mobo-c_1722629608": {
+      "estado": "revisado",
+      "largura": 3072,
+      "altura": 2048,
+      "caixas": []
+    },
+    "figlib-20240802_WarnersFire_sojr-s-mobo-c_1722630028": {
+      "estado": "revisado",
+      "largura": 3072,
+      "altura": 2048,
+      "caixas": []
+    },
+    "figlib-20240802_WarnersFire_sojr-s-mobo-c_1722630388": {
+      "estado": "revisado",
+      "largura": 3072,
+      "altura": 2048,
+      "caixas": []
+    },
+    "figlib-20240802_WarnersFire_sojr-s-mobo-c_1722630749": {
+      "estado": "revisado",
+      "largura": 3072,
+      "altura": 2048,
+      "caixas": []
+    },
+    "figlib-20250101_Fire_dwpgm-s-mobo-c_1735716752": {
+      "estado": "revisado",
+      "largura": 3072,
+      "altura": 2048,
+      "caixas": []
+    },
+    "figlib-20250101_Fire_dwpgm-s-mobo-c_1735717112": {
+      "estado": "revisado",
+      "largura": 3072,
+      "altura": 2048,
+      "caixas": []
+    },
+    "figlib-20250101_Fire_dwpgm-s-mobo-c_1735717473": {
+      "estado": "revisado",
+      "largura": 3072,
+      "altura": 2048,
+      "caixas": []
+    },
+    "figlib-20250101_Fire_dwpgm-s-mobo-c_1735717833": {
+      "estado": "revisado",
+      "largura": 3072,
+      "altura": 2048,
+      "caixas": []
+    },
+    "figlib-20250101_Fire_dwpgm-s-mobo-c_1735718193": {
+      "estado": "revisado",
+      "largura": 3072,
+      "altura": 2048,
+      "caixas": []
+    },
+    "figlib-20250617_MonteFire_cp-w-mobo-c_1750194270": {
+      "estado": "revisado",
+      "largura": 3072,
+      "altura": 2048,
+      "caixas": []
+    },
+    "figlib-20250617_MonteFire_cp-w-mobo-c_1750194690": {
+      "estado": "revisado",
+      "largura": 3072,
+      "altura": 2048,
+      "caixas": []
+    },
+    "figlib-20250617_MonteFire_cp-w-mobo-c_1750195050": {
+      "estado": "revisado",
+      "largura": 3072,
+      "altura": 2048,
+      "caixas": []
+    },
+    "figlib-20250617_MonteFire_cp-w-mobo-c_1750195410": {
+      "estado": "revisado",
+      "largura": 3072,
+      "altura": 2048,
+      "caixas": []
+    },
+    "figlib-20250617_MonteFire_cp-w-mobo-c_1750195770": {
+      "estado": "revisado",
+      "largura": 3072,
+      "altura": 2048,
+      "caixas": []
+    },
+    "fogos-arena_f000000": {
+      "estado": "revisado",
+      "largura": 720,
+      "altura": 1280,
+      "caixas": [
+        {
+          "rotulo": "pluma",
+          "xc": 0.486667,
+          "yc": 0.434531,
+          "w": 0.973333,
+          "h": 0.854781,
+          "px": {
+            "xtl": 0.0,
+            "ytl": 9.14,
+            "xbr": 700.8,
+            "ybr": 1103.26
+          },
+          "tipo_visual": "branca",
+          "fonte": "pirotecnia",
+          "fundida": "sim"
+        }
+      ]
+    },
+    "fogos-arena_f000015": {
+      "estado": "revisado",
+      "largura": 720,
+      "altura": 1280,
+      "caixas": [
+        {
+          "rotulo": "pluma",
+          "xc": 0.497993,
+          "yc": 0.47898,
+          "w": 0.989569,
+          "h": 0.886242,
+          "px": {
+            "xtl": 2.31,
+            "ytl": 45.9,
+            "xbr": 714.8,
+            "ybr": 1180.29
+          },
+          "tipo_visual": "branca",
+          "fonte": "pirotecnia",
+          "fundida": "sim"
+        }
+      ]
+    },
+    "fogos-arena_f000030": {
+      "estado": "revisado",
+      "largura": 720,
+      "altura": 1280,
+      "caixas": [
+        {
+          "rotulo": "pluma",
+          "xc": 0.492743,
+          "yc": 0.502914,
+          "w": 0.985486,
+          "h": 0.794609,
+          "px": {
+            "xtl": 0.0,
+            "ytl": 135.18,
+            "xbr": 709.55,
+            "ybr": 1152.28
+          },
+          "tipo_visual": "branca",
+          "fonte": "pirotecnia",
+          "fundida": "sim"
+        }
+      ]
+    },
+    "fogos-arena_f000045": {
+      "estado": "revisado",
+      "largura": 720,
+      "altura": 1280,
+      "caixas": [
+        {
+          "rotulo": "pluma",
+          "xc": 0.495569,
+          "yc": 0.447527,
+          "w": 0.955528,
+          "h": 0.713914,
+          "px": {
+            "xtl": 12.82,
+            "ytl": 115.93,
+            "xbr": 700.8,
+            "ybr": 1029.74
+          },
+          "tipo_visual": "branca",
+          "fonte": "pirotecnia",
+          "fundida": "sim"
+        }
+      ]
+    },
+    "fogos-arena_f000060": {
+      "estado": "nao_anotado",
+      "largura": 720,
+      "altura": 1280,
+      "caixas": []
+    },
+    "fogos-arena_f000075": {
+      "estado": "nao_anotado",
+      "largura": 720,
+      "altura": 1280,
+      "caixas": []
+    },
+    "fogos-arena_f000090": {
+      "estado": "nao_anotado",
+      "largura": 720,
+      "altura": 1280,
+      "caixas": []
+    },
+    "fogos-arena_f000105": {
+      "estado": "nao_anotado",
+      "largura": 720,
+      "altura": 1280,
+      "caixas": []
+    },
+    "fogos-arena_f000120": {
+      "estado": "nao_anotado",
+      "largura": 720,
+      "altura": 1280,
+      "caixas": []
+    },
+    "fogos-arena_f000135": {
+      "estado": "nao_anotado",
+      "largura": 720,
+      "altura": 1280,
+      "caixas": []
+    },
+    "fogos-arena_f000150": {
+      "estado": "nao_anotado",
+      "largura": 720,
+      "altura": 1280,
+      "caixas": []
+    },
+    "fogos-arena_f000165": {
+      "estado": "nao_anotado",
+      "largura": 720,
+      "altura": 1280,
+      "caixas": []
+    },
+    "fogos-arena_f000180": {
+      "estado": "nao_anotado",
+      "largura": 720,
+      "altura": 1280,
+      "caixas": []
+    },
+    "fogos-arena_f000195": {
+      "estado": "nao_anotado",
+      "largura": 720,
+      "altura": 1280,
+      "caixas": []
+    }
+  },
+  "revisao_implicita": {
+    "regra": "revisão implícita (decisão do grupo de 2026-12-06): quadro com caixa conta como revisado; negativo público com revisao 'revisado_sem_fumaca' e sem caixa conta como negativo revisado; os demais quadros sem a tag ficam como não anotados (fora do treino e da avaliação)",
+    "por_caixa": [
+      "fogos-arena_f000000",
+      "fogos-arena_f000015",
+      "fogos-arena_f000030",
+      "fogos-arena_f000045"
+    ],
+    "por_negativo_aprovado": [
+      "figlib-20171016_FIRE_sdsc-e-mobo-c_1508159031",
+      "figlib-20171016_FIRE_sdsc-e-mobo-c_1508159391",
+      "figlib-20171016_FIRE_sdsc-e-mobo-c_1508159751",
+      "figlib-20171016_FIRE_sdsc-e-mobo-c_1508160111",
+      "figlib-20171016_FIRE_sdsc-e-mobo-c_1508160471",
+      "figlib-20180813_FIRE_bh-s-mobo-c_1534194854",
+      "figlib-20180813_FIRE_bh-s-mobo-c_1534195214",
+      "figlib-20180813_FIRE_bh-s-mobo-c_1534195574",
+      "figlib-20180813_FIRE_bh-s-mobo-c_1534195934",
+      "figlib-20180813_FIRE_bh-s-mobo-c_1534196294",
+      "figlib-20190813_FIRE_69bravo-e-mobo-c_1565728784",
+      "figlib-20190813_FIRE_69bravo-e-mobo-c_1565729144",
+      "figlib-20190813_FIRE_69bravo-e-mobo-c_1565729504",
+      "figlib-20190813_FIRE_69bravo-e-mobo-c_1565729864",
+      "figlib-20190813_FIRE_69bravo-e-mobo-c_1565730224",
+      "figlib-20190925_FIRE_wc-e-mobo-c_1569440000",
+      "figlib-20190925_FIRE_wc-e-mobo-c_1569440360",
+      "figlib-20190925_FIRE_wc-e-mobo-c_1569440720",
+      "figlib-20190925_FIRE_wc-e-mobo-c_1569441080",
+      "figlib-20190925_FIRE_wc-e-mobo-c_1569441440",
+      "figlib-20201105_Roundfire_om-e-mobo-c_1604612197",
+      "figlib-20201105_Roundfire_om-e-mobo-c_1604612557",
+      "figlib-20201105_Roundfire_om-e-mobo-c_1604612917",
+      "figlib-20201105_Roundfire_om-e-mobo-c_1604613277",
+      "figlib-20201105_Roundfire_om-e-mobo-c_1604613637",
+      "figlib-20240721_EagleFire_stgo-n-mobo-c_1721545295",
+      "figlib-20240721_EagleFire_stgo-n-mobo-c_1721545715",
+      "figlib-20240721_EagleFire_stgo-n-mobo-c_1721546076",
+      "figlib-20240721_EagleFire_stgo-n-mobo-c_1721546495",
+      "figlib-20240721_EagleFire_stgo-n-mobo-c_1721546855",
+      "figlib-20240724_GroveFire_tp-w-mobo-c_1721849085",
+      "figlib-20240724_GroveFire_tp-w-mobo-c_1721849446",
+      "figlib-20240724_GroveFire_tp-w-mobo-c_1721849806",
+      "figlib-20240724_GroveFire_tp-w-mobo-c_1721850166",
+      "figlib-20240724_GroveFire_tp-w-mobo-c_1721850526",
+      "figlib-20240802_WarnersFire_sojr-s-mobo-c_1722629248",
+      "figlib-20240802_WarnersFire_sojr-s-mobo-c_1722629608",
+      "figlib-20240802_WarnersFire_sojr-s-mobo-c_1722630028",
+      "figlib-20240802_WarnersFire_sojr-s-mobo-c_1722630388",
+      "figlib-20240802_WarnersFire_sojr-s-mobo-c_1722630749",
+      "figlib-20250101_Fire_dwpgm-s-mobo-c_1735716752",
+      "figlib-20250101_Fire_dwpgm-s-mobo-c_1735717112",
+      "figlib-20250101_Fire_dwpgm-s-mobo-c_1735717473",
+      "figlib-20250101_Fire_dwpgm-s-mobo-c_1735717833",
+      "figlib-20250101_Fire_dwpgm-s-mobo-c_1735718193",
+      "figlib-20250617_MonteFire_cp-w-mobo-c_1750194270",
+      "figlib-20250617_MonteFire_cp-w-mobo-c_1750194690",
+      "figlib-20250617_MonteFire_cp-w-mobo-c_1750195050",
+      "figlib-20250617_MonteFire_cp-w-mobo-c_1750195410",
+      "figlib-20250617_MonteFire_cp-w-mobo-c_1750195770"
+    ],
+    "excluidos": {}
+  }
+}

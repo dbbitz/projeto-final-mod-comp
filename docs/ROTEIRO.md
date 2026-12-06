@@ -215,6 +215,16 @@ imagens aumentadas em análises de direção.
 
 **Objetivo**: transformar cada caixa do YOLO numa máscara revisada e extrair atributos aparentes.
 
+**Estado (2026-12-06)**: spec, plano e tarefas em `specs/003-segmentacao-sam/`. Código implementado
+(`plumas sam baixar|segmentar|figuras|revisar|exportar-cvat|importar-correcoes|importar-referencias|atributos|avaliar`
+e `plumas relatorio p2`) e testado com um segmentador falso. A comparação com SAM 2 ficou para a 004.
+**Pendentes**:
+- ~~baixar o checkpoint ViT-B~~ (feito: hash gravado em `configs/segmentacao.yaml`);
+- segmentar com os lotes de referência (depende da anotação de caixas, T017 da 002);
+- revisar as propostas;
+- anotar as máscaras de referência (10 de ajuste + 14 de avaliação + 5 em dobro);
+- fixar o critério antes de consultar a avaliação.
+
 **Escopo**
 - SAM com a caixa do YOLO como prompt (lições do protótipo em `BASE_CONHECIMENTO.md` §1.2):
   `multimask_output=True` com critério explícito de seleção (não o maior score), 1 iteração de

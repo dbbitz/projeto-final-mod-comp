@@ -28,8 +28,7 @@
     "funcao": {"enum": ["ajuste", "avaliacao"]},
     "por_fonte": {
       "type": "object",
-      "properties": {"referencia": {"$ref": "#/$defs/fonte"}, "detector": {"$ref": "#/$defs/fonte"}},
-      "required": ["referencia"]
+      "properties": {"referencia": {"$ref": "#/$defs/fonte"}, "detector": {"$ref": "#/$defs/fonte"}}
     },
     "teto_anotadores": {"type": ["object", "null"]},
     "revisao": {"type": "object"},

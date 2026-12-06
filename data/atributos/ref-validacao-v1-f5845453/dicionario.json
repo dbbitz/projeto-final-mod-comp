@@ -1,0 +1,40 @@
+{
+  "execucao": "ref-validacao-v1-f5845453",
+  "convencoes": "Medidas aparentes, sem unidade física (Princípio III). Origem no canto superior esquerdo, x para a direita e y para baixo; o centro do pixel (coluna c, linha l) é (c + 0,5, l + 0,5). Largura e altura são as do retângulo alinhado aos eixos que envolve a máscara. A orientação é a do eixo principal pelos momentos centrais de segunda ordem, em graus no intervalo (−90°, 90°], medida a partir do eixo x; como y aponta para baixo, ângulo positivo gira no sentido horário na tela. (u, v) é reservado ao vento do ERA5 e não aparece aqui.",
+  "colunas": {
+    "quadro": "id do quadro extraído",
+    "original": "id do original (spec 001)",
+    "instante_s": "instante do quadro no vídeo (s); vazio para imagens",
+    "proposta": "id da proposta (<quadro>-c<k>)",
+    "execucao": "execução de segmentação",
+    "origem_mascara": "proposta (automática, aceita) ou corrigida (desenhada no CVAT)",
+    "status": "status da revisão (aceita ou corrigida)",
+    "area_px2_aparente": "área aparente: número de pixels da máscara (px²)",
+    "area_fracao_aparente": "área aparente ÷ área do quadro (fração)",
+    "largura_px_aparente": "largura aparente do retângulo envolvente (px)",
+    "altura_px_aparente": "altura aparente do retângulo envolvente (px)",
+    "largura_fracao_aparente": "largura aparente ÷ largura do quadro (fração)",
+    "altura_fracao_aparente": "altura aparente ÷ altura do quadro (fração)",
+    "razao_aspecto_aparente": "largura ÷ altura aparentes (adimensional)",
+    "centroide_x_px_aparente": "x do centroide aparente (px, origem à esquerda)",
+    "centroide_y_px_aparente": "y do centroide aparente (px, origem no topo, para baixo)",
+    "centroide_x_fracao_aparente": "x do centroide ÷ largura do quadro (fração)",
+    "centroide_y_fracao_aparente": "y do centroide ÷ altura do quadro (fração)",
+    "orientacao_graus_aparente": "orientação aparente do eixo principal, (−90°, 90°] a partir do eixo x (graus)",
+    "componentes": "número de componentes conexas (vizinhança 8)",
+    "truncada": "1 se a máscara toca a borda do quadro (área, altura e centroide subestimados)",
+    "pequena": "1 se o menor lado da caixa < limiar de pluma pequena",
+    "fundida": "1 se a caixa cobre plumas de mais de uma fonte",
+    "vazamento": "1 se a fração da máscara fora da caixa passa do limiar",
+    "usos_permitidos": "usos permitidos do original pela validação da spec 001, separados por ';'"
+  },
+  "lacunas": {
+    "motivos": {
+      "sem_deteccao": "nenhuma caixa acima do limiar",
+      "pendente": "proposta ainda não revisada (ou corrigida sem máscara importada)",
+      "rejeitada": "todas as propostas do quadro rejeitadas",
+      "mascara_vazia": "máscara revisada sem nenhum pixel",
+      "nao_anotado": "quadro do lote de referência sem anotação revisada (sem caixa para o SAM)"
+    }
+  }
+}

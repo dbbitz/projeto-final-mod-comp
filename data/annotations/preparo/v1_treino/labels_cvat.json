@@ -1,0 +1,53 @@
+[
+  {
+    "name": "pluma",
+    "type": "rectangle",
+    "attributes": [
+      {
+        "name": "tipo_visual",
+        "mutable": false,
+        "input_type": "select",
+        "default_value": "escura",
+        "values": [
+          "escura",
+          "cinza",
+          "branca",
+          "vapor",
+          "translucida"
+        ]
+      },
+      {
+        "name": "fonte",
+        "mutable": false,
+        "input_type": "select",
+        "default_value": "chamine",
+        "values": [
+          "chamine",
+          "queimada",
+          "incendio",
+          "veiculo",
+          "navio",
+          "industrial",
+          "pirotecnia",
+          "outra",
+          "desconhecida"
+        ]
+      },
+      {
+        "name": "fundida",
+        "mutable": false,
+        "input_type": "select",
+        "default_value": "nao",
+        "values": [
+          "nao",
+          "sim"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "revisado",
+    "type": "tag",
+    "attributes": []
+  }
+]

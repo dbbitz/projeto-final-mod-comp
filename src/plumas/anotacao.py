@@ -120,16 +120,51 @@ def _ler_xml(caminho: Path) -> dict:
     return quadros
 
 
-def importar(projeto: Projeto, xml: Path | str, lote: str) -> Path:
+REGRA_IMPLICITA = ("revisão implícita (decisão do grupo de 2026-12-06): quadro com caixa conta como revisado; "
+                   "negativo público com revisao 'revisado_sem_fumaca' e sem caixa conta como negativo revisado; "
+                   "os demais quadros sem a tag ficam como não anotados (fora do treino e da avaliação)")
+
+
+def _revisao_implicita(projeto: Projeto, quadros: dict, excluir: dict[str, str]) -> dict:
+    """Marca como revisados os quadros com caixa e os negativos aprovados, sem a tag do CVAT.
+    ``excluir`` (id → motivo) força quadros a ficar como não anotados."""
+    aprovados = {n["id"] for n in carregar_lista(projeto)["itens"] if n.get("revisao") == "revisado_sem_fumaca"}
+    desconhecidos = sorted(set(excluir) - set(quadros))
+    if desconhecidos:
+        raise ErroValidacao("quadros a excluir que não estão no XML", desconhecidos)
+    por_caixa, por_negativo = [], []
+    for qid, q in sorted(quadros.items()):
+        if qid in excluir:
+            q["estado"] = "nao_anotado"
+        elif q["estado"] == "revisado":
+            continue
+        elif q["caixas"]:
+            q["estado"] = "revisado"
+            por_caixa.append(qid)
+        elif qid in aprovados:
+            q["estado"] = "revisado"
+            por_negativo.append(qid)
+    return {"regra": REGRA_IMPLICITA, "por_caixa": por_caixa, "por_negativo_aprovado": por_negativo,
+            "excluidos": dict(sorted(excluir.items()))}
+
+
+def importar(projeto: Projeto, xml: Path | str, lote: str, revisao_implicita: bool = False,
+             excluir: dict[str, str] | None = None) -> Path:
     """Importa o XML num lote novo. Os rótulos YOLO só são gerados se o lote passar na validação;
     com erros, o lote guarda o XML e ``atributos.json`` (para inspeção) e nenhum ``labels/``.
-    O lote é montado numa pasta temporária e só aparece com o nome final se tudo der certo."""
+    O lote é montado numa pasta temporária e só aparece com o nome final se tudo der certo.
+    Com ``revisao_implicita``, a tag ``revisado`` é inferida (ver ``REGRA_IMPLICITA``) e a regra,
+    com a lista de quadros afetados, fica gravada em ``atributos.json``."""
     xml = Path(xml)
     quadros = _ler_xml(xml)
     base = projeto.annotations / lote
     if base.exists():
         raise ErroValidacao(f"o lote '{lote}' já existe; use outro nome (lotes não são sobrescritos)")
+    if excluir and not revisao_implicita:
+        raise ErroValidacao("--excluir só vale com --revisao-implicita")
     dados = {"lote": lote, "unidade": "fração da imagem (aparente)", "quadros": quadros}
+    if revisao_implicita:
+        dados["revisao_implicita"] = _revisao_implicita(projeto, quadros, excluir or {})
     problemas = schemas.erros("anotacao", dados)
     if problemas:
         raise ErroValidacao("atributos.json inválido", problemas)
@@ -209,10 +244,22 @@ def cli_anotacao(projeto: Projeto, args) -> int:
                 print(f"ATENÇÃO: a divisão v{args.divisao} é provisória; a lista pode mudar até ela ser finalizada")
             return 0
         if args.acao == "importar":
-            base = importar(projeto, args.xml, args.lote)
+            excluir = {}
+            for item in args.excluir or []:
+                qid, _, motivo = item.partition("=")
+                if not motivo:
+                    raise ErroValidacao(f"--excluir '{item}': use ID=MOTIVO")
+                excluir[qid] = motivo
+            base = importar(projeto, args.xml, args.lote, args.revisao_implicita, excluir)
             reg.adicionar_entrada(args.xml)
             reg.adicionar_saida(base / "atributos.json")
-            print(f"lote importado em {projeto.relativo(base)}")
+            dados = carregar_lote(projeto, args.lote)
+            n_rev = sum(q["estado"] == "revisado" for q in dados["quadros"].values())
+            print(f"lote importado em {projeto.relativo(base)}: {n_rev} de {len(dados['quadros'])} quadros revisados")
+            if "revisao_implicita" in dados:
+                ri = dados["revisao_implicita"]
+                print(f"  revisão implícita: {len(ri['por_caixa'])} por caixa, "
+                      f"{len(ri['por_negativo_aprovado'])} negativos aprovados, {len(ri['excluidos'])} excluídos")
         erros = validar(projeto, args.lote)
         for e in erros:
             print(f"  ERRO {e}")

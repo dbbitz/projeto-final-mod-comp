@@ -99,3 +99,65 @@ Depois de importar um lote, rode `plumas anotacao validar --lote <nome>`. Esse c
 - quadro que não existe nos manifestos.
 
 Corrija no CVAT, exporte de novo e importe com outro nome de lote, porque lotes não são sobrescritos.
+
+## 8. Revisão das máscaras do SAM (spec 003, FR-014)
+
+As máscaras do SAM são **propostas**, não verdade de referência (Princípio V). Cada proposta tem um
+status em `data/masks/<execucao>/revisao.yaml`. Só as aceitas ou corrigidas geram atributos.
+
+### Quando aceitar, corrigir ou rejeitar
+
+- **aceita**: o contorno segue a parte visível da pluma. Pequenas diferenças na franja não pedem
+  correção.
+- **corrigida**: a pluma está lá, mas a máscara erra de forma que mudaria área, centroide ou
+  orientação. Exemplos: inclui um trecho grande de céu ou de fonte, perde um ramo da pluma ou vaza
+  para fora da caixa. A correção é desenhada no CVAT.
+- **rejeitada**: não há pluma (`nao_e_pluma`), ou a máscara não tem conserto razoável
+  (`mascara_inutilizavel`). O motivo é obrigatório; `outro` exige uma `nota`.
+
+### Franja translúcida (lição 10 do protótipo)
+
+A borda difusa da pluma não tem limite objetivo. Não corrija só para ganhar ou perder alguns pixels
+de franja. Corrija quando a franja incluída ou excluída mudaria visivelmente a forma.
+
+### Fluxo
+
+1. Gere as figuras e as folhas de contatos com `plumas sam figuras --execucao <id>`. As propostas
+   com alerta (`vazia`, `vazamento`, `criterio_fallback`, `truncada`) aparecem primeiro, marcadas
+   com `!`.
+2. Edite `status`, `motivo` e `nota` em `revisao.yaml`. Não mexa nos campos carimbados.
+3. Rode `plumas sam revisar --execucao <id> --revisor <nome>`. O comando valida o arquivo, carimba
+   revisor e data, guarda o histórico e mostra o resumo. Se houver erro, nada é gravado.
+4. Exporte as marcadas como `corrigida` com `plumas sam exportar-cvat --execucao <id>`. Importe o
+   zip numa tarefa do CVAT como pré-anotação e corrija.
+5. Exporte do CVAT em *Segmentation mask 1.1* e importe com
+   `plumas sam importar-correcoes --execucao <id> --zip <arquivo> --revisor <nome>`. Cada máscara
+   é casada com a proposta de maior sobreposição no mesmo quadro. Os casamentos ambíguos ou ausentes
+   são listados e não são importados. A proposta original fica intacta.
+
+Uma proposta `corrigida` sem correção importada conta como pendente.
+
+## 9. Máscaras de referência para a P2 (spec 003, FR-019a e FR-020)
+
+> **Suspenso em 2026-12-06**: o grupo decidiu não anotar máscaras de referência, e a P2 avalia só a
+> consistência da segmentação. Esta seção fica como registro, para o caso de a decisão mudar.
+
+As referências medem a qualidade do SAM. Por isso, são desenhadas **sem ver as propostas**.
+
+- **Quadros**: só os listados em `data/annotations/mascaras/sorteio.yaml`, gravado por
+  `plumas sam importar-referencias --sortear`. Faça o commit do sorteio antes de anotar.
+  - `ajuste`: 10 quadros de treino e validação, para escolher o critério.
+  - `avaliacao`: os quadros do teste do projeto.
+  - `dupla`: 5 quadros do teste, anotados por **outro** integrante.
+- **Rótulos** (polígonos ou pincel no CVAT):
+  - `pluma`: a parte visível da pluma.
+  - `incerto`: a franja sem limite objetivo e os trechos em que não dá para decidir. Esses pixels
+    ficam fora das métricas. Desenhe `incerto` **por cima** de `pluma`, porque o CVAT exporta uma
+    só classe por pixel (a da forma de cima).
+- **Proibido**:
+  - abrir as figuras, as folhas ou as máscaras do SAM antes de terminar a referência;
+  - na dupla, ver a referência do primeiro anotador.
+- **Importação**: exporte em *Segmentation mask 1.1* e rode
+  `plumas sam importar-referencias --zip <arquivo> --lote <nome> --funcao ajuste|avaliacao|dupla
+  --anotador <nome>`. Quadros fora do sorteio ou do subconjunto da função são recusados. Lotes não
+  são sobrescritos.

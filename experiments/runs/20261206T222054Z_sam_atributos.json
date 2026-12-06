@@ -1,0 +1,97 @@
+{
+  "comando": "sam_atributos",
+  "argumentos": {
+    "raiz": null,
+    "config": null,
+    "comando": "sam",
+    "acao": "atributos",
+    "execucao": "prop-caio-fixo-2d216917"
+  },
+  "config": {
+    "extracao": {
+      "taxa_quadros": 2,
+      "formato": "png"
+    },
+    "quase_duplicatas": {
+      "algoritmo": "phash",
+      "hash_size": 8,
+      "limiar_hamming": 6,
+      "faixa_folha_contatos": [
+        4,
+        9
+      ]
+    },
+    "divisao": {
+      "semente": 42,
+      "proporcao_treino_validacao": [
+        0.8,
+        0.2
+      ]
+    },
+    "pluma_pequena": {
+      "entrada_detector_px": 640,
+      "menor_lado_px": 32,
+      "fracao_minima_p5": 0.2
+    },
+    "negativos_publicos": {
+      "fonte": "figlib",
+      "deslocamento_max_s": -600,
+      "espacamento_min_s": 300,
+      "por_sequencia": 5,
+      "sequencias": 10
+    },
+    "dfire": {
+      "repositorio": "https://github.com/gaia-solutions-on-demand/DFireDataset",
+      "url": "https://1drv.ms/u/c/c0bd25b6b048b01d/EbLgD7bES4FDvUN37Grxn8QBF5gIBBc7YV2qklF08GCiBw",
+      "licenca": "CC0-1.0",
+      "n_total": 1000,
+      "n_fumaca": 600,
+      "n_negativos": 400,
+      "semente": 42,
+      "excluir_prefixo": "PublicDataset",
+      "validacao": 0.2,
+      "classes": {
+        "smoke": 0,
+        "fire": 1
+      },
+      "caixas_readme": {
+        "smoke": 11865,
+        "fire": 14692
+      }
+    }
+  },
+  "semente": null,
+  "versoes": {
+    "python": "3.12.3",
+    "bibliotecas": {
+      "av": "19.0.2",
+      "ImageHash": "4.3.2",
+      "pillow": "13.0.0",
+      "numpy": "2.5.5",
+      "PyYAML": "6.0.4",
+      "jsonschema": "4.26.0",
+      "plumas": "0.1.0"
+    },
+    "git_commit": "da3b2f76c1d78ebd80f62e38418b0ec8e7271b04",
+    "git_sujo": true
+  },
+  "entradas": [],
+  "saidas": [
+    {
+      "caminho": "data/atributos/prop-caio-fixo-2d216917/atributos.csv",
+      "sha256": "e015d5ea7fffc00ae7f9339d04b80abf01403a7d91fc8d312b0ba238c54f730e"
+    },
+    {
+      "caminho": "data/atributos/prop-caio-fixo-2d216917/lacunas.csv",
+      "sha256": "67e7da095f9f6fe104e5ebc410c4a5f062c4257bd7a9ba653ab54af51e4e2a1f"
+    },
+    {
+      "caminho": "data/atributos/prop-caio-fixo-2d216917/dicionario.json",
+      "sha256": "2324c251f832688d8a2edbf9fa2ef1b466c73ca663f1fa3c25567a07d8e7f756"
+    }
+  ],
+  "notas": [],
+  "inicio_utc": "2026-12-06T22:20:54.558073Z",
+  "fim_utc": "2026-12-06T22:20:54.640450Z",
+  "status": "ok"
+}

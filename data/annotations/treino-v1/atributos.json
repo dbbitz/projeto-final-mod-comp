@@ -1,0 +1,410 @@
+{
+  "lote": "treino-v1",
+  "unidade": "fração da imagem (aparente)",
+  "quadros": {
+    "caio-fixo_f000000": {
+      "estado": "revisado",
+      "largura": 360,
+      "altura": 360,
+      "caixas": [
+        {
+          "rotulo": "pluma",
+          "xc": 0.495806,
+          "yc": 0.416681,
+          "w": 0.432722,
+          "h": 0.786083,
+          "px": {
+            "xtl": 100.6,
+            "ytl": 8.51,
+            "xbr": 256.38,
+            "ybr": 291.5
+          },
+          "tipo_visual": "escura",
+          "fonte": "incendio",
+          "fundida": "sim"
+        }
+      ]
+    },
+    "caio-fixo_f000015": {
+      "estado": "revisado",
+      "largura": 360,
+      "altura": 360,
+      "caixas": [
+        {
+          "rotulo": "pluma",
+          "xc": 0.430861,
+          "yc": 0.439125,
+          "w": 0.418444,
+          "h": 0.771861,
+          "px": {
+            "xtl": 79.79,
+            "ytl": 19.15,
+            "xbr": 230.43,
+            "ybr": 297.02
+          },
+          "tipo_visual": "escura",
+          "fonte": "industrial",
+          "fundida": "sim"
+        }
+      ]
+    },
+    "caio-fixo_f000045": {
+      "estado": "nao_anotado",
+      "largura": 360,
+      "altura": 360,
+      "caixas": [
+        {
+          "rotulo": "pluma",
+          "xc": 0.761222,
+          "yc": 0.475181,
+          "w": 0.299056,
+          "h": 0.56975,
+          "px": {
+            "xtl": 220.21,
+            "ytl": 68.51,
+            "xbr": 327.87,
+            "ybr": 273.62
+          },
+          "tipo_visual": "translucida",
+          "fonte": "industrial",
+          "fundida": "nao"
+        }
+      ]
+    },
+    "caio-fixo_f000060": {
+      "estado": "nao_anotado",
+      "largura": 360,
+      "altura": 360,
+      "caixas": []
+    },
+    "caio-fixo_f000090": {
+      "estado": "nao_anotado",
+      "largura": 360,
+      "altura": 360,
+      "caixas": []
+    },
+    "caio-fixo_f000165": {
+      "estado": "nao_anotado",
+      "largura": 360,
+      "altura": 360,
+      "caixas": []
+    },
+    "caio-fixo_f000225": {
+      "estado": "nao_anotado",
+      "largura": 360,
+      "altura": 360,
+      "caixas": []
+    },
+    "caio-fixo_f000330": {
+      "estado": "nao_anotado",
+      "largura": 360,
+      "altura": 360,
+      "caixas": []
+    },
+    "caio-fixo_f000345": {
+      "estado": "nao_anotado",
+      "largura": 360,
+      "altura": 360,
+      "caixas": []
+    },
+    "caio-fixo_f000390": {
+      "estado": "nao_anotado",
+      "largura": 360,
+      "altura": 360,
+      "caixas": []
+    },
+    "caio-fixo_f000435": {
+      "estado": "nao_anotado",
+      "largura": 360,
+      "altura": 360,
+      "caixas": []
+    },
+    "caio-fixo_f000615": {
+      "estado": "nao_anotado",
+      "largura": 360,
+      "altura": 360,
+      "caixas": []
+    },
+    "caio-fixo_f000630": {
+      "estado": "nao_anotado",
+      "largura": 360,
+      "altura": 360,
+      "caixas": []
+    },
+    "caio-fixo_f000675": {
+      "estado": "nao_anotado",
+      "largura": 360,
+      "altura": 360,
+      "caixas": []
+    },
+    "caio-fixo_f000720": {
+      "estado": "nao_anotado",
+      "largura": 360,
+      "altura": 360,
+      "caixas": []
+    },
+    "caio-fixo_f000810": {
+      "estado": "nao_anotado",
+      "largura": 360,
+      "altura": 360,
+      "caixas": []
+    },
+    "caio-fixo_f000885": {
+      "estado": "nao_anotado",
+      "largura": 360,
+      "altura": 360,
+      "caixas": []
+    },
+    "caio-movel_f000000": {
+      "estado": "nao_anotado",
+      "largura": 720,
+      "altura": 1272,
+      "caixas": []
+    },
+    "caio-movel_f000015": {
+      "estado": "nao_anotado",
+      "largura": 720,
+      "altura": 1272,
+      "caixas": []
+    },
+    "caio-movel_f000045": {
+      "estado": "nao_anotado",
+      "largura": 720,
+      "altura": 1272,
+      "caixas": []
+    },
+    "caio-movel_f000060": {
+      "estado": "nao_anotado",
+      "largura": 720,
+      "altura": 1272,
+      "caixas": []
+    },
+    "caio-movel_f000075": {
+      "estado": "nao_anotado",
+      "largura": 720,
+      "altura": 1272,
+      "caixas": []
+    },
+    "caio-movel_f000090": {
+      "estado": "nao_anotado",
+      "largura": 720,
+      "altura": 1272,
+      "caixas": []
+    },
+    "caio-movel_f000120": {
+      "estado": "nao_anotado",
+      "largura": 720,
+      "altura": 1272,
+      "caixas": []
+    },
+    "caio-movel_f000150": {
+      "estado": "nao_anotado",
+      "largura": 720,
+      "altura": 1272,
+      "caixas": []
+    },
+    "caio-movel_f000180": {
+      "estado": "nao_anotado",
+      "largura": 720,
+      "altura": 1272,
+      "caixas": []
+    },
+    "caio-movel_f000195": {
+      "estado": "nao_anotado",
+      "largura": 720,
+      "altura": 1272,
+      "caixas": []
+    },
+    "caio-movel_f000210": {
+      "estado": "nao_anotado",
+      "largura": 720,
+      "altura": 1272,
+      "caixas": []
+    },
+    "caio-movel_f000225": {
+      "estado": "nao_anotado",
+      "largura": 720,
+      "altura": 1272,
+      "caixas": []
+    },
+    "caio-movel_f000270": {
+      "estado": "nao_anotado",
+      "largura": 720,
+      "altura": 1272,
+      "caixas": []
+    },
+    "caio-movel_f000285": {
+      "estado": "nao_anotado",
+      "largura": 720,
+      "altura": 1272,
+      "caixas": []
+    },
+    "caio-movel_f000345": {
+      "estado": "nao_anotado",
+      "largura": 720,
+      "altura": 1272,
+      "caixas": []
+    },
+    "caio-movel_f000375": {
+      "estado": "nao_anotado",
+      "largura": 720,
+      "altura": 1272,
+      "caixas": []
+    },
+    "caio-movel_f000405": {
+      "estado": "nao_anotado",
+      "largura": 720,
+      "altura": 1272,
+      "caixas": []
+    },
+    "caio-movel_f000420": {
+      "estado": "nao_anotado",
+      "largura": 720,
+      "altura": 1272,
+      "caixas": []
+    },
+    "caio-movel_f000435": {
+      "estado": "nao_anotado",
+      "largura": 720,
+      "altura": 1272,
+      "caixas": []
+    },
+    "caio-movel_f000450": {
+      "estado": "nao_anotado",
+      "largura": 720,
+      "altura": 1272,
+      "caixas": []
+    },
+    "caio-movel_f000465": {
+      "estado": "nao_anotado",
+      "largura": 720,
+      "altura": 1272,
+      "caixas": []
+    },
+    "caio-movel_f000480": {
+      "estado": "nao_anotado",
+      "largura": 720,
+      "altura": 1272,
+      "caixas": []
+    },
+    "caio-movel_f000525": {
+      "estado": "nao_anotado",
+      "largura": 720,
+      "altura": 1272,
+      "caixas": []
+    },
+    "caio-movel_f000555": {
+      "estado": "nao_anotado",
+      "largura": 720,
+      "altura": 1272,
+      "caixas": []
+    },
+    "caio-movel_f000570": {
+      "estado": "nao_anotado",
+      "largura": 720,
+      "altura": 1272,
+      "caixas": []
+    },
+    "caio-movel_f000600": {
+      "estado": "nao_anotado",
+      "largura": 720,
+      "altura": 1272,
+      "caixas": []
+    },
+    "caio-movel_f000615": {
+      "estado": "nao_anotado",
+      "largura": 720,
+      "altura": 1272,
+      "caixas": []
+    },
+    "caio-movel_f000630": {
+      "estado": "nao_anotado",
+      "largura": 720,
+      "altura": 1272,
+      "caixas": []
+    },
+    "caio-movel_f000645": {
+      "estado": "nao_anotado",
+      "largura": 720,
+      "altura": 1272,
+      "caixas": []
+    },
+    "caio-movel_f000660": {
+      "estado": "nao_anotado",
+      "largura": 720,
+      "altura": 1272,
+      "caixas": []
+    },
+    "caio-movel_f000675": {
+      "estado": "nao_anotado",
+      "largura": 720,
+      "altura": 1272,
+      "caixas": []
+    },
+    "caio-movel_f000690": {
+      "estado": "nao_anotado",
+      "largura": 720,
+      "altura": 1272,
+      "caixas": []
+    },
+    "caio-movel_f000705": {
+      "estado": "nao_anotado",
+      "largura": 720,
+      "altura": 1272,
+      "caixas": []
+    },
+    "caio-movel_f000720": {
+      "estado": "nao_anotado",
+      "largura": 720,
+      "altura": 1272,
+      "caixas": []
+    },
+    "caio-rodovia_f000000": {
+      "estado": "nao_anotado",
+      "largura": 984,
+      "altura": 620,
+      "caixas": []
+    },
+    "prototipo-1_f000000": {
+      "estado": "nao_anotado",
+      "largura": 1200,
+      "altura": 1600,
+      "caixas": []
+    },
+    "prototipo-2_f000000": {
+      "estado": "revisado",
+      "largura": 549,
+      "altura": 980,
+      "caixas": [
+        {
+          "rotulo": "pluma",
+          "xc": 0.514772,
+          "yc": 0.458,
+          "w": 0.388233,
+          "h": 0.306143,
+          "px": {
+            "xtl": 176.04,
+            "ytl": 298.83,
+            "xbr": 389.18,
+            "ybr": 598.85
+          },
+          "tipo_visual": "branca",
+          "fonte": "desconhecida",
+          "fundida": "nao"
+        }
+      ]
+    }
+  },
+  "revisao_implicita": {
+    "regra": "revisão implícita (decisão do grupo de 2026-12-06): quadro com caixa conta como revisado; negativo público com revisao 'revisado_sem_fumaca' e sem caixa conta como negativo revisado; os demais quadros sem a tag ficam como não anotados (fora do treino e da avaliação)",
+    "por_caixa": [
+      "caio-fixo_f000000",
+      "caio-fixo_f000015",
+      "prototipo-2_f000000"
+    ],
+    "por_negativo_aprovado": [],
+    "excluidos": {
+      "caio-fixo_f000045": "caixa não cobre as plumas principais (coluna escura e pluma cinza); conferido na imagem em 2026-12-06"
+    }
+  }
+}

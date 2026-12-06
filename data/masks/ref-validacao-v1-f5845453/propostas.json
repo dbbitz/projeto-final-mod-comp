@@ -1,0 +1,66 @@
+{
+ "execucao": "ref-validacao-v1-f5845453",
+ "propostas": [
+  {
+   "id": "navio_f000000-c0",
+   "quadro": "navio_f000000",
+   "original": "navio",
+   "subconjunto": "validacao",
+   "dentro_da_amostra": true,
+   "caixa_xyxy_px": [
+    191.21,
+    4.62,
+    731.46,
+    494.01
+   ],
+   "escore_caixa": null,
+   "tipo_visual": "escura",
+   "largura": 1086,
+   "altura": 652,
+   "hipoteses": [
+    {
+     "escore_sam": 0.970887,
+     "area_px": 108165,
+     "cobertura_caixa": 0.400288,
+     "fracao_fora": 0.016974,
+     "componentes": 12,
+     "elegivel": true
+    },
+    {
+     "escore_sam": 0.965606,
+     "area_px": 102635,
+     "cobertura_caixa": 0.381398,
+     "fracao_fora": 0.0129,
+     "componentes": 1,
+     "elegivel": true
+    },
+    {
+     "escore_sam": 0.805913,
+     "area_px": 96514,
+     "cobertura_caixa": 0.360775,
+     "fracao_fora": 0.007056,
+     "componentes": 3,
+     "elegivel": true
+    }
+   ],
+   "escolhida": 1,
+   "maior_escore": 0,
+   "motivo": "menor fração fora da caixa 0.007 (tolerância 0.020): h0, h1, h2; menos componentes (1): h1",
+   "metricas": {
+    "area_px": 103762,
+    "cobertura_caixa": 0.384006,
+    "fracao_fora": 0.016943,
+    "componentes": 1,
+    "fracao_imagem": 0.146542
+   },
+   "marcas": [
+    "truncada"
+   ],
+   "mascara": {
+    "arquivo": "mascaras/navio_f000000-c0.png",
+    "sha256": "279df1ce564bfbdd4d5ad44dae6a68c5625b9f6109ab29c91b0db02f1e2e1e6c"
+   }
+  }
+ ],
+ "lacunas": []
+}

@@ -36,7 +36,7 @@ avaliacao:            # R6/R7: fixado antes de qualquer consulta ao teste
   regra_epoca: ultima
   estrato_minimo: 5
   bootstrap: {n: 1000, semente: 42}
-minimo_quadros_revisados: 20
+minimo_quadros_revisados: 4    # era 20; reduzido em 2026-12-06 por decisão do grupo (treino piloto com os lotes parciais do CVAT)
 configuracoes:
   projeto:      {partida: modelo_base, epocas: 100, sementes: [42, 43, 44], fontes: [projeto]}
   dfire_fase1:  {partida: modelo_base, epocas: 30,  sementes: [42],         fontes: [dfire]}

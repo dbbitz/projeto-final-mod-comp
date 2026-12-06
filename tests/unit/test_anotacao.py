@@ -67,3 +67,30 @@ def test_lote_com_erros_nao_gera_rotulos_e_falha_nao_deixa_resto(proj, monkeypat
         importar(proj, FIX / "anotacao_ok.xml", "falho")
     assert not (proj.annotations / "falho").exists()
     assert not list(proj.annotations.glob(".*importando"))
+
+
+def test_revisao_implicita(proj, tmp_path):
+    """Sem a tag: quadro com caixa e negativo aprovado viram revisados; o resto e os excluídos não."""
+    caixa = ('<box label="pluma" xtl="1" ytl="1" xbr="5" ybr="5"><attribute name="tipo_visual">cinza</attribute>'
+             '<attribute name="fonte">incendio</attribute><attribute name="fundida">nao</attribute></box>')
+    xml = tmp_path / "a.xml"
+    xml.write_text(f"""<annotations>
+  <image id="0" name="video-a_f000000.png" width="32" height="24">{caixa}</image>
+  <image id="1" name="video-a_f000005.png" width="32" height="24"></image>
+  <image id="2" name="video-a_f000010.png" width="32" height="24">{caixa}</image>
+  <image id="3" name="figlib-s1_1000.jpg" width="32" height="24"></image>
+</annotations>""", encoding="utf-8")
+    from plumas.anotacao import carregar_lote
+
+    with pytest.raises(Exception, match="revisao-implicita"):
+        importar(proj, xml, "sem", excluir={"video-a_f000010": "caixa errada"})
+    base = importar(proj, xml, "impl", revisao_implicita=True, excluir={"video-a_f000010": "caixa errada"})
+    d = carregar_lote(proj, "impl")
+    est = {q: v["estado"] for q, v in d["quadros"].items()}
+    assert est == {"video-a_f000000": "revisado", "video-a_f000005": "nao_anotado",
+                   "video-a_f000010": "nao_anotado", "figlib-s1_1000": "revisado"}
+    ri = d["revisao_implicita"]
+    assert ri["por_caixa"] == ["video-a_f000000"] and ri["por_negativo_aprovado"] == ["figlib-s1_1000"]
+    assert ri["excluidos"] == {"video-a_f000010": "caixa errada"}
+    assert sorted(p.name for p in (base / "labels").iterdir()) == ["figlib-s1_1000.txt", "video-a_f000000.txt"]
+    assert (base / "labels" / "figlib-s1_1000.txt").read_text() == "" and validar(proj, "impl") == []

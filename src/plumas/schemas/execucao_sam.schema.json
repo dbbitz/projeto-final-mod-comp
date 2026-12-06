@@ -9,7 +9,7 @@
     "fonte": {
       "type": "object", "required": ["tipo", "nome", "sha256"],
       "properties": {
-        "tipo": {"enum": ["detector", "referencia"]},
+        "tipo": {"enum": ["detector", "referencia", "propagacao"]}, "partida": {"type": "object", "required": ["quadro", "lote", "caixa_xyxy_px", "sha256_lote"]},
         "nome": {"type": "string"},
         "sha256": {"type": "string"},
         "limiar": {"type": ["number", "null"]},

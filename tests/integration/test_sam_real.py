@@ -21,6 +21,8 @@ def test_carga_e_determinismo():
     saidas = []
     for _ in range(2):
         _, esc, m = seg.decodificar(seg.embedding(img), [90, 70, 230, 170])
-        assert len(esc) == 3 and all(0 <= e <= 1 for e in esc)
+        # o escore é a IoU prevista pelo SAM, sem limite superior: pode passar um pouco de 1
+        assert len(esc) == 3 and all(np.isfinite(e) and e > 0 for e in esc)
+        assert m.shape == (3, 240, 320) and m[:, 120, 160].any()            # alguma hipótese cobre a mancha
         saidas.append(m)
     assert (saidas[0] == saidas[1]).all()

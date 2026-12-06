@@ -176,17 +176,24 @@ def markdown_p2(met: dict, caminho_met: str, todas: list[tuple[str, dict]]) -> s
           "prompt, representa de forma consistente a forma visível da pluma. Medidas aparentes (pixels ou "
           "fração da imagem); pixels `incerto` das referências ficam fora das métricas.", "",
           f"Consulta {met['consulta']} à avaliação (`{caminho_met}`), critério fixado em {met['fixado_em']}.", "",
-          "## Métricas com referência (máscaras automáticas, antes da revisão)", "",
-          "| Caixas usadas como prompt | Execução | Quadros | Perdidas | IoU | Precisão | Revocação |",
-          "|---|---|---|---|---|---|---|"]
-    nomes = {"referencia": "referência (só o segmentador)", "detector": "detector (pipeline)"}
-    for fonte, m in met["por_fonte"].items():
-        ln.append(f"| {nomes.get(fonte, fonte)} | `{m['execucao']}` | {m['n_quadros']} | {len(m['perdidas'])} | "
-                  f"{_ic_p2(m['iou'])} | {_ic_p2(m['precisao'])} | {_ic_p2(m['revocacao'])} |")
-    ln += ["", "Na coluna do detector, um quadro com pluma de referência e sem caixa conta como máscara vazia (IoU 0)."]
+          "## Métricas com referência (máscaras automáticas, antes da revisão)", ""]
+    if not met["por_fonte"]:
+        ln.append("Não medidas: o grupo decidiu, em 2026-12-06, não anotar máscaras de referência. A P2 responde "
+                  "sobre a **consistência** da segmentação (revisão, métricas sem referência e estabilidade), "
+                  "não sobre a exatidão do contorno.")
+    else:
+        ln += ["| Caixas usadas como prompt | Execução | Quadros | Perdidas | IoU | Precisão | Revocação |",
+               "|---|---|---|---|---|---|---|"]
+        nomes = {"referencia": "referência (só o segmentador)", "detector": "detector (pipeline)"}
+        for fonte, m in met["por_fonte"].items():
+            ln.append(f"| {nomes.get(fonte, fonte)} | `{m['execucao']}` | {m['n_quadros']} | {len(m['perdidas'])} | "
+                      f"{_ic_p2(m['iou'])} | {_ic_p2(m['precisao'])} | {_ic_p2(m['revocacao'])} |")
+        ln += ["", "Na coluna do detector, um quadro com pluma de referência e sem caixa conta como máscara vazia (IoU 0)."]
     t = met.get("teto_anotadores")
     ln += ["", "## Teto entre anotadores", ""]
-    if t:
+    if not met["por_fonte"]:
+        ln.append("Não se aplica (sem referências).")
+    elif t:
         ln.append(f"IoU entre {' e '.join(t['anotadores'])} em {t['n_quadros']} quadros: média {_f(t['iou']['valor'])} "
                   f"(mín. {_f(t['iou']['min'])}, máx. {_f(t['iou']['max'])}). Um IoU do segmentador perto desse "
                   "valor está no limite da concordância humana.")
@@ -229,7 +236,110 @@ def gerar_p2(projeto: Projeto, consulta: int | None = None) -> tuple[Path, dict]
     return caminho, met
 
 
+# ---------------------------------------------------------------- P3 (spec 004)
+
+
+def _q(x: dict | None, casas: int = 3) -> str:
+    if not x:
+        return "—"
+    fmt = lambda v: f"{v:.{casas}f}".replace(".", ",")
+    return f"{fmt(x['mediana'])} [Q1 {fmt(x['q1'])}, Q3 {fmt(x['q3'])}] (n = {x['n']})"
+
+
+def _f1(v: float) -> str:
+    return f"{v:.1f}".replace(".", ",")
+
+
+def execucoes_com_serie(projeto: Projeto) -> list[str]:
+    if not projeto.temporal.exists():
+        return []
+    return sorted((p.parent.name for p in projeto.temporal.glob("*/resumo.json")),
+                  key=lambda e: (projeto.temporal / e / "resumo.json").stat().st_mtime)
+
+
+def markdown_p3(projeto: Projeto, execucao: str, r: dict, comp: dict | None, figuras: list[str]) -> str:
+    L = [f"# Relatório P3 — variação temporal aparente da pluma ({r['original']})", "",
+         f"Gerado em {date.today().isoformat()} a partir de `{projeto.relativo(projeto.temporal / execucao)}` "
+         f"(execução de propagação `{execucao}`).", "",
+         "> **Caráter exploratório.** Todas as medidas são **aparentes**, na imagem (px, px², px/s, graus), "
+         "sem calibração. Não são distâncias, velocidades físicas nem direção de vento.", "",
+         "## Pergunta", "",
+         "P3: como a área, a orientação e o centroide aparentes da pluma variam ao longo do vídeo?", "",
+         "## Cobertura e lacunas", "",
+         f"- Quadros: {r['n_quadros']} (intervalo nominal {str(r['intervalo_nominal_s']).replace('.', ',')} s; "
+         "tempo relativo ao início do vídeo, sem horário UTC).",
+         f"- Com máscara utilizável (aceita ou corrigida): {r['n_com_mascara']}; cobertura temporal "
+         f"{r['cobertura_temporal']:.1%}".replace(".", ",") + ".",
+         f"- Lacunas: {len(r['lacunas'])}; quebras de associação (IoU < {str(r['iou_minimo']).replace('.', ',')}): "
+         f"{r['n_quebras']}; trechos contínuos: {r['n_trechos']}.", ""]
+    if r["lacunas"]:
+        L += ["| Início | Fim | Quadros | Duração (s) | Motivos |", "|---|---|---|---|---|"]
+        L += [f"| {l['inicio']} | {l['fim']} | {l['n_quadros']} | {str(l['duracao_s']).replace('.', ',')} | "
+              f"{', '.join(l['motivos'])} |" for l in r["lacunas"]]
+        L.append("")
+    L += ["Nenhum valor é interpolado nas lacunas, e nenhum deslocamento atravessa lacuna ou quebra.", "",
+          "## Variação entre quadros consecutivos associados", "",
+          "Mediana [quartis] dos pares consecutivos associados.", "",
+          "| Grandeza | Mediana [Q1, Q3] |", "|---|---|",
+          f"| IoU entre máscaras consecutivas | {_q(r.get('iou_consecutivos'))} |",
+          f"| \\|Δc\\| (px aparente) | {_q(r['modulo_px_aparente'], 2)} |",
+          f"| \\|Δc\\| sem pares com máscara truncada (px aparente) | {_q(r.get('modulo_px_aparente_sem_truncada'), 2)} |",
+          f"| \\|Δc\\| ÷ Δt (px/s aparente) | {_q(r['modulo_px_s_aparente'], 2)} |",
+          f"| Δárea relativa (fração) | {_q(r['darea_relativa'])} |",
+          f"| \\|Δorientação\\| (graus, periódica de 180°) | {_q(r['dorientacao_abs_graus'], 2)} |", ""]
+    d = r.get("direcao")
+    if d:
+        L += [f"Direção média de Δc na tela (0° direita, 90° cima): {d['direcao_media_graus_tela']:.0f}°, "
+              f"com comprimento resultante {d['comprimento_resultante']:.2f} (1 = todos na mesma direção; "
+              f"perto de 0 = direções dispersas).".replace(".", ",", 1), ""]
+    tot = r.get("deslocamento_total_px_aparente")
+    if tot:
+        L += [f"Deslocamento do centroide entre o primeiro e o último quadro com máscara ({tot['de']} → {tot['ate']}): "
+              f"Δx = {_f1(tot['dx'])} px, Δy = {_f1(tot['dy'])} px (aparentes; y para baixo).", ""]
+    L += ["## Concordância com a segmentação quadro a quadro", ""]
+    if comp:
+        L += [f"Comparação com `{comp['execucao_quadro_a_quadro']}` (SAM ViT-B com a caixa de referência). "
+              "Nenhum dos dois métodos é referência: é concordância, não exatidão.", "",
+              "| Quadro | IoU | Fração da propagada fora da outra | Área propagada (px²) | Área quadro a quadro (px²) |",
+              "|---|---|---|---|---|"]
+        L += [f"| {q} | {_f(m['iou'])} | {_f(m['fracao_fora'])} | {m['area_propagada']} | {m['area_quadro_a_quadro']} |"
+              for q, m in comp["quadros"].items()]
+        L.append("")
+    else:
+        L += ["Não realizada (`plumas temporal comparar`).", ""]
+    if figuras:
+        L += ["## Figuras", ""] + [f"![{Path(f).stem}]({f})" for f in figuras] + [""]
+    L += ["## Limitações", ""] + [f"- {x}" for x in r["limitacoes"]] + [
+        "- Sem ERA5 nesta etapa: a compatibilidade com o vento é a P4 (etapa 005), e nenhuma direção aqui é "
+        "direção de vento.", ""]
+    return "\n".join(L)
+
+
+def gerar_p3(projeto: Projeto, execucao: str | None = None) -> tuple[Path, dict]:
+    todas = execucoes_com_serie(projeto)
+    if not todas:
+        raise ErroValidacao("nenhuma série temporal montada; rode 'plumas temporal serie'")
+    execucao = execucao or todas[-1]
+    if execucao not in todas:
+        raise ErroValidacao(f"a execução '{execucao}' não tem série temporal")
+    pasta = projeto.temporal / execucao
+    r = json.loads((pasta / "resumo.json").read_text("utf-8"))
+    comp = json.loads((pasta / "comparacao.json").read_text("utf-8")) if (pasta / "comparacao.json").exists() else None
+    projeto.relatorios.mkdir(parents=True, exist_ok=True)
+    figs = sorted((projeto.figuras_p3 / execucao).glob("*.png")) if (projeto.figuras_p3 / execucao).exists() else []
+    rel = [str(f.relative_to(projeto.relatorios)) for f in figs]
+    caminho = projeto.relatorios / f"p3_{date.today().strftime('%Y%m%d')}.md"
+    caminho.write_text(markdown_p3(projeto, execucao, r, comp, rel), encoding="utf-8")
+    return caminho, r
+
+
 def cli_relatorio(projeto: Projeto, args) -> int:
+    if args.acao == "p3":
+        with registrar_execucao(projeto, "relatorio_p3", vars(args)) as reg:
+            caminho, r = gerar_p3(projeto, args.execucao)
+            reg.adicionar_saida(caminho)
+        print(f"relatório P3: {projeto.relativo(caminho)} ({r['execucao']}; cobertura {r['cobertura_temporal']:.0%})")
+        return 0
     if args.acao == "p2":
         with registrar_execucao(projeto, "relatorio_p2", vars(args)) as reg:
             caminho, met = gerar_p2(projeto, args.consulta)

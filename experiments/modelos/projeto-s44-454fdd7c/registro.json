@@ -1,0 +1,387 @@
+{
+  "versao": "projeto-s44-454fdd7c",
+  "estado": "concluido",
+  "configuracao": "projeto",
+  "semente": 44,
+  "partida": {
+    "tipo": "modelo_base",
+    "nome": "yolo26n.pt",
+    "sha256": "9b09cc8bf347f0fc8a5f7657480587f25db09b34bf33b0652110fb03a8ad4fef"
+  },
+  "conjunto": "c-1f78d986",
+  "divisao": {
+    "versao": 1,
+    "sha256": "2d9aa506fa898b8ba030fc4a9c38134a318513ad45accf11a71acf58561e3d14"
+  },
+  "lotes": {
+    "treino-v1": "15cef2eca334d9e1264f876d0fecd63bce5572689b1ac018974fabb91147bc47",
+    "validacao-v1": "3b1c43314372de09c7e4cfb31869b5bd0a9c02c9448d89ce1068acf11f07fb50"
+  },
+  "contagens": {
+    "treino": {
+      "quadros": 3,
+      "caixas": 3,
+      "negativos": 0
+    },
+    "validacao": {
+      "quadros": 1,
+      "caixas": 1,
+      "negativos": 0
+    }
+  },
+  "excluidos": [
+    {
+      "id": "caio-fixo_f000045",
+      "motivo": "nao_revisado"
+    },
+    {
+      "id": "caio-fixo_f000060",
+      "motivo": "nao_revisado"
+    },
+    {
+      "id": "caio-fixo_f000090",
+      "motivo": "nao_revisado"
+    },
+    {
+      "id": "caio-fixo_f000165",
+      "motivo": "nao_revisado"
+    },
+    {
+      "id": "caio-fixo_f000225",
+      "motivo": "nao_revisado"
+    },
+    {
+      "id": "caio-fixo_f000330",
+      "motivo": "nao_revisado"
+    },
+    {
+      "id": "caio-fixo_f000345",
+      "motivo": "nao_revisado"
+    },
+    {
+      "id": "caio-fixo_f000390",
+      "motivo": "nao_revisado"
+    },
+    {
+      "id": "caio-fixo_f000435",
+      "motivo": "nao_revisado"
+    },
+    {
+      "id": "caio-fixo_f000615",
+      "motivo": "nao_revisado"
+    },
+    {
+      "id": "caio-fixo_f000630",
+      "motivo": "nao_revisado"
+    },
+    {
+      "id": "caio-fixo_f000675",
+      "motivo": "nao_revisado"
+    },
+    {
+      "id": "caio-fixo_f000720",
+      "motivo": "nao_revisado"
+    },
+    {
+      "id": "caio-fixo_f000810",
+      "motivo": "nao_revisado"
+    },
+    {
+      "id": "caio-fixo_f000885",
+      "motivo": "nao_revisado"
+    },
+    {
+      "id": "caio-movel_f000000",
+      "motivo": "nao_revisado"
+    },
+    {
+      "id": "caio-movel_f000015",
+      "motivo": "nao_revisado"
+    },
+    {
+      "id": "caio-movel_f000045",
+      "motivo": "nao_revisado"
+    },
+    {
+      "id": "caio-movel_f000060",
+      "motivo": "nao_revisado"
+    },
+    {
+      "id": "caio-movel_f000075",
+      "motivo": "nao_revisado"
+    },
+    {
+      "id": "caio-movel_f000090",
+      "motivo": "nao_revisado"
+    },
+    {
+      "id": "caio-movel_f000120",
+      "motivo": "nao_revisado"
+    },
+    {
+      "id": "caio-movel_f000150",
+      "motivo": "nao_revisado"
+    },
+    {
+      "id": "caio-movel_f000180",
+      "motivo": "nao_revisado"
+    },
+    {
+      "id": "caio-movel_f000195",
+      "motivo": "nao_revisado"
+    },
+    {
+      "id": "caio-movel_f000210",
+      "motivo": "nao_revisado"
+    },
+    {
+      "id": "caio-movel_f000225",
+      "motivo": "nao_revisado"
+    },
+    {
+      "id": "caio-movel_f000270",
+      "motivo": "nao_revisado"
+    },
+    {
+      "id": "caio-movel_f000285",
+      "motivo": "nao_revisado"
+    },
+    {
+      "id": "caio-movel_f000345",
+      "motivo": "nao_revisado"
+    },
+    {
+      "id": "caio-movel_f000375",
+      "motivo": "nao_revisado"
+    },
+    {
+      "id": "caio-movel_f000405",
+      "motivo": "nao_revisado"
+    },
+    {
+      "id": "caio-movel_f000420",
+      "motivo": "nao_revisado"
+    },
+    {
+      "id": "caio-movel_f000435",
+      "motivo": "nao_revisado"
+    },
+    {
+      "id": "caio-movel_f000450",
+      "motivo": "nao_revisado"
+    },
+    {
+      "id": "caio-movel_f000465",
+      "motivo": "nao_revisado"
+    },
+    {
+      "id": "caio-movel_f000480",
+      "motivo": "nao_revisado"
+    },
+    {
+      "id": "caio-movel_f000525",
+      "motivo": "nao_revisado"
+    },
+    {
+      "id": "caio-movel_f000555",
+      "motivo": "nao_revisado"
+    },
+    {
+      "id": "caio-movel_f000570",
+      "motivo": "nao_revisado"
+    },
+    {
+      "id": "caio-movel_f000600",
+      "motivo": "nao_revisado"
+    },
+    {
+      "id": "caio-movel_f000615",
+      "motivo": "nao_revisado"
+    },
+    {
+      "id": "caio-movel_f000630",
+      "motivo": "nao_revisado"
+    },
+    {
+      "id": "caio-movel_f000645",
+      "motivo": "nao_revisado"
+    },
+    {
+      "id": "caio-movel_f000660",
+      "motivo": "nao_revisado"
+    },
+    {
+      "id": "caio-movel_f000675",
+      "motivo": "nao_revisado"
+    },
+    {
+      "id": "caio-movel_f000690",
+      "motivo": "nao_revisado"
+    },
+    {
+      "id": "caio-movel_f000705",
+      "motivo": "nao_revisado"
+    },
+    {
+      "id": "caio-movel_f000720",
+      "motivo": "nao_revisado"
+    },
+    {
+      "id": "caio-rodovia_f000000",
+      "motivo": "nao_revisado"
+    },
+    {
+      "id": "prototipo-1_f000000",
+      "motivo": "nao_revisado"
+    }
+  ],
+  "config_efetiva": {
+    "task": "detect",
+    "mode": "train",
+    "model": "/home/daniel/Documents/unifesp/projeto-final-mod-comp/data/external/modelos/yolo26n.pt",
+    "data": "/home/daniel/Documents/unifesp/projeto-final-mod-comp/data/derived/yolo/c-1f78d986/dados.yaml",
+    "epochs": 100,
+    "time": null,
+    "patience": 101,
+    "batch": 16,
+    "imgsz": 640,
+    "save": true,
+    "save_period": -1,
+    "cache": false,
+    "device": "cpu",
+    "workers": 0,
+    "project": "/home/daniel/Documents/unifesp/projeto-final-mod-comp/data/derived/treinos",
+    "name": "projeto-s44-454fdd7c",
+    "exist_ok": false,
+    "pretrained": true,
+    "cls_remap": true,
+    "optimizer": "SGD",
+    "verbose": false,
+    "seed": 44,
+    "deterministic": true,
+    "single_cls": false,
+    "rect": false,
+    "cos_lr": false,
+    "close_mosaic": 0,
+    "resume": false,
+    "amp": false,
+    "fraction": 1.0,
+    "profile": false,
+    "freeze": null,
+    "multi_scale": 0.0,
+    "compile": false,
+    "channels_last": null,
+    "overlap_mask": true,
+    "mask_ratio": 4,
+    "dropout": 0.0,
+    "val": true,
+    "split": "val",
+    "save_json": false,
+    "conf": null,
+    "iou": null,
+    "max_det": 300,
+    "quantize": null,
+    "dnn": false,
+    "plots": false,
+    "nms": null,
+    "tile": false,
+    "tile_overlap": 0.2,
+    "source": null,
+    "vid_stride": 1,
+    "stream_buffer": false,
+    "visualize": false,
+    "augment": false,
+    "agnostic_nms": false,
+    "classes": null,
+    "retina_masks": true,
+    "embed": null,
+    "show": false,
+    "save_frames": false,
+    "save_txt": false,
+    "save_conf": false,
+    "save_crop": false,
+    "show_labels": true,
+    "show_conf": true,
+    "show_boxes": true,
+    "line_width": null,
+    "format": "torchscript",
+    "optimize": false,
+    "dynamic": false,
+    "simplify": true,
+    "opset": null,
+    "workspace": null,
+    "lr0": 0.01,
+    "lrf": 0.01,
+    "momentum": 0.937,
+    "weight_decay": 0.0005,
+    "warmup_epochs": 3.0,
+    "warmup_momentum": 0.8,
+    "warmup_bias_lr": 0.1,
+    "distill_model": null,
+    "dis": 6.0,
+    "box": 7.5,
+    "cls": 0.5,
+    "cls_pw": 0.0,
+    "dfl": 1.5,
+    "pose": 12.0,
+    "kobj": 1.0,
+    "rle": 1.0,
+    "angle": 1.0,
+    "dlog": 1.0,
+    "dgrad": 0.5,
+    "dlam": 1.0,
+    "nbs": 64,
+    "hsv_h": 0.015,
+    "hsv_s": 0.5,
+    "hsv_v": 0.4,
+    "degrees": 0.0,
+    "translate": 0.1,
+    "scale": 0.3,
+    "shear": 0.0,
+    "perspective": 0.0,
+    "flipud": 0.0,
+    "fliplr": 0.5,
+    "bgr": 0.0,
+    "mosaic": 0.0,
+    "mixup": 0.0,
+    "cutmix": 0.0,
+    "copy_paste": 0.0,
+    "copy_paste_mode": "flip",
+    "auto_augment": "randaugment",
+    "erasing": 0.4,
+    "cfg": null,
+    "tracker": "tracktrack.yaml",
+    "save_dir": "/home/daniel/Documents/unifesp/projeto-final-mod-comp/data/derived/treinos/projeto-s44-454fdd7c"
+  },
+  "ambiente": {
+    "cpu": "13th Gen Intel(R) Core(TM) i7-13620H",
+    "nucleos_logicos": 16,
+    "gpu": "nenhuma",
+    "threads": 8,
+    "python": "3.12.3",
+    "bibliotecas": {
+      "torch": "2.15.0+cpu",
+      "torchvision": "0.29.2+cpu",
+      "ultralytics": "8.4.228",
+      "numpy": "2.5.5",
+      "pillow": "13.0.0"
+    },
+    "git": {
+      "commit": "29297a389a881b24b705a294f0335978266e2517",
+      "alterado": true
+    }
+  },
+  "duracao_s": 58.4,
+  "epocas_concluidas": 100,
+  "metricas_validacao_ultima_epoca": {
+    "metrics/precision(B)": 0.97314,
+    "metrics/recall(B)": 1.0,
+    "metrics/mAP50(B)": 1.0,
+    "metrics/mAP50-95(B)": 0.22857
+  },
+  "pesos": {
+    "arquivo": "pesos.pt",
+    "sha256": "a3eae838d08b061713dafc59f3909af321f9b71b2889de31f645568d0a4abc91"
+  },
+  "saida_bruta": "data/derived/treinos/projeto-s44-454fdd7c"
+}

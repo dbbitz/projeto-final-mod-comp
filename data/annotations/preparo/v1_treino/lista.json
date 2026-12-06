@@ -1,0 +1,278 @@
+{
+  "divisao": 1,
+  "subconjunto": "treino",
+  "pasta_envio": "data/derived/cvat/v1_treino",
+  "n_quadros": 54,
+  "quadros": [
+    {
+      "quadro": "caio-fixo_f000000",
+      "subconjunto": "treino",
+      "tipo": "original"
+    },
+    {
+      "quadro": "caio-fixo_f000015",
+      "subconjunto": "treino",
+      "tipo": "original"
+    },
+    {
+      "quadro": "caio-fixo_f000045",
+      "subconjunto": "treino",
+      "tipo": "original"
+    },
+    {
+      "quadro": "caio-fixo_f000060",
+      "subconjunto": "treino",
+      "tipo": "original"
+    },
+    {
+      "quadro": "caio-fixo_f000090",
+      "subconjunto": "treino",
+      "tipo": "original"
+    },
+    {
+      "quadro": "caio-fixo_f000165",
+      "subconjunto": "treino",
+      "tipo": "original"
+    },
+    {
+      "quadro": "caio-fixo_f000225",
+      "subconjunto": "treino",
+      "tipo": "original"
+    },
+    {
+      "quadro": "caio-fixo_f000330",
+      "subconjunto": "treino",
+      "tipo": "original"
+    },
+    {
+      "quadro": "caio-fixo_f000345",
+      "subconjunto": "treino",
+      "tipo": "original"
+    },
+    {
+      "quadro": "caio-fixo_f000390",
+      "subconjunto": "treino",
+      "tipo": "original"
+    },
+    {
+      "quadro": "caio-fixo_f000435",
+      "subconjunto": "treino",
+      "tipo": "original"
+    },
+    {
+      "quadro": "caio-fixo_f000615",
+      "subconjunto": "treino",
+      "tipo": "original"
+    },
+    {
+      "quadro": "caio-fixo_f000630",
+      "subconjunto": "treino",
+      "tipo": "original"
+    },
+    {
+      "quadro": "caio-fixo_f000675",
+      "subconjunto": "treino",
+      "tipo": "original"
+    },
+    {
+      "quadro": "caio-fixo_f000720",
+      "subconjunto": "treino",
+      "tipo": "original"
+    },
+    {
+      "quadro": "caio-fixo_f000810",
+      "subconjunto": "treino",
+      "tipo": "original"
+    },
+    {
+      "quadro": "caio-fixo_f000885",
+      "subconjunto": "treino",
+      "tipo": "original"
+    },
+    {
+      "quadro": "caio-movel_f000000",
+      "subconjunto": "treino",
+      "tipo": "original"
+    },
+    {
+      "quadro": "caio-movel_f000015",
+      "subconjunto": "treino",
+      "tipo": "original"
+    },
+    {
+      "quadro": "caio-movel_f000045",
+      "subconjunto": "treino",
+      "tipo": "original"
+    },
+    {
+      "quadro": "caio-movel_f000060",
+      "subconjunto": "treino",
+      "tipo": "original"
+    },
+    {
+      "quadro": "caio-movel_f000075",
+      "subconjunto": "treino",
+      "tipo": "original"
+    },
+    {
+      "quadro": "caio-movel_f000090",
+      "subconjunto": "treino",
+      "tipo": "original"
+    },
+    {
+      "quadro": "caio-movel_f000120",
+      "subconjunto": "treino",
+      "tipo": "original"
+    },
+    {
+      "quadro": "caio-movel_f000150",
+      "subconjunto": "treino",
+      "tipo": "original"
+    },
+    {
+      "quadro": "caio-movel_f000180",
+      "subconjunto": "treino",
+      "tipo": "original"
+    },
+    {
+      "quadro": "caio-movel_f000195",
+      "subconjunto": "treino",
+      "tipo": "original"
+    },
+    {
+      "quadro": "caio-movel_f000210",
+      "subconjunto": "treino",
+      "tipo": "original"
+    },
+    {
+      "quadro": "caio-movel_f000225",
+      "subconjunto": "treino",
+      "tipo": "original"
+    },
+    {
+      "quadro": "caio-movel_f000270",
+      "subconjunto": "treino",
+      "tipo": "original"
+    },
+    {
+      "quadro": "caio-movel_f000285",
+      "subconjunto": "treino",
+      "tipo": "original"
+    },
+    {
+      "quadro": "caio-movel_f000345",
+      "subconjunto": "treino",
+      "tipo": "original"
+    },
+    {
+      "quadro": "caio-movel_f000375",
+      "subconjunto": "treino",
+      "tipo": "original"
+    },
+    {
+      "quadro": "caio-movel_f000405",
+      "subconjunto": "treino",
+      "tipo": "original"
+    },
+    {
+      "quadro": "caio-movel_f000420",
+      "subconjunto": "treino",
+      "tipo": "original"
+    },
+    {
+      "quadro": "caio-movel_f000435",
+      "subconjunto": "treino",
+      "tipo": "original"
+    },
+    {
+      "quadro": "caio-movel_f000450",
+      "subconjunto": "treino",
+      "tipo": "original"
+    },
+    {
+      "quadro": "caio-movel_f000465",
+      "subconjunto": "treino",
+      "tipo": "original"
+    },
+    {
+      "quadro": "caio-movel_f000480",
+      "subconjunto": "treino",
+      "tipo": "original"
+    },
+    {
+      "quadro": "caio-movel_f000525",
+      "subconjunto": "treino",
+      "tipo": "original"
+    },
+    {
+      "quadro": "caio-movel_f000555",
+      "subconjunto": "treino",
+      "tipo": "original"
+    },
+    {
+      "quadro": "caio-movel_f000570",
+      "subconjunto": "treino",
+      "tipo": "original"
+    },
+    {
+      "quadro": "caio-movel_f000600",
+      "subconjunto": "treino",
+      "tipo": "original"
+    },
+    {
+      "quadro": "caio-movel_f000615",
+      "subconjunto": "treino",
+      "tipo": "original"
+    },
+    {
+      "quadro": "caio-movel_f000630",
+      "subconjunto": "treino",
+      "tipo": "original"
+    },
+    {
+      "quadro": "caio-movel_f000645",
+      "subconjunto": "treino",
+      "tipo": "original"
+    },
+    {
+      "quadro": "caio-movel_f000660",
+      "subconjunto": "treino",
+      "tipo": "original"
+    },
+    {
+      "quadro": "caio-movel_f000675",
+      "subconjunto": "treino",
+      "tipo": "original"
+    },
+    {
+      "quadro": "caio-movel_f000690",
+      "subconjunto": "treino",
+      "tipo": "original"
+    },
+    {
+      "quadro": "caio-movel_f000705",
+      "subconjunto": "treino",
+      "tipo": "original"
+    },
+    {
+      "quadro": "caio-movel_f000720",
+      "subconjunto": "treino",
+      "tipo": "original"
+    },
+    {
+      "quadro": "caio-rodovia_f000000",
+      "subconjunto": "treino",
+      "tipo": "original"
+    },
+    {
+      "quadro": "prototipo-1_f000000",
+      "subconjunto": "treino",
+      "tipo": "original"
+    },
+    {
+      "quadro": "prototipo-2_f000000",
+      "subconjunto": "treino",
+      "tipo": "original"
+    }
+  ]
+}

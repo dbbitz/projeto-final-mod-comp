@@ -1,0 +1,542 @@
+[
+ {
+  "id": "figlib-20171016_FIRE_sdsc-e-mobo-c_1508159031",
+  "negativo": true,
+  "origem": "publico",
+  "tipo_negativo": "ceu_claro",
+  "largura": 2048,
+  "altura": 1536,
+  "n_ref": 0,
+  "n_prev_total": 4
+ },
+ {
+  "id": "figlib-20171016_FIRE_sdsc-e-mobo-c_1508159391",
+  "negativo": true,
+  "origem": "publico",
+  "tipo_negativo": "ceu_claro",
+  "largura": 2048,
+  "altura": 1536,
+  "n_ref": 0,
+  "n_prev_total": 13
+ },
+ {
+  "id": "figlib-20171016_FIRE_sdsc-e-mobo-c_1508159751",
+  "negativo": true,
+  "origem": "publico",
+  "tipo_negativo": "ceu_claro",
+  "largura": 2048,
+  "altura": 1536,
+  "n_ref": 0,
+  "n_prev_total": 19
+ },
+ {
+  "id": "figlib-20171016_FIRE_sdsc-e-mobo-c_1508160111",
+  "negativo": true,
+  "origem": "publico",
+  "tipo_negativo": "ceu_claro",
+  "largura": 2048,
+  "altura": 1536,
+  "n_ref": 0,
+  "n_prev_total": 13
+ },
+ {
+  "id": "figlib-20171016_FIRE_sdsc-e-mobo-c_1508160471",
+  "negativo": true,
+  "origem": "publico",
+  "tipo_negativo": "ceu_claro",
+  "largura": 2048,
+  "altura": 1536,
+  "n_ref": 0,
+  "n_prev_total": 17
+ },
+ {
+  "id": "figlib-20180813_FIRE_bh-s-mobo-c_1534194854",
+  "negativo": true,
+  "origem": "publico",
+  "tipo_negativo": "nevoa_seca",
+  "largura": 2048,
+  "altura": 1536,
+  "n_ref": 0,
+  "n_prev_total": 13
+ },
+ {
+  "id": "figlib-20180813_FIRE_bh-s-mobo-c_1534195214",
+  "negativo": true,
+  "origem": "publico",
+  "tipo_negativo": "nevoa_seca",
+  "largura": 2048,
+  "altura": 1536,
+  "n_ref": 0,
+  "n_prev_total": 13
+ },
+ {
+  "id": "figlib-20180813_FIRE_bh-s-mobo-c_1534195574",
+  "negativo": true,
+  "origem": "publico",
+  "tipo_negativo": "nevoa_seca",
+  "largura": 2048,
+  "altura": 1536,
+  "n_ref": 0,
+  "n_prev_total": 14
+ },
+ {
+  "id": "figlib-20180813_FIRE_bh-s-mobo-c_1534195934",
+  "negativo": true,
+  "origem": "publico",
+  "tipo_negativo": "nevoa_seca",
+  "largura": 2048,
+  "altura": 1536,
+  "n_ref": 0,
+  "n_prev_total": 18
+ },
+ {
+  "id": "figlib-20180813_FIRE_bh-s-mobo-c_1534196294",
+  "negativo": true,
+  "origem": "publico",
+  "tipo_negativo": "nevoa_seca",
+  "largura": 2048,
+  "altura": 1536,
+  "n_ref": 0,
+  "n_prev_total": 15
+ },
+ {
+  "id": "figlib-20190813_FIRE_69bravo-e-mobo-c_1565728784",
+  "negativo": true,
+  "origem": "publico",
+  "tipo_negativo": "ceu_claro",
+  "largura": 3072,
+  "altura": 2048,
+  "n_ref": 0,
+  "n_prev_total": 17
+ },
+ {
+  "id": "figlib-20190813_FIRE_69bravo-e-mobo-c_1565729144",
+  "negativo": true,
+  "origem": "publico",
+  "tipo_negativo": "ceu_claro",
+  "largura": 3072,
+  "altura": 2048,
+  "n_ref": 0,
+  "n_prev_total": 20
+ },
+ {
+  "id": "figlib-20190813_FIRE_69bravo-e-mobo-c_1565729504",
+  "negativo": true,
+  "origem": "publico",
+  "tipo_negativo": "ceu_claro",
+  "largura": 3072,
+  "altura": 2048,
+  "n_ref": 0,
+  "n_prev_total": 18
+ },
+ {
+  "id": "figlib-20190813_FIRE_69bravo-e-mobo-c_1565729864",
+  "negativo": true,
+  "origem": "publico",
+  "tipo_negativo": "ceu_claro",
+  "largura": 3072,
+  "altura": 2048,
+  "n_ref": 0,
+  "n_prev_total": 20
+ },
+ {
+  "id": "figlib-20190813_FIRE_69bravo-e-mobo-c_1565730224",
+  "negativo": true,
+  "origem": "publico",
+  "tipo_negativo": "ceu_claro",
+  "largura": 3072,
+  "altura": 2048,
+  "n_ref": 0,
+  "n_prev_total": 21
+ },
+ {
+  "id": "figlib-20190925_FIRE_wc-e-mobo-c_1569440000",
+  "negativo": true,
+  "origem": "publico",
+  "tipo_negativo": "nuvem",
+  "largura": 3072,
+  "altura": 2048,
+  "n_ref": 0,
+  "n_prev_total": 34
+ },
+ {
+  "id": "figlib-20190925_FIRE_wc-e-mobo-c_1569440360",
+  "negativo": true,
+  "origem": "publico",
+  "tipo_negativo": "nuvem",
+  "largura": 3072,
+  "altura": 2048,
+  "n_ref": 0,
+  "n_prev_total": 22
+ },
+ {
+  "id": "figlib-20190925_FIRE_wc-e-mobo-c_1569440720",
+  "negativo": true,
+  "origem": "publico",
+  "tipo_negativo": "nuvem",
+  "largura": 3072,
+  "altura": 2048,
+  "n_ref": 0,
+  "n_prev_total": 27
+ },
+ {
+  "id": "figlib-20190925_FIRE_wc-e-mobo-c_1569441080",
+  "negativo": true,
+  "origem": "publico",
+  "tipo_negativo": "nuvem",
+  "largura": 3072,
+  "altura": 2048,
+  "n_ref": 0,
+  "n_prev_total": 17
+ },
+ {
+  "id": "figlib-20190925_FIRE_wc-e-mobo-c_1569441440",
+  "negativo": true,
+  "origem": "publico",
+  "tipo_negativo": "nuvem",
+  "largura": 3072,
+  "altura": 2048,
+  "n_ref": 0,
+  "n_prev_total": 12
+ },
+ {
+  "id": "figlib-20201105_Roundfire_om-e-mobo-c_1604612197",
+  "negativo": true,
+  "origem": "publico",
+  "tipo_negativo": "nuvem",
+  "largura": 3072,
+  "altura": 2048,
+  "n_ref": 0,
+  "n_prev_total": 18
+ },
+ {
+  "id": "figlib-20201105_Roundfire_om-e-mobo-c_1604612557",
+  "negativo": true,
+  "origem": "publico",
+  "tipo_negativo": "nuvem",
+  "largura": 3072,
+  "altura": 2048,
+  "n_ref": 0,
+  "n_prev_total": 21
+ },
+ {
+  "id": "figlib-20201105_Roundfire_om-e-mobo-c_1604612917",
+  "negativo": true,
+  "origem": "publico",
+  "tipo_negativo": "nuvem",
+  "largura": 3072,
+  "altura": 2048,
+  "n_ref": 0,
+  "n_prev_total": 10
+ },
+ {
+  "id": "figlib-20201105_Roundfire_om-e-mobo-c_1604613277",
+  "negativo": true,
+  "origem": "publico",
+  "tipo_negativo": "nuvem",
+  "largura": 3072,
+  "altura": 2048,
+  "n_ref": 0,
+  "n_prev_total": 13
+ },
+ {
+  "id": "figlib-20201105_Roundfire_om-e-mobo-c_1604613637",
+  "negativo": true,
+  "origem": "publico",
+  "tipo_negativo": "nuvem",
+  "largura": 3072,
+  "altura": 2048,
+  "n_ref": 0,
+  "n_prev_total": 18
+ },
+ {
+  "id": "figlib-20240721_EagleFire_stgo-n-mobo-c_1721545295",
+  "negativo": true,
+  "origem": "publico",
+  "tipo_negativo": "nevoa_seca",
+  "largura": 3072,
+  "altura": 2048,
+  "n_ref": 0,
+  "n_prev_total": 21
+ },
+ {
+  "id": "figlib-20240721_EagleFire_stgo-n-mobo-c_1721545715",
+  "negativo": true,
+  "origem": "publico",
+  "tipo_negativo": "nevoa_seca",
+  "largura": 3072,
+  "altura": 2048,
+  "n_ref": 0,
+  "n_prev_total": 18
+ },
+ {
+  "id": "figlib-20240721_EagleFire_stgo-n-mobo-c_1721546076",
+  "negativo": true,
+  "origem": "publico",
+  "tipo_negativo": "nevoa_seca",
+  "largura": 3072,
+  "altura": 2048,
+  "n_ref": 0,
+  "n_prev_total": 13
+ },
+ {
+  "id": "figlib-20240721_EagleFire_stgo-n-mobo-c_1721546495",
+  "negativo": true,
+  "origem": "publico",
+  "tipo_negativo": "nevoa_seca",
+  "largura": 3072,
+  "altura": 2048,
+  "n_ref": 0,
+  "n_prev_total": 17
+ },
+ {
+  "id": "figlib-20240721_EagleFire_stgo-n-mobo-c_1721546855",
+  "negativo": true,
+  "origem": "publico",
+  "tipo_negativo": "nevoa_seca",
+  "largura": 3072,
+  "altura": 2048,
+  "n_ref": 0,
+  "n_prev_total": 17
+ },
+ {
+  "id": "figlib-20240724_GroveFire_tp-w-mobo-c_1721849085",
+  "negativo": true,
+  "origem": "publico",
+  "tipo_negativo": "nuvem",
+  "largura": 3072,
+  "altura": 2048,
+  "n_ref": 0,
+  "n_prev_total": 23
+ },
+ {
+  "id": "figlib-20240724_GroveFire_tp-w-mobo-c_1721849446",
+  "negativo": true,
+  "origem": "publico",
+  "tipo_negativo": "nuvem",
+  "largura": 3072,
+  "altura": 2048,
+  "n_ref": 0,
+  "n_prev_total": 17
+ },
+ {
+  "id": "figlib-20240724_GroveFire_tp-w-mobo-c_1721849806",
+  "negativo": true,
+  "origem": "publico",
+  "tipo_negativo": "nuvem",
+  "largura": 3072,
+  "altura": 2048,
+  "n_ref": 0,
+  "n_prev_total": 19
+ },
+ {
+  "id": "figlib-20240724_GroveFire_tp-w-mobo-c_1721850166",
+  "negativo": true,
+  "origem": "publico",
+  "tipo_negativo": "nuvem",
+  "largura": 3072,
+  "altura": 2048,
+  "n_ref": 0,
+  "n_prev_total": 21
+ },
+ {
+  "id": "figlib-20240724_GroveFire_tp-w-mobo-c_1721850526",
+  "negativo": true,
+  "origem": "publico",
+  "tipo_negativo": "nuvem",
+  "largura": 3072,
+  "altura": 2048,
+  "n_ref": 0,
+  "n_prev_total": 18
+ },
+ {
+  "id": "figlib-20240802_WarnersFire_sojr-s-mobo-c_1722629248",
+  "negativo": true,
+  "origem": "publico",
+  "tipo_negativo": "nuvem",
+  "largura": 3072,
+  "altura": 2048,
+  "n_ref": 0,
+  "n_prev_total": 21
+ },
+ {
+  "id": "figlib-20240802_WarnersFire_sojr-s-mobo-c_1722629608",
+  "negativo": true,
+  "origem": "publico",
+  "tipo_negativo": "nuvem",
+  "largura": 3072,
+  "altura": 2048,
+  "n_ref": 0,
+  "n_prev_total": 23
+ },
+ {
+  "id": "figlib-20240802_WarnersFire_sojr-s-mobo-c_1722630028",
+  "negativo": true,
+  "origem": "publico",
+  "tipo_negativo": "nuvem",
+  "largura": 3072,
+  "altura": 2048,
+  "n_ref": 0,
+  "n_prev_total": 24
+ },
+ {
+  "id": "figlib-20240802_WarnersFire_sojr-s-mobo-c_1722630388",
+  "negativo": true,
+  "origem": "publico",
+  "tipo_negativo": "nuvem",
+  "largura": 3072,
+  "altura": 2048,
+  "n_ref": 0,
+  "n_prev_total": 32
+ },
+ {
+  "id": "figlib-20240802_WarnersFire_sojr-s-mobo-c_1722630749",
+  "negativo": true,
+  "origem": "publico",
+  "tipo_negativo": "nuvem",
+  "largura": 3072,
+  "altura": 2048,
+  "n_ref": 0,
+  "n_prev_total": 24
+ },
+ {
+  "id": "figlib-20250101_Fire_dwpgm-s-mobo-c_1735716752",
+  "negativo": true,
+  "origem": "publico",
+  "tipo_negativo": "nuvem",
+  "largura": 3072,
+  "altura": 2048,
+  "n_ref": 0,
+  "n_prev_total": 5
+ },
+ {
+  "id": "figlib-20250101_Fire_dwpgm-s-mobo-c_1735717112",
+  "negativo": true,
+  "origem": "publico",
+  "tipo_negativo": "nuvem",
+  "largura": 3072,
+  "altura": 2048,
+  "n_ref": 0,
+  "n_prev_total": 6
+ },
+ {
+  "id": "figlib-20250101_Fire_dwpgm-s-mobo-c_1735717473",
+  "negativo": true,
+  "origem": "publico",
+  "tipo_negativo": "nuvem",
+  "largura": 3072,
+  "altura": 2048,
+  "n_ref": 0,
+  "n_prev_total": 6
+ },
+ {
+  "id": "figlib-20250101_Fire_dwpgm-s-mobo-c_1735717833",
+  "negativo": true,
+  "origem": "publico",
+  "tipo_negativo": "nuvem",
+  "largura": 3072,
+  "altura": 2048,
+  "n_ref": 0,
+  "n_prev_total": 5
+ },
+ {
+  "id": "figlib-20250101_Fire_dwpgm-s-mobo-c_1735718193",
+  "negativo": true,
+  "origem": "publico",
+  "tipo_negativo": "nuvem",
+  "largura": 3072,
+  "altura": 2048,
+  "n_ref": 0,
+  "n_prev_total": 6
+ },
+ {
+  "id": "figlib-20250617_MonteFire_cp-w-mobo-c_1750194270",
+  "negativo": true,
+  "origem": "publico",
+  "tipo_negativo": "nevoa_seca",
+  "largura": 3072,
+  "altura": 2048,
+  "n_ref": 0,
+  "n_prev_total": 8
+ },
+ {
+  "id": "figlib-20250617_MonteFire_cp-w-mobo-c_1750194690",
+  "negativo": true,
+  "origem": "publico",
+  "tipo_negativo": "nevoa_seca",
+  "largura": 3072,
+  "altura": 2048,
+  "n_ref": 0,
+  "n_prev_total": 9
+ },
+ {
+  "id": "figlib-20250617_MonteFire_cp-w-mobo-c_1750195050",
+  "negativo": true,
+  "origem": "publico",
+  "tipo_negativo": "nevoa_seca",
+  "largura": 3072,
+  "altura": 2048,
+  "n_ref": 0,
+  "n_prev_total": 9
+ },
+ {
+  "id": "figlib-20250617_MonteFire_cp-w-mobo-c_1750195410",
+  "negativo": true,
+  "origem": "publico",
+  "tipo_negativo": "nevoa_seca",
+  "largura": 3072,
+  "altura": 2048,
+  "n_ref": 0,
+  "n_prev_total": 14
+ },
+ {
+  "id": "figlib-20250617_MonteFire_cp-w-mobo-c_1750195770",
+  "negativo": true,
+  "origem": "publico",
+  "tipo_negativo": "nevoa_seca",
+  "largura": 3072,
+  "altura": 2048,
+  "n_ref": 0,
+  "n_prev_total": 15
+ },
+ {
+  "id": "fogos-arena_f000000",
+  "negativo": false,
+  "origem": "proprio",
+  "tipo_negativo": null,
+  "largura": 720,
+  "altura": 1280,
+  "n_ref": 1,
+  "n_prev_total": 40
+ },
+ {
+  "id": "fogos-arena_f000015",
+  "negativo": false,
+  "origem": "proprio",
+  "tipo_negativo": null,
+  "largura": 720,
+  "altura": 1280,
+  "n_ref": 1,
+  "n_prev_total": 18
+ },
+ {
+  "id": "fogos-arena_f000030",
+  "negativo": false,
+  "origem": "proprio",
+  "tipo_negativo": null,
+  "largura": 720,
+  "altura": 1280,
+  "n_ref": 1,
+  "n_prev_total": 26
+ },
+ {
+  "id": "fogos-arena_f000045",
+  "negativo": false,
+  "origem": "proprio",
+  "tipo_negativo": null,
+  "largura": 720,
+  "altura": 1280,
+  "n_ref": 1,
+  "n_prev_total": 17
+ }
+]

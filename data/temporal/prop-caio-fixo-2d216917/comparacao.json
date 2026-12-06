@@ -1,0 +1,20 @@
+{
+ "execucao_propagada": "prop-caio-fixo-2d216917",
+ "execucao_quadro_a_quadro": "ref-treino-v1-0f8081b0",
+ "data": "2026-12-06T22:20:59.699306Z",
+ "interpretacao": "concordância entre métodos; nenhum dos dois é referência (FR-006)",
+ "quadros": {
+  "caio-fixo_f000000": {
+   "iou": 0.921923,
+   "fracao_fora": 0.010753,
+   "area_propagada": 18692,
+   "area_quadro_a_quadro": 19856
+  },
+  "caio-fixo_f000015": {
+   "iou": 0.952327,
+   "fracao_fora": 0.03515,
+   "area_propagada": 19317,
+   "area_quadro_a_quadro": 18892
+  }
+ }
+}

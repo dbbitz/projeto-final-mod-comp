@@ -155,41 +155,58 @@ def proxima_consulta(projeto: Projeto, execucao: str) -> int:
     return max(feitas, default=0) + 1
 
 
-def avaliar(projeto: Projeto, exec_ref: str, exec_det: str | None = None, ajuste: bool = False):
-    reg_ref, _ = carregar_execucao(projeto, exec_ref)
-    cfg = reg_ref["configuracao"]
+def avaliar(projeto: Projeto, exec_ref: str | None = None, exec_det: str | None = None, ajuste: bool = False):
+    """Consulta da P2. Sem máscaras de referência na avaliação (versão sem referências, decisão de
+    2026-12-06), as colunas com IoU ficam vazias e a P2 se apoia na revisão, nas métricas sem referência
+    e na estabilidade da área."""
+    if not exec_ref and not exec_det:
+        raise ErroValidacao("informe ao menos uma execução (caixas de referência ou do detector)")
+    cfg = None
+    if exec_ref:
+        reg_ref, _ = carregar_execucao(projeto, exec_ref)
+        if reg_ref["fonte"]["tipo"] != "referencia":
+            raise ErroValidacao(f"'{exec_ref}' não usa caixas de referência")
+        cfg = reg_ref["configuracao"]
     if exec_det:
         reg_det, _ = carregar_execucao(projeto, exec_det)
-        if reg_det["configuracao"] != cfg:
+        if cfg is not None and reg_det["configuracao"] != cfg:
             raise ErroValidacao("as duas execuções usam configurações diferentes; segmente as duas com a mesma")
         if reg_det["fonte"]["tipo"] != "detector":
             raise ErroValidacao(f"'{exec_det}' não usa caixas do detector")
-    if reg_ref["fonte"]["tipo"] != "referencia":
-        raise ErroValidacao(f"'{exec_ref}' não usa caixas de referência")
+        cfg = reg_det["configuracao"]
+    if ajuste and not exec_ref:
+        raise ErroValidacao("o ajuste usa uma execução com caixas de referência")
     funcao = "ajuste" if ajuste else "avaliacao"
     fixado = cfg["selecao"]["fixado_em"]
     if not ajuste and not fixado:
         raise ErroValidacao("selecao.fixado_em vazio na configuração das execuções: fixe o critério no ajuste, "
                             "grave a data e segmente de novo antes de consultar a avaliação (FR-020)")
     refs = carregar_referencias(projeto, funcao)
-    if not refs:
+    if not refs and ajuste:
         raise ErroValidacao(f"sem máscaras de referência de '{funcao}'; importe com 'sam importar-referencias'")
-    por_fonte = {"referencia": coluna(projeto, exec_ref, refs, cfg["avaliacao"])}
-    if exec_det:
+    por_fonte = {}
+    if refs and exec_ref:
+        por_fonte["referencia"] = coluna(projeto, exec_ref, refs, cfg["avaliacao"])
+    if refs and exec_det:
         por_fonte["detector"] = coluna(projeto, exec_det, refs, cfg["avaliacao"])
     principal = exec_det or exec_ref
     _, prop = carregar_execucao(projeto, principal)
     rev = carregar_revisao(projeto, principal)
-    teto = None if ajuste else teto_anotadores(refs, carregar_referencias(projeto, "dupla"))
-    incerta = float(np.mean([r["fracao_incerta"] for r in refs.values()]))
-    avisos = [f"{len(refs)} quadros com referência; intervalos largos",
-              f"fração média de pixels 'incerto' nas referências: {incerta:.3f} (fora das métricas)",
-              "métricas sobre as máscaras automáticas (antes da revisão), união das propostas de cada quadro"]
+    teto = None if ajuste or not refs else teto_anotadores(refs, carregar_referencias(projeto, "dupla"))
+    if refs:
+        incerta = float(np.mean([r["fracao_incerta"] for r in refs.values()]))
+        avisos = [f"{len(refs)} quadros com referência; intervalos largos",
+                  f"fração média de pixels 'incerto' nas referências: {incerta:.3f} (fora das métricas)",
+                  "métricas sobre as máscaras automáticas (antes da revisão), união das propostas de cada quadro"]
+    else:
+        avisos = ["sem máscaras de referência (decisão do grupo de 2026-12-06): IoU, precisão e revocação não "
+                  "foram medidos; a P2 avalia a consistência pela revisão humana, pelas métricas sem referência "
+                  "e pela estabilidade da área, e não a exatidão do contorno"]
     if not ajuste:
         avisos.append("teste com um único vídeo de pirotecnia noturna, câmera na mão (spec 001)")
-        if teto is None:
+        if refs and teto is None:
             avisos.append("sem a anotação em dobro: o teto entre anotadores não foi medido")
-    if not exec_det:
+    if refs and not exec_det:
         avisos.append("sem a coluna do detector (só caixas de referência)")
     met = {"consulta": None if ajuste else proxima_consulta(projeto, principal), "data": iso_utc(agora_utc()),
            "fixado_em": fixado, "funcao": funcao, "por_fonte": por_fonte, "teto_anotadores": teto,

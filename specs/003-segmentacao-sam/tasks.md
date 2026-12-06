@@ -41,7 +41,7 @@ foi adiada para a etapa 004 na clarificação de 2026-12-06 e não tem tarefas a
   - a elipse partida em 3 componentes.
   O refinamento devolve a máscara de entrada binarizada. Assim a seleção e o fluxo são testados sem o checkpoint.
 - [X] T009 Registrar os subcomandos `sam` e `relatorio p2` em `src/plumas/__main__.py`, com importação tardia de `plumas.segmentacao` (`sam baixar|segmentar|figuras|revisar|exportar-cvat|importar-correcoes|importar-referencias|atributos|avaliar`, conforme `contracts/cli.md`). Estender o teste existente de que `python -m plumas validar` não importa `torch`
-- [ ] T010 Baixar o checkpoint com `plumas sam baixar` (cerca de 375 MB; conferir antes os 1,6 GB livres), gravar o SHA-256 em `configs/segmentacao.yaml` e registrar em `docs/BASE_CONHECIMENTO.md` §2.4 a fonte, a licença, o tamanho e o hash
+- [X] T010 Baixar o checkpoint com `plumas sam baixar` (cerca de 375 MB; conferir antes os 1,6 GB livres), gravar o SHA-256 em `configs/segmentacao.yaml` e registrar em `docs/BASE_CONHECIMENTO.md` §2.4 a fonte, a licença, o tamanho e o hash
 - [X] T011 [P] Teste `lento` em `tests/integration/test_sam_real.py` (pulado sem o checkpoint): o checkpoint da Meta carrega no `build_sam_vit_b` sem chaves faltando nem sobrando; uma caixa numa imagem sintética com uma mancha escura dá 3 hipóteses com escores em [0, 1]; duas execuções dão máscaras idênticas pixel a pixel (SC-002)
 
 **Checkpoint**: configuração, interface do modelo, modelo falso e CLI prontos.
@@ -136,7 +136,7 @@ foi adiada para a etapa 004 na clarificação de 2026-12-06 e não tem tarefas a
   - `exportar_cvat` e `importar_correcoes`, no formato *Segmentation mask 1.1*, lendo o mapa de cores do próprio zip. As correções vão para `data/masks/<execucao>/correcoes/`, com SHA-256 na revisão (R8, FR-013).
 - [X] T021 [US2] Implementar `src/plumas/segmentacao/figuras.py`: uma figura por proposta (painel com o quadro e a caixa, a máscara escolhida e as 3 hipóteses lado a lado, com as métricas no título) e as folhas de contatos por original, em `data/derived/sam/<execucao>/figuras/`; opção `--so-pendentes`
 - [X] T022 [US2] Ligar `sam figuras`, `sam revisar`, `sam exportar-cvat` e `sam importar-correcoes` em `src/plumas/segmentacao/cli.py`
-- [ ] T023 [P] [US2] Acrescentar ao `docs/GUIA_ANOTACAO.md` a seção de **revisão de máscaras**, antes da primeira revisão (FR-014):
+- [X] T023 [P] [US2] Acrescentar ao `docs/GUIA_ANOTACAO.md` a seção de **revisão de máscaras**, antes da primeira revisão (FR-014):
   - quando aceitar, corrigir ou rejeitar;
   - como tratar a franja translúcida (lição 10);
   - os motivos de rejeição;
@@ -144,8 +144,8 @@ foi adiada para a etapa 004 na clarificação de 2026-12-06 e não tem tarefas a
 
 ### Execução com os dados reais
 
-- [ ] T024 [US2] Segmentar com as caixas de referência dos lotes `treino-v1`, `validacao-v1` e `teste-v1` (depende do T017 da spec 002) e gerar as figuras
-- [ ] T025 [US2] **(humano)** Revisar as propostas no `revisao.yaml`, corrigir no CVAT as marcadas como `corrigida` e importar; conferir o SC-006 (tempo de revisão de 60 quadros < 1 h)
+- [X] T024 [US2] *(2026-12-06: `ref-treino-v1-0f8081b0` (3), `ref-validacao-v1-f5845453` (1) e `ref-teste-v1-d522ee34` (4 + 50 lacunas dos negativos); 0,1–0,4 min cada; exigiu fechar o Chrome por falta de memória.)* Segmentar com as caixas de referência dos lotes `treino-v1`, `validacao-v1` e `teste-v1` (depende do T017 da spec 002) e gerar as figuras
+- [X] T025 [US2] *(2026-12-06: 8 de 8 propostas aceitas, revisor daniel, a partir da pré-revisão sugerida pelo Claude; notas nos fogos (rastros luminosos e tendas incluídos) e no caio-fixo (pluma cinza fora da caixa). SC-006 não medido: só 8 propostas.)* **(humano)** Revisar as propostas no `revisao.yaml`, corrigir no CVAT as marcadas como `corrigida` e importar; conferir o SC-006 (tempo de revisão de 60 quadros < 1 h)
 
 **Checkpoint**: propostas revisadas com status, histórico e correções.
 
@@ -173,7 +173,7 @@ foi adiada para a etapa 004 na clarificação de 2026-12-06 e não tem tarefas a
 
 - [X] T027 [US3] Implementar `src/plumas/segmentacao/atributos.py` (R11): `atributos_mascara` (momentos centrais, centro do pixel em +0,5, orientação em (−90°, 90°]), `extrair(projeto, execucao)` → `atributos.csv`, `lacunas.csv` e `dicionario.json` em `data/atributos/<execucao>/`, com o instante no vídeo vindo do manifesto de quadros
 - [X] T028 [US3] Ligar `sam atributos` em `src/plumas/segmentacao/cli.py`, informando quantas propostas ainda estão pendentes
-- [ ] T029 [US3] Extrair os atributos da execução revisada no T025 e conferir o SC-009 nos dados reais
+- [X] T029 [US3] *(2026-12-06: 8 linhas e 50 lacunas. SC-009 corrigido no mesmo dia: quadros não anotados do lote entram nas lacunas com o motivo `nao_anotado` (61 no total).)* Extrair os atributos da execução revisada no T025 e conferir o SC-009 nos dados reais
 
 **Checkpoint**: entrada da etapa 004 pronta (exploratória para `caio-fixo`, com os usos bloqueados indicados).
 
@@ -215,7 +215,7 @@ foi adiada para a etapa 004 na clarificação de 2026-12-06 e não tem tarefas a
 - [X] T032 [US4] Implementar `src/plumas/segmentacao/referencias.py` (R9): `sortear` (grava `data/annotations/mascaras/sorteio.yaml`) e `importar_lote` (lê o *Segmentation mask 1.1*, converte para PNG 0/1/2, grava `lote.yaml` com hashes e `fracao_incerta`). Ligar `sam importar-referencias`
 - [X] T033 [US4] Implementar `src/plumas/segmentacao/avaliacao.py` (R10): métricas por quadro, as duas colunas, o teto, as proporções de revisão, as métricas sem referência por status, a estabilidade por sequência (marcando câmera móvel pela ficha) e o *bootstrap*; `avaliar(..., ajuste)` grava `experiments/avaliacoes_sam/<execucao>/consulta-<n>/metricas.json` validado no esquema. Ligar `sam avaliar`
 - [X] T034 [US4] Acrescentar o relatório P2 em `src/plumas/relatorio.py` (`relatorio p2 [--consulta n]` → `experiments/relatorios/p2_<data>.md`, com as duas colunas, o teto, as proporções, a estabilidade, as limitações e a lista de consultas), com teste em `tests/unit/test_relatorio.py`
-- [ ] T035 [P] [US4] Acrescentar ao `docs/GUIA_ANOTACAO.md` a seção de **máscaras de referência**, antes da anotação:
+- [X] T035 [P] [US4] Acrescentar ao `docs/GUIA_ANOTACAO.md` a seção de **máscaras de referência**, antes da anotação:
   - rótulos `pluma` e `incerto`;
   - quando usar `incerto`;
   - proibição de ver as propostas do SAM;
@@ -223,11 +223,11 @@ foi adiada para a etapa 004 na clarificação de 2026-12-06 e não tem tarefas a
 
 ### Execução com os dados reais
 
-- [ ] T036 [US4] Rodar `sam importar-referencias --sortear` e fazer o commit do sorteio antes de anotar
-- [ ] T037 [US4] **(humano)** Anotar no CVAT os 10 quadros de ajuste e importar `mascaras-ajuste-v1`
-- [ ] T038 [US4] Comparar no ajuste as variantes do critério (R4: `maior_escore` como linha de base e o lexicográfico com 2 ou 3 valores de `tol_fora`); escolher, gravar `selecao.fixado_em` em `configs/segmentacao.yaml` e fazer o commit **antes** de qualquer consulta à avaliação; registrar a escolha no `CLAUDE.md`
-- [ ] T039 [US4] **(humano)** Anotar os 14 quadros da avaliação (`mascaras-avaliacao-v1`) e, por outro integrante e sem ver a primeira, os 5 da dupla (`mascaras-dupla-v1`); importar os dois lotes
-- [ ] T040 [US4] Segmentar o teste com as caixas do detector da versão escolhida no T041 da spec 002, revisar, consultar a avaliação (consulta 1) e gerar o relatório P2
+- [X] T036 [US4] Rodar `sam importar-referencias --sortear` e fazer o commit do sorteio antes de anotar
+- [X] T037 [US4] ~~**(humano)** Anotar no CVAT os 10 quadros de ajuste e importar `mascaras-ajuste-v1`~~ → **cancelada** (versão reduzida, 2026-12-06)
+- [X] T038 [US4] *(Versão reduzida, 2026-12-06: sem ajuste, o critério lexicográfico com os valores padrão foi fixado de antemão em `selecao.fixado_em`, sem comparar variantes.)* ~~Comparar no ajuste as variantes do critério (R4: `maior_escore` como linha de base e o lexicográfico com 2 ou 3 valores de `tol_fora`); escolher, gravar `selecao.fixado_em` em `configs/segmentacao.yaml` e fazer o commit **antes** de qualquer consulta à avaliação; registrar a escolha no `CLAUDE.md`~~
+- [X] T039 [US4] ~~**(humano)** Anotar os 14 quadros da avaliação (`mascaras-avaliacao-v1`) e importar o lote.~~ → **cancelada** (P2 sem referências, 2026-12-06). `sam avaliar` passou a aceitar a falta de referências: `--referencia` é opcional, e a consulta sai sem IoU, com o aviso (teste `test_consulta_sem_referencias`).
+- [ ] T040 [US4] *(Parcial, 2026-12-06: consulta 1 feita com as caixas de referência (`ref-teste-v1-d522ee34`), sem coluna do detector, que não detectou nenhuma pluma na P1; relatório `experiments/relatorios/p2_20261206.md`.)* Segmentar o teste com as caixas do detector da versão escolhida no T041 da spec 002, revisar, consultar a avaliação (consulta 1, `sam avaliar --detector <execucao>`, sem referências) e gerar o relatório P2
 
 **Checkpoint**: P2 respondida e relatada.
 
@@ -235,10 +235,10 @@ foi adiada para a etapa 004 na clarificação de 2026-12-06 e não tem tarefas a
 
 ## Phase 7: Polish & Cross-Cutting
 
-- [ ] T041 [P] Atualizar `docs/ROTEIRO.md` (estado da etapa 003) e a estrutura do `CLAUDE.md` (`configs/segmentacao.yaml`, `data/masks/`, `data/annotations/mascaras/`, `data/atributos/`, `experiments/avaliacoes_sam/`, `src/plumas/segmentacao/`)
-- [ ] T042 Conferir o SC-007 (131 quadros em < 30 min) com a execução do detector e o SC-002 com uma reexecução num clone limpo (mesmo id e mesmos SHA-256 das máscaras)
-- [ ] T043 Rodar `specs/003-segmentacao-sam/quickstart.md` do início ao fim e `uv run pytest` completo (incluindo `-m lento`)
-- [ ] T044 Registrar a conclusão da etapa 003 no `CLAUDE.md` (data, execução usada, resultado da P2 em uma linha, pendências)
+- [X] T041 [P] Atualizar `docs/ROTEIRO.md` (estado da etapa 003) e a estrutura do `CLAUDE.md` (`configs/segmentacao.yaml`, `data/masks/`, `data/annotations/mascaras/`, `data/atributos/`, `experiments/avaliacoes_sam/`, `src/plumas/segmentacao/`)
+- [X] T042 *(2026-12-06: SC-002 ok num clone limpo, com mesmos ids e máscaras idênticas. SC-007 não medido nos 131 quadros, porque só 8 têm caixa: cerca de 5 s por caixa, com a carga do modelo incluída, o que projeta uns 10 min para 131 quadros. O pico de memória é de ~3,3 GB.)* Conferir o SC-007 (131 quadros em < 30 min) com a execução do detector e o SC-002 com uma reexecução num clone limpo (mesmo id e mesmos SHA-256 das máscaras)
+- [X] T043 *(2026-12-06: passos 0, 1, 3 (revisão e atributos), 4 (sem referências) e 5 executados; passo 2 não se aplica; `uv lock --check` ok; 154 testes passando, inclusive os lentos e o do SAM real.)* Rodar `specs/003-segmentacao-sam/quickstart.md` do início ao fim e `uv run pytest` completo (incluindo `-m lento`)
+- [X] T044 Registrar a conclusão da etapa 003 no `CLAUDE.md` (data, execução usada, resultado da P2 em uma linha, pendências)
 
 ---
 

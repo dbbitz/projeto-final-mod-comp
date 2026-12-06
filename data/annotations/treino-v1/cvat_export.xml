@@ -1,0 +1,215 @@
+<?xml version="1.0" encoding="utf-8"?>
+<annotations>
+  <version>1.1</version>
+  <meta>
+    <task>
+      <id>2816474</id>
+      <name>treino-v1</name>
+      <size>54</size>
+      <mode>annotation</mode>
+      <overlap>0</overlap>
+      <bugtracker></bugtracker>
+      <created>2026-12-06 21:30:00.229006+00:00</created>
+      <updated>2026-12-06 21:38:11.286071+00:00</updated>
+      <subset>default</subset>
+      <start_frame>0</start_frame>
+      <stop_frame>53</stop_frame>
+      <frame_filter></frame_filter>
+      <segments>
+        <segment>
+          <id>4797188</id>
+          <start>0</start>
+          <stop>53</stop>
+          <url>https://app.cvat.ai/api/tasks/2816474/dataset/export/api/jobs/4801855</url>
+        </segment>
+      </segments>
+      <owner>
+        <username>daniel893</username>
+        <email>daniel.dr206@gmail.com</email>
+      </owner>
+      <assignee>
+        <username>daniel893</username>
+        <email>daniel.dr206@gmail.com</email>
+      </assignee>
+      <labels>
+        <label>
+          <name>pluma</name>
+          <color>#1699ec</color>
+          <type>rectangle</type>
+          <attributes>
+            <attribute>
+              <name>tipo_visual</name>
+              <mutable>False</mutable>
+              <input_type>select</input_type>
+              <default_value>escura</default_value>
+              <values>escura
+cinza
+branca
+vapor
+translucida</values>
+            </attribute>
+            <attribute>
+              <name>fonte</name>
+              <mutable>False</mutable>
+              <input_type>select</input_type>
+              <default_value>chamine</default_value>
+              <values>chamine
+queimada
+incendio
+veiculo
+navio
+industrial
+pirotecnia
+outra
+desconhecida</values>
+            </attribute>
+            <attribute>
+              <name>fundida</name>
+              <mutable>False</mutable>
+              <input_type>select</input_type>
+              <default_value>nao</default_value>
+              <values>nao
+sim</values>
+            </attribute>
+          </attributes>
+        </label>
+        <label>
+          <name>revisado</name>
+          <color>#170371</color>
+          <type>tag</type>
+          <attributes>
+          </attributes>
+        </label>
+      </labels>
+    </task>
+    <dumped>2026-12-06 21:38:41.367191+00:00</dumped>
+  </meta>
+  <image id="0" name="caio-fixo_f000000.png" width="360" height="360">
+    <box label="pluma" source="manual" occluded="0" xtl="100.60" ytl="8.51" xbr="256.38" ybr="291.50" z_order="0">
+      <attribute name="tipo_visual">escura</attribute>
+      <attribute name="fonte">incendio</attribute>
+      <attribute name="fundida">sim</attribute>
+    </box>
+  </image>
+  <image id="1" name="caio-fixo_f000015.png" width="360" height="360">
+    <box label="pluma" source="manual" occluded="0" xtl="79.79" ytl="19.15" xbr="230.43" ybr="297.02" z_order="0">
+      <attribute name="tipo_visual">escura</attribute>
+      <attribute name="fonte">industrial</attribute>
+      <attribute name="fundida">sim</attribute>
+    </box>
+  </image>
+  <image id="2" name="caio-fixo_f000045.png" width="360" height="360">
+    <box label="pluma" source="manual" occluded="0" xtl="220.21" ytl="68.51" xbr="327.87" ybr="273.62" z_order="0">
+      <attribute name="tipo_visual">translucida</attribute>
+      <attribute name="fonte">industrial</attribute>
+      <attribute name="fundida">nao</attribute>
+    </box>
+  </image>
+  <image id="3" name="caio-fixo_f000060.png" width="360" height="360">
+  </image>
+  <image id="4" name="caio-fixo_f000090.png" width="360" height="360">
+  </image>
+  <image id="5" name="caio-fixo_f000165.png" width="360" height="360">
+  </image>
+  <image id="6" name="caio-fixo_f000225.png" width="360" height="360">
+  </image>
+  <image id="7" name="caio-fixo_f000330.png" width="360" height="360">
+  </image>
+  <image id="8" name="caio-fixo_f000345.png" width="360" height="360">
+  </image>
+  <image id="9" name="caio-fixo_f000390.png" width="360" height="360">
+  </image>
+  <image id="10" name="caio-fixo_f000435.png" width="360" height="360">
+  </image>
+  <image id="11" name="caio-fixo_f000615.png" width="360" height="360">
+  </image>
+  <image id="12" name="caio-fixo_f000630.png" width="360" height="360">
+  </image>
+  <image id="13" name="caio-fixo_f000675.png" width="360" height="360">
+  </image>
+  <image id="14" name="caio-fixo_f000720.png" width="360" height="360">
+  </image>
+  <image id="15" name="caio-fixo_f000810.png" width="360" height="360">
+  </image>
+  <image id="16" name="caio-fixo_f000885.png" width="360" height="360">
+  </image>
+  <image id="17" name="caio-movel_f000000.png" width="720" height="1272">
+  </image>
+  <image id="18" name="caio-movel_f000015.png" width="720" height="1272">
+  </image>
+  <image id="19" name="caio-movel_f000045.png" width="720" height="1272">
+  </image>
+  <image id="20" name="caio-movel_f000060.png" width="720" height="1272">
+  </image>
+  <image id="21" name="caio-movel_f000075.png" width="720" height="1272">
+  </image>
+  <image id="22" name="caio-movel_f000090.png" width="720" height="1272">
+  </image>
+  <image id="23" name="caio-movel_f000120.png" width="720" height="1272">
+  </image>
+  <image id="24" name="caio-movel_f000150.png" width="720" height="1272">
+  </image>
+  <image id="25" name="caio-movel_f000180.png" width="720" height="1272">
+  </image>
+  <image id="26" name="caio-movel_f000195.png" width="720" height="1272">
+  </image>
+  <image id="27" name="caio-movel_f000210.png" width="720" height="1272">
+  </image>
+  <image id="28" name="caio-movel_f000225.png" width="720" height="1272">
+  </image>
+  <image id="29" name="caio-movel_f000270.png" width="720" height="1272">
+  </image>
+  <image id="30" name="caio-movel_f000285.png" width="720" height="1272">
+  </image>
+  <image id="31" name="caio-movel_f000345.png" width="720" height="1272">
+  </image>
+  <image id="32" name="caio-movel_f000375.png" width="720" height="1272">
+  </image>
+  <image id="33" name="caio-movel_f000405.png" width="720" height="1272">
+  </image>
+  <image id="34" name="caio-movel_f000420.png" width="720" height="1272">
+  </image>
+  <image id="35" name="caio-movel_f000435.png" width="720" height="1272">
+  </image>
+  <image id="36" name="caio-movel_f000450.png" width="720" height="1272">
+  </image>
+  <image id="37" name="caio-movel_f000465.png" width="720" height="1272">
+  </image>
+  <image id="38" name="caio-movel_f000480.png" width="720" height="1272">
+  </image>
+  <image id="39" name="caio-movel_f000525.png" width="720" height="1272">
+  </image>
+  <image id="40" name="caio-movel_f000555.png" width="720" height="1272">
+  </image>
+  <image id="41" name="caio-movel_f000570.png" width="720" height="1272">
+  </image>
+  <image id="42" name="caio-movel_f000600.png" width="720" height="1272">
+  </image>
+  <image id="43" name="caio-movel_f000615.png" width="720" height="1272">
+  </image>
+  <image id="44" name="caio-movel_f000630.png" width="720" height="1272">
+  </image>
+  <image id="45" name="caio-movel_f000645.png" width="720" height="1272">
+  </image>
+  <image id="46" name="caio-movel_f000660.png" width="720" height="1272">
+  </image>
+  <image id="47" name="caio-movel_f000675.png" width="720" height="1272">
+  </image>
+  <image id="48" name="caio-movel_f000690.png" width="720" height="1272">
+  </image>
+  <image id="49" name="caio-movel_f000705.png" width="720" height="1272">
+  </image>
+  <image id="50" name="caio-movel_f000720.png" width="720" height="1272">
+  </image>
+  <image id="51" name="caio-rodovia_f000000.png" width="984" height="620">
+  </image>
+  <image id="52" name="prototipo-1_f000000.png" width="1200" height="1600">
+  </image>
+  <image id="53" name="prototipo-2_f000000.png" width="549" height="980">
+    <box label="pluma" source="manual" occluded="0" xtl="176.04" ytl="298.83" xbr="389.18" ybr="598.85" z_order="0">
+      <attribute name="tipo_visual">branca</attribute>
+      <attribute name="fonte">desconhecida</attribute>
+      <attribute name="fundida">nao</attribute>
+    </box>
+  </image>
+</annotations>
