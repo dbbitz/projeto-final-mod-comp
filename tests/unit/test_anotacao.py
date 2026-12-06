@@ -52,3 +52,18 @@ def test_importar_gera_yolo_e_atributos(proj):
     assert q["video-a_f000005"]["estado"] == "nao_anotado"
     assert (base / "labels" / "figlib-s1_1000.txt").read_text() == ""
     assert not (base / "labels" / "video-a_f000005.txt").exists()  # não anotado ≠ negativo
+
+
+def test_lote_com_erros_nao_gera_rotulos_e_falha_nao_deixa_resto(proj, monkeypatch):
+    importar(proj, FIX / "anotacao_com_erros.xml", "erros2")
+    assert (proj.annotations / "erros2" / "atributos.json").exists()  # guardado para inspeção
+    assert not (proj.annotations / "erros2" / "labels").exists()      # sem rótulos YOLO
+    import plumas.anotacao as an
+
+    def falhar(*a, **k):
+        raise OSError("disco cheio")
+    monkeypatch.setattr(an.shutil, "copy2", falhar)
+    with pytest.raises(OSError):
+        importar(proj, FIX / "anotacao_ok.xml", "falho")
+    assert not (proj.annotations / "falho").exists()
+    assert not list(proj.annotations.glob(".*importando"))

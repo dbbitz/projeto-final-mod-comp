@@ -105,35 +105,49 @@ def _registro_quadro(id_: str, indice: int, t_s: float, inicio, im: Image.Image,
     }
 
 
+def _selecionar_em_fluxo(quadros, taxa: float):
+    """Versão incremental de :func:`selecionar_tempos`: percorre o vídeo sem guardar os quadros na
+    memória e devolve (índice, t, quadro) dos selecionados."""
+    t0, k = None, 0
+    for i, q in enumerate(quadros):
+        if q.time is None:
+            raise ArquivoIlegivel("quadro sem PTS")
+        t0 = q.time if t0 is None else t0
+        t = q.time - t0
+        if t + _EPS >= k / taxa:
+            yield i, t, q
+            k = math.floor(t * taxa + _EPS) + 1
+
+
 def _quadros_video(caminho: Path, ficha: dict, taxa: float, saida: Path, hash_size: int) -> list[dict]:
-    try:
-        with av.open(str(caminho)) as c:
-            v = c.streams.video[0]
-            quadros = list(c.decode(v))
-    except av.FFmpegError as exc:
-        raise ArquivoIlegivel(f"não foi possível decodificar {caminho}: {exc}") from exc
-    if not quadros:
-        raise ArquivoIlegivel(f"vídeo sem quadros: {caminho}")
-    t0 = quadros[0].time or 0.0
-    tempos = [(q.time if q.time is not None else math.nan) - t0 for q in quadros]
-    if any(math.isnan(t) for t in tempos):
-        raise ArquivoIlegivel(f"quadros sem PTS em {caminho}")
     rot = int(ficha.get("rotacao_graus") or 0)
     registros = []
-    for i in selecionar_tempos(tempos, taxa):
-        im = quadros[i].to_image()  # RGB 24 bits
-        trans = [{"operacao": "decodificar",
-                  "parametros": {"biblioteca": f"PyAV {_versao('av')}", "formato_pixel": "rgb24"}}]
-        if rot % 360:
-            im = rotacionar(im, rot)
-            trans.append({"operacao": "rotacionar",
-                          "parametros": {"graus": rot, "sentido": "anti-horário",
-                                         "origem": "metadado de rotação do vídeo"}})
-        trans.append({"operacao": "converter_formato", "parametros": {"para": "png"}})
-        nome = saida / f"{ficha['id']}_f{i:06d}.png"
-        registros.append(_registro_quadro(ficha["id"], i, tempos[i], ficha.get("inicio_utc"), im,
-                                          nome, trans, hash_size))
+    try:
+        with av.open(str(caminho)) as c:
+            for i, t, quadro in _selecionar_em_fluxo(c.decode(c.streams.video[0]), taxa):
+                registros.append(_processar_quadro(ficha, i, t, quadro, rot, saida, hash_size))
+    except av.FFmpegError as exc:
+        raise ArquivoIlegivel(f"não foi possível decodificar {caminho}: {exc}") from exc
+    except ArquivoIlegivel as exc:
+        raise ArquivoIlegivel(f"{caminho}: {exc}") from exc
+    if not registros:
+        raise ArquivoIlegivel(f"vídeo sem quadros: {caminho}")
     return registros
+
+
+def _processar_quadro(ficha: dict, i: int, t: float, quadro, rot: int, saida: Path,
+                      hash_size: int) -> dict:
+    im = quadro.to_image()  # RGB 24 bits
+    trans = [{"operacao": "decodificar",
+              "parametros": {"biblioteca": f"PyAV {_versao('av')}", "formato_pixel": "rgb24"}}]
+    if rot % 360:
+        im = rotacionar(im, rot)
+        trans.append({"operacao": "rotacionar",
+                      "parametros": {"graus": rot, "sentido": "anti-horário",
+                                     "origem": "metadado de rotação do vídeo"}})
+    trans.append({"operacao": "converter_formato", "parametros": {"para": "png"}})
+    nome = saida / f"{ficha['id']}_f{i:06d}.png"
+    return _registro_quadro(ficha["id"], i, t, ficha.get("inicio_utc"), im, nome, trans, hash_size)
 
 
 def _quadro_imagem(caminho: Path, ficha: dict, saida: Path, hash_size: int) -> list[dict]:

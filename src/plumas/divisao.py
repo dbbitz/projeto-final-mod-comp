@@ -18,9 +18,9 @@ import yaml
 
 from . import schemas
 from .config import Projeto
-from .duplicatas import carregar_relatorio
+from .duplicatas import carregar_relatorio_atual
 from .erros import ErroValidacao
-from .fichas import carregar_ficha, listar_ids, usos_permitidos
+from .fichas import carregar_ficha, listar_ids, usos_permitidos, validar_catalogo
 from .negativos import carregar_lista
 from .quadros import carregar_manifesto
 from .registro import registrar_execucao
@@ -64,11 +64,21 @@ class UniaoBusca:
 def coletar(projeto: Projeto) -> dict:
     """Itens da divisão, mapa quadro→item e pares quase idênticos."""
     taxa = float(projeto.config["extracao"]["taxa_quadros"])
+    relatorio, codigo = validar_catalogo(projeto)
+    if codigo:
+        problemas = [f"{o['id']}: {e}" for o in relatorio["originais"] for e in o["erros"]]
+        problemas += [f"{o['id']}: integridade {o['integridade']}" for o in relatorio["originais"]
+                      if o["integridade"] != "ok"]
+        raise ErroValidacao("divisão recusada: catálogo inválido (rode 'plumas validar')", problemas)
     itens: dict[str, dict] = {}
     quadro_item: dict[str, str] = {}
+    sem_uso = []
     for id_ in listar_ids(projeto):
         ficha = carregar_ficha(projeto, id_)
         usos, _ = usos_permitidos(ficha)
+        if "teste_positivo" not in usos and "treino_validacao" not in usos:
+            sem_uso.append(f"{id_}: autoria={ficha['autoria']}, tipo={ficha['tipo']} "
+                           "(nem positivo do teste nem treino/validação)")
         itens[id_] = {"tipo": "original", "evento": ficha["evento"], "sequencia": ficha["sequencia"],
                       "reservado_teste": "teste_positivo" in usos, "autoria": ficha["autoria"]}
         for q in carregar_manifesto(projeto, id_, taxa)["quadros"]:
@@ -82,7 +92,9 @@ def coletar(projeto: Projeto) -> dict:
             quadro_item[neg["id"]] = neg["id"]
         elif neg.get("revisao") == "pendente":
             pendentes += 1
-    rel = carregar_relatorio(projeto)
+    if sem_uso:
+        raise ErroValidacao("divisão recusada: originais sem subconjunto permitido (FR-012)", sem_uso)
+    rel = carregar_relatorio_atual(projeto)
     pares = [p for p in rel["pares"] if p["a"] in quadro_item and p["b"] in quadro_item]
     return {"itens": itens, "quadro_item": quadro_item, "pares": pares, "relatorio_dup": rel,
             "negativos_pendentes": pendentes}
@@ -190,7 +202,13 @@ def carregar_divisao(projeto: Projeto, versao: int | None = None) -> dict:
     versoes = versoes_existentes(projeto)
     if not versoes:
         raise ErroValidacao("nenhuma divisão encontrada; rode 'plumas dividir'")
-    caminho = dict(versoes)[versao] if versao else versoes[-1][1]
+    if versao is None:
+        caminho = versoes[-1][1]
+    elif versao in dict(versoes):
+        caminho = dict(versoes)[versao]
+    else:
+        raise ErroValidacao(f"divisão v{versao} não existe; existentes: "
+                            + ", ".join(f"v{v}" for v, _ in versoes))
     return yaml.safe_load(caminho.read_text(encoding="utf-8"))
 
 

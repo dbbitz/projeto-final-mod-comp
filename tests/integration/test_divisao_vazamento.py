@@ -105,3 +105,39 @@ def test_divisao_reprodutivel(projeto_tmp):
     d1 = (projeto_tmp / "data/splits/divisao_v1.yaml").read_text("utf-8")
     assert _r(projeto_tmp, "dividir") == 0
     assert (projeto_tmp / "data/splits/divisao_v1.yaml").read_text("utf-8") == d1
+
+
+def test_relatorio_desatualizado_e_recusado(projeto_tmp):
+    _preparar(projeto_tmp)
+    assert _r(projeto_tmp, "extrair") == 0 and _r(projeto_tmp, "deduplicar") == 0
+    assert _r(projeto_tmp, "extrair") == 0  # reextração desfaz marcas de redundância
+    assert _r(projeto_tmp, "dividir") in (0, 2)
+    catalogar_sintetico(projeto_tmp, "media/foto.jpg", "nova", autoria="terceiros", evento="evento-c")
+    assert _r(projeto_tmp, "extrair", "--id", "nova") == 0
+    assert _r(projeto_tmp, "dividir") == 2  # pares calculados sem o novo original
+    assert _r(projeto_tmp, "deduplicar") == 0 and _r(projeto_tmp, "dividir") == 0
+
+
+def test_imagem_do_grupo_nao_vai_para_treino(projeto_tmp, capsys):
+    catalogar_sintetico(projeto_tmp, "media/foto.jpg", "foto-grupo", autoria="grupo")
+    assert _r(projeto_tmp, "extrair") == 0 and _r(projeto_tmp, "deduplicar") == 0
+    capsys.readouterr()
+    assert _r(projeto_tmp, "dividir") == 2
+    assert "foto-grupo" in capsys.readouterr().err
+
+
+def test_ficha_invalida_bloqueia_divisao(projeto_tmp):
+    _preparar(projeto_tmp)
+    assert _r(projeto_tmp, "extrair") == 0 and _r(projeto_tmp, "deduplicar") == 0
+    f = projeto_tmp / "data/metadata/originais/terc-1.yaml"
+    ficha = yaml.safe_load(f.read_text("utf-8"))
+    ficha["autoria"] = "Grupo"
+    f.write_text(yaml.safe_dump(ficha, allow_unicode=True), encoding="utf-8")
+    assert _r(projeto_tmp, "dividir") == 2
+
+
+def test_versao_inexistente_sem_traceback(projeto_tmp):
+    _preparar(projeto_tmp)
+    assert _r(projeto_tmp, "extrair") == 0 and _r(projeto_tmp, "deduplicar") == 0
+    assert _r(projeto_tmp, "dividir") == 0
+    assert _r(projeto_tmp, "anotacao", "preparar", "--divisao", "7") == 2

@@ -57,7 +57,10 @@ def quadros_conhecidos(projeto: Projeto) -> tuple[set[str], set[str]]:
 
 
 def preparar(projeto: Projeto, versao: int, subconjunto: str | None) -> dict:
+    from .duplicatas import carregar_relatorio_atual
+
     divisao = carregar_divisao(projeto, versao)
+    carregar_relatorio_atual(projeto)  # garante que as marcas de redundância estão em dia
     negativos = {n["id"]: n for n in carregar_lista(projeto)["itens"]}
     nome = f"v{versao}_{subconjunto or 'todos'}"
     envio = projeto.derived / "cvat" / nome
@@ -118,24 +121,39 @@ def _ler_xml(caminho: Path) -> dict:
 
 
 def importar(projeto: Projeto, xml: Path | str, lote: str) -> Path:
+    """Importa o XML num lote novo. Os rótulos YOLO só são gerados se o lote passar na validação;
+    com erros, o lote guarda o XML e ``atributos.json`` (para inspeção) e nenhum ``labels/``.
+    O lote é montado numa pasta temporária e só aparece com o nome final se tudo der certo."""
     xml = Path(xml)
     quadros = _ler_xml(xml)
     base = projeto.annotations / lote
     if base.exists():
         raise ErroValidacao(f"o lote '{lote}' já existe; use outro nome (lotes não são sobrescritos)")
-    (base / "labels").mkdir(parents=True)
-    shutil.copy2(xml, base / "cvat_export.xml")
-    for qid, q in quadros.items():
-        if q["estado"] != "revisado":
-            continue  # não anotado não gera rótulo: só um negativo revisado tem .txt vazio
-        linhas = [f"0 {c['xc']:.6f} {c['yc']:.6f} {c['w']:.6f} {c['h']:.6f}" for c in q["caixas"]]
-        (base / "labels" / f"{qid}.txt").write_text("".join(l + "\n" for l in linhas), encoding="utf-8")
     dados = {"lote": lote, "unidade": "fração da imagem (aparente)", "quadros": quadros}
     problemas = schemas.erros("anotacao", dados)
     if problemas:
         raise ErroValidacao("atributos.json inválido", problemas)
-    (base / "atributos.json").write_text(json.dumps(dados, ensure_ascii=False, indent=2) + "\n",
-                                         encoding="utf-8")
+    erros = validar_dados(projeto, dados)
+    tmp = base.with_name(f".{lote}.importando")
+    if tmp.exists():
+        shutil.rmtree(tmp)
+    try:
+        tmp.mkdir(parents=True)
+        shutil.copy2(xml, tmp / "cvat_export.xml")
+        (tmp / "atributos.json").write_text(json.dumps(dados, ensure_ascii=False, indent=2) + "\n",
+                                            encoding="utf-8")
+        if not erros:
+            (tmp / "labels").mkdir()
+            for qid, q in quadros.items():
+                if q["estado"] != "revisado":
+                    continue  # não anotado não gera rótulo: só um negativo revisado tem .txt vazio
+                linhas = [f"0 {c['xc']:.6f} {c['yc']:.6f} {c['w']:.6f} {c['h']:.6f}" for c in q["caixas"]]
+                (tmp / "labels" / f"{qid}.txt").write_text("".join(l + "\n" for l in linhas),
+                                                           encoding="utf-8")
+        tmp.rename(base)
+    except BaseException:
+        shutil.rmtree(tmp, ignore_errors=True)
+        raise
     return base
 
 
@@ -148,7 +166,10 @@ def carregar_lote(projeto: Projeto, lote: str) -> dict:
 
 def validar(projeto: Projeto, lote: str) -> list[str]:
     """Erros de conteúdo do lote (US4, cenário 1; data-model, Anotação)."""
-    dados = carregar_lote(projeto, lote)
+    return validar_dados(projeto, carregar_lote(projeto, lote))
+
+
+def validar_dados(projeto: Projeto, dados: dict) -> list[str]:
     quadros_ok, negativos = quadros_conhecidos(projeto)
     erros = []
     for qid, q in sorted(dados["quadros"].items()):

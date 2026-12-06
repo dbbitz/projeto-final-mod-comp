@@ -147,10 +147,18 @@ def catalogar(projeto: Projeto, origem: Path | str, id_: str) -> tuple[dict, Pat
 
     meta = ler_metadados_arquivo(origem)  # antes de copiar: arquivo ilegível não entra no catálogo
 
-    destino_dir.mkdir(parents=True)
     destino = destino_dir / origem.name
-    shutil.copy2(origem, destino)
-    conferir(destino, sha)
+    tmp = destino_dir.with_name(f".{id_}.copiando")
+    if tmp.exists():
+        shutil.rmtree(tmp)
+    try:
+        tmp.mkdir(parents=True)
+        shutil.copy2(origem, tmp / origem.name)
+        conferir(tmp / origem.name, sha)
+        tmp.rename(destino_dir)  # o id só aparece em data/raw/ depois da cópia conferida
+    except BaseException:
+        shutil.rmtree(tmp, ignore_errors=True)
+        raise
 
     ficha = {
         "id": id_,

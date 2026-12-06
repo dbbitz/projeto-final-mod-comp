@@ -67,3 +67,22 @@ def test_download_local_confere_hash_e_revisao(projeto_tmp, tmp_path):
     with pytest.raises(ErroValidacao):
         revisar(proj, salvo["id"], "revisado_sem_fumaca", None)
     assert revisar(proj, salvo["id"], "revisado_sem_fumaca", "nuvem")["tipo_negativo"] == "nuvem"
+
+
+def test_imagem_corrompida_nao_perde_hashes_dos_outros(projeto_tmp, tmp_path):
+    remoto = tmp_path / "remoto"
+    remoto.mkdir()
+    Image.new("RGB", (64, 48), (10, 20, 30)).save(remoto / "1000_-02400.jpg")
+    (remoto / "1400_-02000.jpg").write_bytes(b"isto nao e um jpeg")
+    itens = []
+    for nome in ("1000_-02400.jpg", "1400_-02000.jpg"):
+        it = item("s1", nome)
+        it["url"] = (remoto / nome).as_uri()
+        itens.append(it)
+    (projeto_tmp / "data/metadata/negativos_publicos.yaml").write_text(
+        yaml.safe_dump({"itens": itens}), encoding="utf-8")
+    proj = carregar_projeto(projeto_tmp)
+    falhas = baixar(proj)
+    assert len(falhas) == 1 and "figlib-s1_1400" in falhas[0]
+    salvos = carregar_lista(proj)["itens"]
+    assert salvos[0]["sha256"] and not salvos[1].get("sha256")

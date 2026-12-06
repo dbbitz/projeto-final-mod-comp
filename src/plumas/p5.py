@@ -7,6 +7,7 @@ Todas as medidas são aparentes (pixels ou fração da imagem).
 """
 
 import json
+import re
 
 from .anotacao import carregar_lote
 from .config import Projeto
@@ -25,14 +26,34 @@ def _histograma(valores: list[float], bordas: list[float]) -> list[dict]:
     return saida
 
 
-def decidir(projeto: Projeto, lote: str) -> dict:
+def itens_do_teste(projeto: Projeto) -> tuple[set[str], int]:
+    """Itens (originais e negativos) do subconjunto de teste da divisão final mais recente."""
+    from .divisao import carregar_divisao, versoes_existentes
+
+    finais = [v for v, p in versoes_existentes(projeto)
+              if carregar_divisao(projeto, v)["estado"] == "final"]
+    if not finais:
+        raise ErroValidacao("não há divisão final; a P5 só se decide sobre o teste (FR-021)")
+    d = carregar_divisao(projeto, finais[-1])
+    return {i for g in d["grupos"] if g["subconjunto"] == "teste" for i in g["itens"]}, finais[-1]
+
+
+def _item_do_quadro(qid: str) -> str:
+    return qid.rsplit("_f", 1)[0] if re.search(r"_f\d{6}$", qid) else qid
+
+
+def decidir(projeto: Projeto, lote: str, itens_teste: set[str]) -> dict:
+    """Aplica o critério só aos quadros revisados que pertencem a ``itens_teste``."""
     cfg = projeto.config["pluma_pequena"]
     entrada = int(cfg["entrada_detector_px"])
     limite = float(cfg["menor_lado_px"])
     dados = carregar_lote(projeto, lote)
     menores, areas, escalas = [], [], {}
+    fora = sorted(q for q in dados["quadros"] if _item_do_quadro(q) not in itens_teste)
+    if len(fora) == len(dados["quadros"]):
+        raise ErroValidacao(f"o lote '{lote}' não tem quadros do subconjunto de teste")
     for qid, q in sorted(dados["quadros"].items()):
-        if q["estado"] != "revisado":
+        if q["estado"] != "revisado" or qid in fora:
             continue
         escala = entrada / max(q["largura"], q["altura"])
         if q["caixas"]:
@@ -51,6 +72,7 @@ def decidir(projeto: Projeto, lote: str) -> dict:
         "criterio": {"entrada_detector_px": entrada, "menor_lado_px": limite,
                      "fracao_minima_p5": cfg["fracao_minima_p5"]},
         "escala_por_quadro": escalas,
+        "quadros_fora_do_teste_ignorados": len(fora),
         "n_caixas": len(menores),
         "n_pequenas": pequenas,
         "fracao_pequenas": round(fracao, 6),
@@ -66,7 +88,9 @@ def decidir(projeto: Projeto, lote: str) -> dict:
 
 def cli_p5(projeto: Projeto, args) -> int:
     with registrar_execucao(projeto, "p5", vars(args)) as reg:
-        d = decidir(projeto, args.lote)
+        itens, versao = itens_do_teste(projeto)
+        reg.anotar(f"teste da divisão final v{versao}")
+        d = decidir(projeto, args.lote, itens)
         reg.adicionar_saida(projeto.metadata / "decisao_p5.json")
     print(f"{d['n_pequenas']} de {d['n_caixas']} caixas pequenas ({d['fracao_pequenas']:.1%}; "
           f"limite {d['criterio']['fracao_minima_p5']:.0%}) → P5 {'ENTRA' if d['p5_entra'] else 'não entra'}")

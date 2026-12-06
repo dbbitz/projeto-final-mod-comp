@@ -64,3 +64,20 @@ def test_validar_detecta_copia_alterada(projeto_tmp, capsys):
 def test_validar_ficha_com_evento_inexistente(projeto_tmp):
     assert _rodar(projeto_tmp, "catalogar", "media/video.mp4", "--id", "video-a") == 0
     assert _rodar(projeto_tmp, "validar") == 2  # evento "desconhecido" não está em eventos.yaml
+
+
+def test_copia_que_falha_nao_bloqueia_o_id(projeto_tmp, monkeypatch):
+    import plumas.catalogo as cat
+
+    def falhar(*a, **k):
+        raise OSError("disco cheio")
+    import pytest
+    from plumas.config import carregar_projeto
+
+    monkeypatch.setattr(cat.shutil, "copy2", falhar)
+    with pytest.raises(OSError):
+        cat.catalogar(carregar_projeto(projeto_tmp), "media/video.mp4", "video-a")
+    monkeypatch.undo()
+    assert not list((projeto_tmp / "data/raw").glob(".*copiando"))
+    assert not (projeto_tmp / "data/raw/video-a").exists()
+    assert _rodar(projeto_tmp, "catalogar", "media/video.mp4", "--id", "video-a") == 0

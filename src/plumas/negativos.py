@@ -8,6 +8,7 @@ Atribuição obrigatória: "Data courtesy of HPWREN, University of California Sa
 (https://www.hpwren.ucsd.edu/) e Dewangan et al. (2022), Remote Sensing 14(4):1007.
 """
 
+import http.client
 import re
 import urllib.request
 from collections import defaultdict
@@ -118,24 +119,30 @@ def baixar(projeto: Projeto, abrir: Callable = urllib.request.urlopen, registro=
         raise ErroValidacao("seleção de negativos públicos inválida", problemas)
     hash_size = int(projeto.config["quase_duplicatas"]["hash_size"])
     falhas = []
-    for it in dados["itens"]:
-        destino = caminho_local(projeto, it)
-        if not destino.exists():
-            try:
-                _baixar_url(it["url"], destino, abrir)
-            except OSError as exc:
-                falhas.append(f"{it['id']}: falha no download ({exc})")
+    try:
+        for it in dados["itens"]:
+            if it.get("revisao") == "descartado":
                 continue
-        sha = sha256_arquivo(destino)
-        if it.get("sha256") and it["sha256"] != sha:
-            falhas.append(f"{it['id']}: SHA-256 diverge do registrado (esperado {it['sha256']}, obtido {sha})")
-            continue
-        it["sha256"] = sha
-        with Image.open(destino) as im:
-            it["phash"] = str(imagehash.phash(im.convert("RGB"), hash_size=hash_size))
-        if registro:
-            registro.adicionar_saida(destino)
-    gravar_lista(projeto, dados)
+            destino = caminho_local(projeto, it)
+            try:
+                if not destino.exists():
+                    _baixar_url(it["url"], destino, abrir)
+                sha = sha256_arquivo(destino)
+                if it.get("sha256") and it["sha256"] != sha:
+                    falhas.append(f"{it['id']}: SHA-256 diverge do registrado "
+                                  f"(esperado {it['sha256']}, obtido {sha})")
+                    continue
+                with Image.open(destino) as im:
+                    ph = str(imagehash.phash(im.convert("RGB"), hash_size=hash_size))
+            except (OSError, ValueError, http.client.HTTPException) as exc:
+                # OSError cobre falhas de rede e imagens ilegíveis (UnidentifiedImageError)
+                falhas.append(f"{it['id']}: {type(exc).__name__}: {exc}")
+                continue
+            it["sha256"], it["phash"] = sha, ph
+            if registro:
+                registro.adicionar_saida(destino)
+    finally:
+        gravar_lista(projeto, dados)  # preserva os hashes já calculados mesmo se algo escapar
     return falhas
 
 

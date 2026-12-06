@@ -33,7 +33,7 @@ def proj(projeto_tmp):
 
 def test_limite_de_32_px_na_entrada(proj):
     _lote(proj, "a", [(60, 100), (64, 100), (300, 400), (300, 400), (300, 400)])
-    d = decidir(proj, "a")
+    d = decidir(proj, "a", {"q"})
     assert d["escala_por_quadro"] == {"720x1280": 0.5}
     assert d["n_caixas"] == 5            # ignora negativo e quadro não anotado
     assert d["n_pequenas"] == 1          # só 60×100 → 30 px
@@ -43,20 +43,28 @@ def test_limite_de_32_px_na_entrada(proj):
 
 def test_nenhuma_pequena(proj):
     _lote(proj, "b", [(64, 100)] * 5)
-    d = decidir(proj, "b")
+    d = decidir(proj, "b", {"q"})
     assert d["n_pequenas"] == 0 and d["p5_entra"] is False
     assert "aparente" in d["unidade"]
 
 
 def test_reprodutivel(proj):
     _lote(proj, "c", [(60, 100), (500, 900)])
-    decidir(proj, "c")
+    decidir(proj, "c", {"q"})
     primeiro = (proj.metadata / "decisao_p5.json").read_text("utf-8")
-    decidir(proj, "c")
+    decidir(proj, "c", {"q"})
     assert (proj.metadata / "decisao_p5.json").read_text("utf-8") == primeiro
 
 
 def test_sem_caixas_e_erro(proj):
     _lote(proj, "d", [])
     with pytest.raises(ErroValidacao):
-        decidir(proj, "d")
+        decidir(proj, "d", {"q"})
+
+
+def test_ignora_quadros_fora_do_teste(proj):
+    _lote(proj, "e", [(60, 100), (500, 900)])
+    with pytest.raises(ErroValidacao):
+        decidir(proj, "e", {"outro"})  # nenhum quadro do lote pertence ao teste
+    d = decidir(proj, "e", {"q", "neg"})
+    assert d["quadros_fora_do_teste_ignorados"] == 1  # o quadro "pend"

@@ -130,11 +130,43 @@ def folha_contatos(itens: list[ItemHash], faixa: tuple[int, int], destino: Path,
     return len(linhas)
 
 
+def registrar_redundantes(projeto: Projeto) -> None:
+    """Guarda no relatório quais quadros ficaram marcados como redundantes (para detectar reextração)."""
+    taxa = taxa_padrao(projeto)
+    rel = carregar_relatorio(projeto)
+    rel["redundantes"] = sorted(q["id"] for id_ in listar_ids(projeto)
+                                for q in carregar_manifesto(projeto, id_, taxa)["quadros"]
+                                if not q["selecionado_para_anotacao"])
+    caminho_relatorio(projeto).write_text(json.dumps(rel, ensure_ascii=False, indent=2) + "\n",
+                                          encoding="utf-8")
+
+
 def carregar_relatorio(projeto: Projeto) -> dict:
     caminho = caminho_relatorio(projeto)
     if not caminho.exists():
         raise ErroValidacao("quase-duplicatas não calculadas; rode 'plumas deduplicar'")
     return json.loads(caminho.read_text(encoding="utf-8"))
+
+
+def carregar_relatorio_atual(projeto: Projeto) -> dict:
+    """Relatório de quase-duplicatas, recusado se não cobrir exatamente os itens atuais.
+
+    Evita usar pares calculados antes de uma nova extração, catalogação ou mudança de negativos, e
+    garante que as marcas de redundância dos manifestos ainda valem.
+    """
+    rel = carregar_relatorio(projeto)
+    atuais = sorted(i.id for i in coletar_itens(projeto))
+    if rel.get("itens") != atuais:
+        raise ErroValidacao("relatório de quase-duplicatas desatualizado (os quadros ou negativos "
+                            "mudaram); rode 'plumas deduplicar' de novo")
+    taxa = taxa_padrao(projeto)
+    marcados = {q["id"] for id_ in listar_ids(projeto)
+                for q in carregar_manifesto(projeto, id_, taxa)["quadros"]
+                if not q["selecionado_para_anotacao"]}
+    if rel.get("redundantes") is not None and sorted(marcados) != rel["redundantes"]:
+        raise ErroValidacao("marcas de redundância dos manifestos não conferem com o relatório "
+                            "(quadros reextraídos?); rode 'plumas deduplicar' de novo")
+    return rel
 
 
 def deduplicar(projeto: Projeto, limiar: int) -> dict:
@@ -143,7 +175,9 @@ def deduplicar(projeto: Projeto, limiar: int) -> dict:
     anterior = {}
     if caminho_relatorio(projeto).exists():
         anterior = json.loads(caminho_relatorio(projeto).read_text(encoding="utf-8"))
-    conferencia = anterior.get("conferencia_visual") if anterior.get("limiar_hamming") == limiar else None
+    mesmos_itens = anterior.get("itens") == sorted(i.id for i in itens)
+    conferencia = (anterior.get("conferencia_visual")
+                   if anterior.get("limiar_hamming") == limiar and mesmos_itens else None)
     relatorio = {
         "algoritmo": "phash",
         "hash_size": int(projeto.config["quase_duplicatas"]["hash_size"]),
@@ -180,6 +214,7 @@ def cli_deduplicar(projeto: Projeto, args) -> int:
             return 0
         rel = deduplicar(projeto, limiar)
         redundantes = marcar_redundantes(projeto, limiar)
+        registrar_redundantes(projeto)
         reg.adicionar_saida(caminho_relatorio(projeto))
         entre = sum(1 for p in rel["pares"] if not p["mesma_sequencia"])
         print(f"{rel['n_itens']} itens; {len(rel['pares'])} pares com d ≤ {limiar} "
