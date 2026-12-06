@@ -1,0 +1,161 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "divisao.schema.json",
+  "title": "Divisão versionada (data-model: Divisão, Grupo)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "versao",
+    "estado",
+    "semente",
+    "config",
+    "justificativa",
+    "grupos",
+    "contagens",
+    "verificacao",
+    "pendencias"
+  ],
+  "properties": {
+    "versao": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "estado": {
+      "enum": [
+        "provisoria",
+        "final"
+      ]
+    },
+    "semente": {
+      "type": "integer"
+    },
+    "config": {
+      "type": "object"
+    },
+    "justificativa": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "grupos": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "itens",
+          "ligacoes",
+          "subconjunto"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "itens": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 1
+          },
+          "ligacoes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "subconjunto": {
+            "enum": [
+              "treino",
+              "validacao",
+              "teste"
+            ]
+          }
+        }
+      }
+    },
+    "contagens": {
+      "type": "object",
+      "required": [
+        "treino",
+        "validacao",
+        "teste",
+        "desvio_80_20"
+      ],
+      "properties": {
+        "treino": {
+          "type": "object",
+          "required": [
+            "grupos",
+            "itens"
+          ],
+          "properties": {
+            "grupos": {
+              "type": "integer"
+            },
+            "itens": {
+              "type": "integer"
+            }
+          }
+        },
+        "validacao": {
+          "type": "object",
+          "required": [
+            "grupos",
+            "itens"
+          ],
+          "properties": {
+            "grupos": {
+              "type": "integer"
+            },
+            "itens": {
+              "type": "integer"
+            }
+          }
+        },
+        "teste": {
+          "type": "object",
+          "required": [
+            "grupos",
+            "itens"
+          ],
+          "properties": {
+            "grupos": {
+              "type": "integer"
+            },
+            "itens": {
+              "type": "integer"
+            }
+          }
+        },
+        "desvio_80_20": {
+          "type": "string"
+        }
+      }
+    },
+    "verificacao": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "grupos_cruzados",
+        "pares_quase_identicos_cruzados"
+      ],
+      "properties": {
+        "grupos_cruzados": {
+          "type": "array"
+        },
+        "pares_quase_identicos_cruzados": {
+          "type": "array"
+        }
+      }
+    },
+    "pendencias": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

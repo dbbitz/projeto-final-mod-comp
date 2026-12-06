@@ -1,0 +1,93 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "negativos_publicos.schema.json",
+  "title": "Negativos públicos selecionados para o teste (data-model: Negativo público; research R8)",
+  "type": "object",
+  "required": [
+    "itens"
+  ],
+  "properties": {
+    "fonte": {
+      "type": "string"
+    },
+    "licenca": {
+      "type": "string"
+    },
+    "atribuicao": {
+      "type": "string"
+    },
+    "criterios": {
+      "type": "object"
+    },
+    "itens": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "sequencia",
+          "url",
+          "deslocamento_s",
+          "revisao",
+          "proprio"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^figlib-[A-Za-z0-9_.-]+_\\d+$"
+          },
+          "sequencia": {
+            "type": "string",
+            "minLength": 1
+          },
+          "url": {
+            "type": "string",
+            "pattern": "^(https?|file)://"
+          },
+          "deslocamento_s": {
+            "type": "integer"
+          },
+          "sha256": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "phash": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "pattern": "^[0-9a-f]+$"
+          },
+          "tipo_negativo": {
+            "enum": [
+              null,
+              "nuvem",
+              "neblina",
+              "nevoa_seca",
+              "poeira",
+              "reflexo",
+              "ceu_claro"
+            ]
+          },
+          "revisao": {
+            "enum": [
+              "pendente",
+              "revisado_sem_fumaca",
+              "descartado"
+            ]
+          },
+          "proprio": {
+            "const": false
+          },
+          "observacao": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}
