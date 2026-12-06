@@ -1,7 +1,7 @@
 # Divisão gerada por 'plumas dividir' (specs/001-dados). Não editar à mão.
 # Data, versões e commit da geração: experiments/runs/*_dividir.json
 versao: 1
-estado: provisoria
+estado: final
 semente: 42
 config:
   divisao:

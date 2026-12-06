@@ -135,7 +135,9 @@ Material do grupo. Metadados lidos do arquivo (EXIF / contêiner MP4) e compleme
 
 **Estado**: spec em rascunho em [`specs/001-dados/spec.md`](../specs/001-dados/spec.md) (2026-12-01), esclarecida em
 2026-12-05 (4 perguntas: negativos públicos no teste, plumas fundidas, autoria de `media/`, padrões
-confirmados). A divisão final depende dos negativos para o teste.
+confirmados). Implementada em 2026-12-06 (pacote `plumas`); **divisão v1 final** em
+`data/splits/divisao_v1.yaml`: treino = `caio-*` + `prototipo-*`, validação = `navio`, teste =
+`fogos-arena` + 50 negativos do FIgLib (10 sequências).
 
 **Objetivo**: organizar os dados brutos de forma imutável e rastreável e definir a divisão
 treino/validação/teste **antes** de qualquer treino.

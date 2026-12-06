@@ -134,7 +134,7 @@ escreva os testes antes e confirme que falham.
 - [X] T037 [US3] Rodar `uv run python -m plumas deduplicar --folha-contatos`, inspecionar a folha de contatos e registrar a conferência com `--confirmar-limiar "<observação>"`; se o limiar 6 se mostrar inadequado, **parar e levar ao grupo** antes de alterar `configs/dados.yaml` (a mudança exige justificativa)
 - [X] T038 [US3] Escolher 10 sequências do FIgLib em https://cdn.hpwren.ucsd.edu/HPWREN-FIgLib-Data/index.html (priorizar nuvens, neblina e névoa visíveis; câmeras ou datas distintas) e listar 5 quadros por sequência em `data/metadata/negativos_publicos.yaml` com URL, deslocamento e `revisao: pendente` (R8)
 - [X] T039 [US3] Rodar `negativos-publicos baixar`, revisar visualmente cada um dos 50 quadros e registrar com `negativos-publicos revisar` (`revisado_sem_fumaca` + tipo, ou `descartado`)
-- [ ] T040 [US3] Rodar `uv run python -m plumas dividir` (provisória) e conferir o quickstart §5: `caio-*` no mesmo grupo, `fogos-arena` e as sequências do FIgLib no teste, verificação vazia, desvio informado; depois `dividir --finalizar` e confirmar `estado: final` em `data/splits/divisao_v1.yaml`
+- [X] T040 [US3] Rodar `uv run python -m plumas dividir` (provisória) e conferir o quickstart §5: `caio-*` no mesmo grupo, `fogos-arena` e as sequências do FIgLib no teste, verificação vazia, desvio informado; depois `dividir --finalizar` e confirmar `estado: final` em `data/splits/divisao_v1.yaml`
 
 **Checkpoint**: US3 completa: divisão final versionada e verificada; nenhum treino pode começar antes deste ponto (Princípio II).
 
