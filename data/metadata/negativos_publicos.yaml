@@ -1,0 +1,522 @@
+fonte: FIgLib / HPWREN (https://cdn.hpwren.ucsd.edu/HPWREN-FIgLib-Data/index.html)
+licenca: CC BY-NC 4.0 (https://www.hpwren.ucsd.edu/cc.html)
+atribuicao: Data courtesy of HPWREN, University of California San Diego (https://www.hpwren.ucsd.edu/); Dewangan et al. (2022),
+  Remote Sensing 14(4):1007
+criterios:
+  candidatas: 36 sequências coloridas (-c), uma por local de câmera, sorteadas com random.Random(42) entre 42 locais; 34 com
+    quadro disponível
+  escolha: '10 sequências por inspeção visual do quadro a -2400 s: prioridade a nuvens, neblina, névoa e noite (o positivo
+    do teste é noturno); eventos distintos; excluída lo-s (área pixelizada); Holyflareup (2018-08-27) substituída por 69bravo:
+    incêndio Holy já ativo, possível fumaça residual nos quadros anteriores à pluma'
+  quadros: 5 por sequência, deslocamento <= -600 s, espaçamento >= 360 s (research R8)
+itens:
+- id: figlib-20171016_FIRE_sdsc-e-mobo-c_1508159031
+  sequencia: 20171016_FIRE_sdsc-e-mobo-c
+  url: https://cdn.hpwren.ucsd.edu/HPWREN-FIgLib-Data/20171016_FIRE_sdsc-e-mobo-c/1508159031_-02400.jpg
+  deslocamento_s: -2400
+  sha256: 3cce26baff6b32ae040cb2b68bfb9da76a14dae6ee46b7a0a2bf55a309456885
+  phash: acd07b2dd8d02d5a
+  tipo_negativo: null
+  revisao: pendente
+  proprio: false
+  observacao: 'pré-seleção 2026-12-06: tipo proposto ''ceu_claro'' (noite; luzes da cidade no horizonte); confirmar na revisão'
+- id: figlib-20171016_FIRE_sdsc-e-mobo-c_1508159391
+  sequencia: 20171016_FIRE_sdsc-e-mobo-c
+  url: https://cdn.hpwren.ucsd.edu/HPWREN-FIgLib-Data/20171016_FIRE_sdsc-e-mobo-c/1508159391_-02040.jpg
+  deslocamento_s: -2040
+  sha256: d038c796b14a8d00294568d25d3bea17d12cb15331c998a39b6dcbc2df14c59d
+  phash: 84d07b2fd6d1295a
+  tipo_negativo: null
+  revisao: pendente
+  proprio: false
+  observacao: 'pré-seleção 2026-12-06: tipo proposto ''ceu_claro'' (noite; luzes da cidade no horizonte); confirmar na revisão'
+- id: figlib-20171016_FIRE_sdsc-e-mobo-c_1508159751
+  sequencia: 20171016_FIRE_sdsc-e-mobo-c
+  url: https://cdn.hpwren.ucsd.edu/HPWREN-FIgLib-Data/20171016_FIRE_sdsc-e-mobo-c/1508159751_-01680.jpg
+  deslocamento_s: -1680
+  sha256: 6c7d119bfc7d0fb34e02985bbbb1866782a6470c09d003b5cbc9067d5fa02d6a
+  phash: 84d17b2aded5294a
+  tipo_negativo: null
+  revisao: pendente
+  proprio: false
+  observacao: 'pré-seleção 2026-12-06: tipo proposto ''ceu_claro'' (noite; luzes da cidade no horizonte); confirmar na revisão'
+- id: figlib-20171016_FIRE_sdsc-e-mobo-c_1508160111
+  sequencia: 20171016_FIRE_sdsc-e-mobo-c
+  url: https://cdn.hpwren.ucsd.edu/HPWREN-FIgLib-Data/20171016_FIRE_sdsc-e-mobo-c/1508160111_-01320.jpg
+  deslocamento_s: -1320
+  sha256: 9971368ba2d0d53eaf99dfff61f693cb8c086640675fb2d784eb93ce0cbe8a68
+  phash: c4d16b2ed5d5684a
+  tipo_negativo: null
+  revisao: pendente
+  proprio: false
+  observacao: 'pré-seleção 2026-12-06: tipo proposto ''ceu_claro'' (noite; luzes da cidade no horizonte); confirmar na revisão'
+- id: figlib-20171016_FIRE_sdsc-e-mobo-c_1508160471
+  sequencia: 20171016_FIRE_sdsc-e-mobo-c
+  url: https://cdn.hpwren.ucsd.edu/HPWREN-FIgLib-Data/20171016_FIRE_sdsc-e-mobo-c/1508160471_-00960.jpg
+  deslocamento_s: -960
+  sha256: c7b12ffffbec0eda9ad852a197ffb8dfec3839e483b5044389580b8125b9bac1
+  phash: c4d16b2ebdd5484a
+  tipo_negativo: null
+  revisao: pendente
+  proprio: false
+  observacao: 'pré-seleção 2026-12-06: tipo proposto ''ceu_claro'' (noite; luzes da cidade no horizonte); confirmar na revisão'
+- id: figlib-20240721_EagleFire_stgo-n-mobo-c_1721545295
+  sequencia: 20240721_EagleFire_stgo-n-mobo-c
+  url: https://cdn.hpwren.ucsd.edu/HPWREN-FIgLib-Data/20240721_EagleFire_stgo-n-mobo-c/1721545295_-02368.jpg
+  deslocamento_s: -2368
+  sha256: dbd09f86959d061ab3c1d5bf63d7af206c4872db22021c8257205649d77ca8b7
+  phash: 94c9650fde65229e
+  tipo_negativo: null
+  revisao: pendente
+  proprio: false
+  observacao: 'pré-seleção 2026-12-06: tipo proposto ''nevoa_seca'' (noite; luzes urbanas e névoa no horizonte); confirmar
+    na revisão'
+- id: figlib-20240721_EagleFire_stgo-n-mobo-c_1721545715
+  sequencia: 20240721_EagleFire_stgo-n-mobo-c
+  url: https://cdn.hpwren.ucsd.edu/HPWREN-FIgLib-Data/20240721_EagleFire_stgo-n-mobo-c/1721545715_-01948.jpg
+  deslocamento_s: -1948
+  sha256: c9f41c01631bc498f6731009562734200fe80a038f81264de2cb70b35767e365
+  phash: 94c9650dde65229f
+  tipo_negativo: null
+  revisao: pendente
+  proprio: false
+  observacao: 'pré-seleção 2026-12-06: tipo proposto ''nevoa_seca'' (noite; luzes urbanas e névoa no horizonte); confirmar
+    na revisão'
+- id: figlib-20240721_EagleFire_stgo-n-mobo-c_1721546076
+  sequencia: 20240721_EagleFire_stgo-n-mobo-c
+  url: https://cdn.hpwren.ucsd.edu/HPWREN-FIgLib-Data/20240721_EagleFire_stgo-n-mobo-c/1721546076_-01587.jpg
+  deslocamento_s: -1587
+  sha256: 030a3c24614e52180b63f71fd78a60419136c7acca31018416ecce3543877a7e
+  phash: 95c1641dde65239d
+  tipo_negativo: null
+  revisao: pendente
+  proprio: false
+  observacao: 'pré-seleção 2026-12-06: tipo proposto ''nevoa_seca'' (noite; luzes urbanas e névoa no horizonte); confirmar
+    na revisão'
+- id: figlib-20240721_EagleFire_stgo-n-mobo-c_1721546495
+  sequencia: 20240721_EagleFire_stgo-n-mobo-c
+  url: https://cdn.hpwren.ucsd.edu/HPWREN-FIgLib-Data/20240721_EagleFire_stgo-n-mobo-c/1721546495_-01168.jpg
+  deslocamento_s: -1168
+  sha256: 70051ea5ac8429cde974255d3c50c601d82c2e403b33283b170f43f961afdfaa
+  phash: 94c9650bde65229f
+  tipo_negativo: null
+  revisao: pendente
+  proprio: false
+  observacao: 'pré-seleção 2026-12-06: tipo proposto ''nevoa_seca'' (noite; luzes urbanas e névoa no horizonte); confirmar
+    na revisão'
+- id: figlib-20240721_EagleFire_stgo-n-mobo-c_1721546855
+  sequencia: 20240721_EagleFire_stgo-n-mobo-c
+  url: https://cdn.hpwren.ucsd.edu/HPWREN-FIgLib-Data/20240721_EagleFire_stgo-n-mobo-c/1721546855_-00808.jpg
+  deslocamento_s: -808
+  sha256: c9ff6eb1d2c5d44c10bb56bbb36a42133a2631613e6ba2f361d5597b257aed52
+  phash: 94c9650fde61229f
+  tipo_negativo: null
+  revisao: pendente
+  proprio: false
+  observacao: 'pré-seleção 2026-12-06: tipo proposto ''nevoa_seca'' (noite; luzes urbanas e névoa no horizonte); confirmar
+    na revisão'
+- id: figlib-20250101_Fire_dwpgm-s-mobo-c_1735716752
+  sequencia: 20250101_Fire_dwpgm-s-mobo-c
+  url: https://cdn.hpwren.ucsd.edu/HPWREN-FIgLib-Data/20250101_Fire_dwpgm-s-mobo-c/1735716752_-02341.jpg
+  deslocamento_s: -2341
+  sha256: bf8a492f67bc7b52c9b4161c1d3a245a8ca638b1b64b75231bbc2ba4bcf9205e
+  phash: fcf40381c06787dd
+  tipo_negativo: null
+  revisao: pendente
+  proprio: false
+  observacao: 'pré-seleção 2026-12-06: tipo proposto ''nuvem'' (noite; nuvens iluminadas e camada marinha); confirmar na revisão'
+- id: figlib-20250101_Fire_dwpgm-s-mobo-c_1735717112
+  sequencia: 20250101_Fire_dwpgm-s-mobo-c
+  url: https://cdn.hpwren.ucsd.edu/HPWREN-FIgLib-Data/20250101_Fire_dwpgm-s-mobo-c/1735717112_-01981.jpg
+  deslocamento_s: -1981
+  sha256: 3e29fd8dc3f13c9d27c3f95e467399f3c50fc15fc18b18d4043adbd091cf062e
+  phash: f8e40180dc6f07df
+  tipo_negativo: null
+  revisao: pendente
+  proprio: false
+  observacao: 'pré-seleção 2026-12-06: tipo proposto ''nuvem'' (noite; nuvens iluminadas e camada marinha); confirmar na revisão'
+- id: figlib-20250101_Fire_dwpgm-s-mobo-c_1735717473
+  sequencia: 20250101_Fire_dwpgm-s-mobo-c
+  url: https://cdn.hpwren.ucsd.edu/HPWREN-FIgLib-Data/20250101_Fire_dwpgm-s-mobo-c/1735717473_-01620.jpg
+  deslocamento_s: -1620
+  sha256: a8c8ebedd810f9264336461efc2648e60f92c539cfdcd750ded419e1451b0a11
+  phash: f8f00181dd6707cf
+  tipo_negativo: null
+  revisao: pendente
+  proprio: false
+  observacao: 'pré-seleção 2026-12-06: tipo proposto ''nuvem'' (noite; nuvens iluminadas e camada marinha); confirmar na revisão'
+- id: figlib-20250101_Fire_dwpgm-s-mobo-c_1735717833
+  sequencia: 20250101_Fire_dwpgm-s-mobo-c
+  url: https://cdn.hpwren.ucsd.edu/HPWREN-FIgLib-Data/20250101_Fire_dwpgm-s-mobo-c/1735717833_-01260.jpg
+  deslocamento_s: -1260
+  sha256: 19bbf481d7004858083ef0c92737b75e79d8bff6345e75e992b8d4020b89c4eb
+  phash: f8f10390dc7783c9
+  tipo_negativo: null
+  revisao: pendente
+  proprio: false
+  observacao: 'pré-seleção 2026-12-06: tipo proposto ''nuvem'' (noite; nuvens iluminadas e camada marinha); confirmar na revisão'
+- id: figlib-20250101_Fire_dwpgm-s-mobo-c_1735718193
+  sequencia: 20250101_Fire_dwpgm-s-mobo-c
+  url: https://cdn.hpwren.ucsd.edu/HPWREN-FIgLib-Data/20250101_Fire_dwpgm-s-mobo-c/1735718193_-00900.jpg
+  deslocamento_s: -900
+  sha256: 2204d82ca5750a3a7c2199880402df98e9dd61164b2a09cf05525087d0afcd7b
+  phash: f8f40381dc7723d8
+  tipo_negativo: null
+  revisao: pendente
+  proprio: false
+  observacao: 'pré-seleção 2026-12-06: tipo proposto ''nuvem'' (noite; nuvens iluminadas e camada marinha); confirmar na revisão'
+- id: figlib-20240724_GroveFire_tp-w-mobo-c_1721849085
+  sequencia: 20240724_GroveFire_tp-w-mobo-c
+  url: https://cdn.hpwren.ucsd.edu/HPWREN-FIgLib-Data/20240724_GroveFire_tp-w-mobo-c/1721849085_-02377.jpg
+  deslocamento_s: -2377
+  sha256: 458a18df16904c0dbfa993c87958d071145f636df33c59a01384f224d61c28f8
+  phash: c4c6561f9d1b4a96
+  tipo_negativo: null
+  revisao: pendente
+  proprio: false
+  observacao: 'pré-seleção 2026-12-06: tipo proposto ''nuvem'' (nuvens de tempestade com chuva); confirmar na revisão'
+- id: figlib-20240724_GroveFire_tp-w-mobo-c_1721849446
+  sequencia: 20240724_GroveFire_tp-w-mobo-c
+  url: https://cdn.hpwren.ucsd.edu/HPWREN-FIgLib-Data/20240724_GroveFire_tp-w-mobo-c/1721849446_-02016.jpg
+  deslocamento_s: -2016
+  sha256: a378a7bf1a6fe525a381991abc3e5c651e20cc2b3adeeeb4eabfb46b396b38e9
+  phash: d4d46435950f4f87
+  tipo_negativo: null
+  revisao: pendente
+  proprio: false
+  observacao: 'pré-seleção 2026-12-06: tipo proposto ''nuvem'' (nuvens de tempestade com chuva); confirmar na revisão'
+- id: figlib-20240724_GroveFire_tp-w-mobo-c_1721849806
+  sequencia: 20240724_GroveFire_tp-w-mobo-c
+  url: https://cdn.hpwren.ucsd.edu/HPWREN-FIgLib-Data/20240724_GroveFire_tp-w-mobo-c/1721849806_-01656.jpg
+  deslocamento_s: -1656
+  sha256: ed7a3ffc1191f057297f9ea4bcbbd5be32798986f04ceef5e1d340fb4e1d611d
+  phash: c5c545059d995d9d
+  tipo_negativo: null
+  revisao: pendente
+  proprio: false
+  observacao: 'pré-seleção 2026-12-06: tipo proposto ''nuvem'' (nuvens de tempestade com chuva); confirmar na revisão'
+- id: figlib-20240724_GroveFire_tp-w-mobo-c_1721850166
+  sequencia: 20240724_GroveFire_tp-w-mobo-c
+  url: https://cdn.hpwren.ucsd.edu/HPWREN-FIgLib-Data/20240724_GroveFire_tp-w-mobo-c/1721850166_-01296.jpg
+  deslocamento_s: -1296
+  sha256: c8e83e129f8d81e9c62fbd98d98249ed50ac36960136fd5694da2b60208e07e6
+  phash: 95c545059d1b4f97
+  tipo_negativo: null
+  revisao: pendente
+  proprio: false
+  observacao: 'pré-seleção 2026-12-06: tipo proposto ''nuvem'' (nuvens de tempestade com chuva); confirmar na revisão'
+- id: figlib-20240724_GroveFire_tp-w-mobo-c_1721850526
+  sequencia: 20240724_GroveFire_tp-w-mobo-c
+  url: https://cdn.hpwren.ucsd.edu/HPWREN-FIgLib-Data/20240724_GroveFire_tp-w-mobo-c/1721850526_-00936.jpg
+  deslocamento_s: -936
+  sha256: 503aeb69fb39eaee69ec85a24bfe4543c3f4d5b5220a420fe53369e7e00d85d7
+  phash: '9595452597576636'
+  tipo_negativo: null
+  revisao: pendente
+  proprio: false
+  observacao: 'pré-seleção 2026-12-06: tipo proposto ''nuvem'' (nuvens de tempestade com chuva); confirmar na revisão'
+- id: figlib-20240802_WarnersFire_sojr-s-mobo-c_1722629248
+  sequencia: 20240802_WarnersFire_sojr-s-mobo-c
+  url: https://cdn.hpwren.ucsd.edu/HPWREN-FIgLib-Data/20240802_WarnersFire_sojr-s-mobo-c/1722629248_-02400.jpg
+  deslocamento_s: -2400
+  sha256: 3a8e2f9a1be3fc4df521e4af9d80b290a19479c0cf7430820b2725dfc577ec99
+  phash: c5c5494191d37377
+  tipo_negativo: null
+  revisao: pendente
+  proprio: false
+  observacao: 'pré-seleção 2026-12-06: tipo proposto ''nuvem'' (cúmulos); confirmar na revisão'
+- id: figlib-20240802_WarnersFire_sojr-s-mobo-c_1722629608
+  sequencia: 20240802_WarnersFire_sojr-s-mobo-c
+  url: https://cdn.hpwren.ucsd.edu/HPWREN-FIgLib-Data/20240802_WarnersFire_sojr-s-mobo-c/1722629608_-02040.jpg
+  deslocamento_s: -2040
+  sha256: cfcb80ced9066e6d8c6f844e49ce71bc04775965ae29dd814469050bc9bf42f6
+  phash: c1c7455494937377
+  tipo_negativo: null
+  revisao: pendente
+  proprio: false
+  observacao: 'pré-seleção 2026-12-06: tipo proposto ''nuvem'' (cúmulos); confirmar na revisão'
+- id: figlib-20240802_WarnersFire_sojr-s-mobo-c_1722630028
+  sequencia: 20240802_WarnersFire_sojr-s-mobo-c
+  url: https://cdn.hpwren.ucsd.edu/HPWREN-FIgLib-Data/20240802_WarnersFire_sojr-s-mobo-c/1722630028_-01620.jpg
+  deslocamento_s: -1620
+  sha256: 5b99f00667a47c207915dbb962c7f3204d59fb928e6583c1d248916e9dfbe2bc
+  phash: d0c0454c8dcb7b6f
+  tipo_negativo: null
+  revisao: pendente
+  proprio: false
+  observacao: 'pré-seleção 2026-12-06: tipo proposto ''nuvem'' (cúmulos); confirmar na revisão'
+- id: figlib-20240802_WarnersFire_sojr-s-mobo-c_1722630388
+  sequencia: 20240802_WarnersFire_sojr-s-mobo-c
+  url: https://cdn.hpwren.ucsd.edu/HPWREN-FIgLib-Data/20240802_WarnersFire_sojr-s-mobo-c/1722630388_-01260.jpg
+  deslocamento_s: -1260
+  sha256: 09a3b24325a565ebb8d36aee13d0de539223ccf0e792eea1765c736c3e8bfd8a
+  phash: c185456595995b7e
+  tipo_negativo: null
+  revisao: pendente
+  proprio: false
+  observacao: 'pré-seleção 2026-12-06: tipo proposto ''nuvem'' (cúmulos); confirmar na revisão'
+- id: figlib-20240802_WarnersFire_sojr-s-mobo-c_1722630749
+  sequencia: 20240802_WarnersFire_sojr-s-mobo-c
+  url: https://cdn.hpwren.ucsd.edu/HPWREN-FIgLib-Data/20240802_WarnersFire_sojr-s-mobo-c/1722630749_-00899.jpg
+  deslocamento_s: -899
+  sha256: 0e95974d7ef9e3a2a4fe567df0d589c22000aeba621b0507cb6ced81820b7518
+  phash: c1c1417195cd6f37
+  tipo_negativo: null
+  revisao: pendente
+  proprio: false
+  observacao: 'pré-seleção 2026-12-06: tipo proposto ''nuvem'' (cúmulos); confirmar na revisão'
+- id: figlib-20190925_FIRE_wc-e-mobo-c_1569440000
+  sequencia: 20190925_FIRE_wc-e-mobo-c
+  url: https://cdn.hpwren.ucsd.edu/HPWREN-FIgLib-Data/20190925_FIRE_wc-e-mobo-c/1569440000_-02400.jpg
+  deslocamento_s: -2400
+  sha256: 2b428b8656c85cf2e584729bc224423ee89cea61e5c76ca1707963daba9ff1f5
+  phash: a1a1014597975f5f
+  tipo_negativo: null
+  revisao: pendente
+  proprio: false
+  observacao: 'pré-seleção 2026-12-06: tipo proposto ''nuvem'' (nuvens esparsas); confirmar na revisão'
+- id: figlib-20190925_FIRE_wc-e-mobo-c_1569440360
+  sequencia: 20190925_FIRE_wc-e-mobo-c
+  url: https://cdn.hpwren.ucsd.edu/HPWREN-FIgLib-Data/20190925_FIRE_wc-e-mobo-c/1569440360_-02040.jpg
+  deslocamento_s: -2040
+  sha256: f2c83911fbaa5989ba7228ea106b35809ed675d979275bf5af440b0e00f483e5
+  phash: 85834145d5875f5f
+  tipo_negativo: null
+  revisao: pendente
+  proprio: false
+  observacao: 'pré-seleção 2026-12-06: tipo proposto ''nuvem'' (nuvens esparsas); confirmar na revisão'
+- id: figlib-20190925_FIRE_wc-e-mobo-c_1569440720
+  sequencia: 20190925_FIRE_wc-e-mobo-c
+  url: https://cdn.hpwren.ucsd.edu/HPWREN-FIgLib-Data/20190925_FIRE_wc-e-mobo-c/1569440720_-01680.jpg
+  deslocamento_s: -1680
+  sha256: c5850f1e511b56a8a4d5a20656b378e746499ee55de60faece038f9b93bf0e8a
+  phash: 84b5157594877657
+  tipo_negativo: null
+  revisao: pendente
+  proprio: false
+  observacao: 'pré-seleção 2026-12-06: tipo proposto ''nuvem'' (nuvens esparsas); confirmar na revisão'
+- id: figlib-20190925_FIRE_wc-e-mobo-c_1569441080
+  sequencia: 20190925_FIRE_wc-e-mobo-c
+  url: https://cdn.hpwren.ucsd.edu/HPWREN-FIgLib-Data/20190925_FIRE_wc-e-mobo-c/1569441080_-01320.jpg
+  deslocamento_s: -1320
+  sha256: 3d605145dbd4e5d0b4106e06782256a2adadb92715bd76f5c8d1a5d9e86df3ef
+  phash: 85a51555958f7457
+  tipo_negativo: null
+  revisao: pendente
+  proprio: false
+  observacao: 'pré-seleção 2026-12-06: tipo proposto ''nuvem'' (nuvens esparsas); confirmar na revisão'
+- id: figlib-20190925_FIRE_wc-e-mobo-c_1569441440
+  sequencia: 20190925_FIRE_wc-e-mobo-c
+  url: https://cdn.hpwren.ucsd.edu/HPWREN-FIgLib-Data/20190925_FIRE_wc-e-mobo-c/1569441440_-00960.jpg
+  deslocamento_s: -960
+  sha256: 8dbf1cfd61443fc7fe71cfc103adb3964d9a71aad7211bf84c951ae391615aec
+  phash: 94a51555958f7653
+  tipo_negativo: null
+  revisao: pendente
+  proprio: false
+  observacao: 'pré-seleção 2026-12-06: tipo proposto ''nuvem'' (nuvens esparsas); confirmar na revisão'
+- id: figlib-20201105_Roundfire_om-e-mobo-c_1604612197
+  sequencia: 20201105_Roundfire_om-e-mobo-c
+  url: https://cdn.hpwren.ucsd.edu/HPWREN-FIgLib-Data/20201105_Roundfire_om-e-mobo-c/1604612197_-02400.jpg
+  deslocamento_s: -2400
+  sha256: 620a25afa2c317c8367cc8efbea2a8c2ef560d5a93bd1a16efbfafc8d2c51415
+  phash: e5a5051fde961474
+  tipo_negativo: null
+  revisao: pendente
+  proprio: false
+  observacao: 'pré-seleção 2026-12-06: tipo proposto ''nuvem'' (nuvens altas e finas); confirmar na revisão'
+- id: figlib-20201105_Roundfire_om-e-mobo-c_1604612557
+  sequencia: 20201105_Roundfire_om-e-mobo-c
+  url: https://cdn.hpwren.ucsd.edu/HPWREN-FIgLib-Data/20201105_Roundfire_om-e-mobo-c/1604612557_-02040.jpg
+  deslocamento_s: -2040
+  sha256: ed678b61e1f5229975eb7b16d0bab5a8a0dbfdd12cf0378d85146b1bc2e1330a
+  phash: d5b5144dcdd91932
+  tipo_negativo: null
+  revisao: pendente
+  proprio: false
+  observacao: 'pré-seleção 2026-12-06: tipo proposto ''nuvem'' (nuvens altas e finas); confirmar na revisão'
+- id: figlib-20201105_Roundfire_om-e-mobo-c_1604612917
+  sequencia: 20201105_Roundfire_om-e-mobo-c
+  url: https://cdn.hpwren.ucsd.edu/HPWREN-FIgLib-Data/20201105_Roundfire_om-e-mobo-c/1604612917_-01680.jpg
+  deslocamento_s: -1680
+  sha256: 525f05c45a63e8bfe3cabd9fbd7d17af6594e3c8dcfb035b7247b54a1616b58c
+  phash: 91911557c5d51e3e
+  tipo_negativo: null
+  revisao: pendente
+  proprio: false
+  observacao: 'pré-seleção 2026-12-06: tipo proposto ''nuvem'' (nuvens altas e finas); confirmar na revisão'
+- id: figlib-20201105_Roundfire_om-e-mobo-c_1604613277
+  sequencia: 20201105_Roundfire_om-e-mobo-c
+  url: https://cdn.hpwren.ucsd.edu/HPWREN-FIgLib-Data/20201105_Roundfire_om-e-mobo-c/1604613277_-01320.jpg
+  deslocamento_s: -1320
+  sha256: f87f825e1c0ff5be6bb3742ad876f869810a69d61648aea91ea3b4afba34434e
+  phash: 94940547c7d71f1b
+  tipo_negativo: null
+  revisao: pendente
+  proprio: false
+  observacao: 'pré-seleção 2026-12-06: tipo proposto ''nuvem'' (nuvens altas e finas); confirmar na revisão'
+- id: figlib-20201105_Roundfire_om-e-mobo-c_1604613637
+  sequencia: 20201105_Roundfire_om-e-mobo-c
+  url: https://cdn.hpwren.ucsd.edu/HPWREN-FIgLib-Data/20201105_Roundfire_om-e-mobo-c/1604613637_-00960.jpg
+  deslocamento_s: -960
+  sha256: ee3b814c7aacb267c4e2514c20ac091a754375656d9c3aa956ffc8c3b348f43b
+  phash: d4d45454d4d61f0f
+  tipo_negativo: null
+  revisao: pendente
+  proprio: false
+  observacao: 'pré-seleção 2026-12-06: tipo proposto ''nuvem'' (nuvens altas e finas); confirmar na revisão'
+- id: figlib-20190813_FIRE_69bravo-e-mobo-c_1565728784
+  sequencia: 20190813_FIRE_69bravo-e-mobo-c
+  url: https://cdn.hpwren.ucsd.edu/HPWREN-FIgLib-Data/20190813_FIRE_69bravo-e-mobo-c/1565728784_-02400.jpg
+  deslocamento_s: -2400
+  sha256: ef5a542e882619086f62571842dbfdffb7a7554e4bb53c72341bbd745294b4b6
+  phash: 81bc556394e370bd
+  tipo_negativo: null
+  revisao: pendente
+  proprio: false
+  observacao: 'pré-seleção 2026-12-06: tipo proposto ''ceu_claro'' (céu limpo; leve névoa marinha no horizonte); confirmar
+    na revisão'
+- id: figlib-20190813_FIRE_69bravo-e-mobo-c_1565729144
+  sequencia: 20190813_FIRE_69bravo-e-mobo-c
+  url: https://cdn.hpwren.ucsd.edu/HPWREN-FIgLib-Data/20190813_FIRE_69bravo-e-mobo-c/1565729144_-02040.jpg
+  deslocamento_s: -2040
+  sha256: b44c3ad4463525acaa7bef56a132a58fb90edb402e3d54c1a2d6848e1bd0bbb6
+  phash: 81bc556394e370bd
+  tipo_negativo: null
+  revisao: pendente
+  proprio: false
+  observacao: 'pré-seleção 2026-12-06: tipo proposto ''ceu_claro'' (céu limpo; leve névoa marinha no horizonte); confirmar
+    na revisão'
+- id: figlib-20190813_FIRE_69bravo-e-mobo-c_1565729504
+  sequencia: 20190813_FIRE_69bravo-e-mobo-c
+  url: https://cdn.hpwren.ucsd.edu/HPWREN-FIgLib-Data/20190813_FIRE_69bravo-e-mobo-c/1565729504_-01680.jpg
+  deslocamento_s: -1680
+  sha256: 99a73a2d5e3d912464e954ad6e336d3ccc8fc6e4dcc10411b682258ab44ef847
+  phash: c1bc556394e350bd
+  tipo_negativo: null
+  revisao: pendente
+  proprio: false
+  observacao: 'pré-seleção 2026-12-06: tipo proposto ''ceu_claro'' (céu limpo; leve névoa marinha no horizonte); confirmar
+    na revisão'
+- id: figlib-20190813_FIRE_69bravo-e-mobo-c_1565729864
+  sequencia: 20190813_FIRE_69bravo-e-mobo-c
+  url: https://cdn.hpwren.ucsd.edu/HPWREN-FIgLib-Data/20190813_FIRE_69bravo-e-mobo-c/1565729864_-01320.jpg
+  deslocamento_s: -1320
+  sha256: 568e30e6883d9041ea709378c025403703bac610cfe6e5e9ad13d135c41b2329
+  phash: c1bc556394e350bd
+  tipo_negativo: null
+  revisao: pendente
+  proprio: false
+  observacao: 'pré-seleção 2026-12-06: tipo proposto ''ceu_claro'' (céu limpo; leve névoa marinha no horizonte); confirmar
+    na revisão'
+- id: figlib-20190813_FIRE_69bravo-e-mobo-c_1565730224
+  sequencia: 20190813_FIRE_69bravo-e-mobo-c
+  url: https://cdn.hpwren.ucsd.edu/HPWREN-FIgLib-Data/20190813_FIRE_69bravo-e-mobo-c/1565730224_-00960.jpg
+  deslocamento_s: -960
+  sha256: 8da0b428d5d59a845e6fcd03a2de5189201db6b30b65691c7535b8c5ebfb8c42
+  phash: c0bc556394e750bd
+  tipo_negativo: null
+  revisao: pendente
+  proprio: false
+  observacao: 'pré-seleção 2026-12-06: tipo proposto ''ceu_claro'' (céu limpo; leve névoa marinha no horizonte); confirmar
+    na revisão'
+- id: figlib-20250617_MonteFire_cp-w-mobo-c_1750194270
+  sequencia: 20250617_MonteFire_cp-w-mobo-c
+  url: https://cdn.hpwren.ucsd.edu/HPWREN-FIgLib-Data/20250617_MonteFire_cp-w-mobo-c/1750194270_-02345.jpg
+  deslocamento_s: -2345
+  sha256: 6911b3eac58c36fd572bcc3584ab3874b59e70ffce8b4c8b2cc11dd89c18d035
+  phash: d5d110e3a23b33f1
+  tipo_negativo: null
+  revisao: pendente
+  proprio: false
+  observacao: 'pré-seleção 2026-12-06: tipo proposto ''nevoa_seca'' (névoa densa); confirmar na revisão'
+- id: figlib-20250617_MonteFire_cp-w-mobo-c_1750194690
+  sequencia: 20250617_MonteFire_cp-w-mobo-c
+  url: https://cdn.hpwren.ucsd.edu/HPWREN-FIgLib-Data/20250617_MonteFire_cp-w-mobo-c/1750194690_-01925.jpg
+  deslocamento_s: -1925
+  sha256: cdeaa0d53ec3a96f85901d02c8198f4ec6870115e63f8c9ca2e92fd79fc11cbe
+  phash: d5d110e3a23b33f1
+  tipo_negativo: null
+  revisao: pendente
+  proprio: false
+  observacao: 'pré-seleção 2026-12-06: tipo proposto ''nevoa_seca'' (névoa densa); confirmar na revisão'
+- id: figlib-20250617_MonteFire_cp-w-mobo-c_1750195050
+  sequencia: 20250617_MonteFire_cp-w-mobo-c
+  url: https://cdn.hpwren.ucsd.edu/HPWREN-FIgLib-Data/20250617_MonteFire_cp-w-mobo-c/1750195050_-01565.jpg
+  deslocamento_s: -1565
+  sha256: 84dd558fbe51d7bf5737eba81b341c31c710658d291a134aed96b5bd643bbbbf
+  phash: d5d110e3a23b33f1
+  tipo_negativo: null
+  revisao: pendente
+  proprio: false
+  observacao: 'pré-seleção 2026-12-06: tipo proposto ''nevoa_seca'' (névoa densa); confirmar na revisão'
+- id: figlib-20250617_MonteFire_cp-w-mobo-c_1750195410
+  sequencia: 20250617_MonteFire_cp-w-mobo-c
+  url: https://cdn.hpwren.ucsd.edu/HPWREN-FIgLib-Data/20250617_MonteFire_cp-w-mobo-c/1750195410_-01205.jpg
+  deslocamento_s: -1205
+  sha256: 91f3b7bbd2d835af7a659436dd6084fdbc60318184efc3ea365242f32319c38b
+  phash: d5d130e2a23b33f1
+  tipo_negativo: null
+  revisao: pendente
+  proprio: false
+  observacao: 'pré-seleção 2026-12-06: tipo proposto ''nevoa_seca'' (névoa densa); confirmar na revisão'
+- id: figlib-20250617_MonteFire_cp-w-mobo-c_1750195770
+  sequencia: 20250617_MonteFire_cp-w-mobo-c
+  url: https://cdn.hpwren.ucsd.edu/HPWREN-FIgLib-Data/20250617_MonteFire_cp-w-mobo-c/1750195770_-00845.jpg
+  deslocamento_s: -845
+  sha256: bef5a2ef763d129a7a3997918fc1cbf6f7c66d15850594336234ed626df5ed04
+  phash: d5d130e2a23b33f1
+  tipo_negativo: null
+  revisao: pendente
+  proprio: false
+  observacao: 'pré-seleção 2026-12-06: tipo proposto ''nevoa_seca'' (névoa densa); confirmar na revisão'
+- id: figlib-20180813_FIRE_bh-s-mobo-c_1534194854
+  sequencia: 20180813_FIRE_bh-s-mobo-c
+  url: https://cdn.hpwren.ucsd.edu/HPWREN-FIgLib-Data/20180813_FIRE_bh-s-mobo-c/1534194854_-02400.jpg
+  deslocamento_s: -2400
+  sha256: 26523a24edc2a0b3a302abb41ef1cc73c7269dbfe298438bc2cb26d32cac491c
+  phash: 95947d128576729d
+  tipo_negativo: null
+  revisao: pendente
+  proprio: false
+  observacao: 'pré-seleção 2026-12-06: tipo proposto ''nevoa_seca'' (névoa no vale); confirmar na revisão'
+- id: figlib-20180813_FIRE_bh-s-mobo-c_1534195214
+  sequencia: 20180813_FIRE_bh-s-mobo-c
+  url: https://cdn.hpwren.ucsd.edu/HPWREN-FIgLib-Data/20180813_FIRE_bh-s-mobo-c/1534195214_-02040.jpg
+  deslocamento_s: -2040
+  sha256: 0b565fbdb6e47f685a8af4ec2b9013ca890cab2a52e79f9b3a49a4e9aaf435d3
+  phash: 95946d129577709d
+  tipo_negativo: null
+  revisao: pendente
+  proprio: false
+  observacao: 'pré-seleção 2026-12-06: tipo proposto ''nevoa_seca'' (névoa no vale); confirmar na revisão'
+- id: figlib-20180813_FIRE_bh-s-mobo-c_1534195574
+  sequencia: 20180813_FIRE_bh-s-mobo-c
+  url: https://cdn.hpwren.ucsd.edu/HPWREN-FIgLib-Data/20180813_FIRE_bh-s-mobo-c/1534195574_-01680.jpg
+  deslocamento_s: -1680
+  sha256: 92e0f693eaf869c0f50656668ac1d87d0f0758bf5355d9cedcb96f227633a9f1
+  phash: 95946d129577709d
+  tipo_negativo: null
+  revisao: pendente
+  proprio: false
+  observacao: 'pré-seleção 2026-12-06: tipo proposto ''nevoa_seca'' (névoa no vale); confirmar na revisão'
+- id: figlib-20180813_FIRE_bh-s-mobo-c_1534195934
+  sequencia: 20180813_FIRE_bh-s-mobo-c
+  url: https://cdn.hpwren.ucsd.edu/HPWREN-FIgLib-Data/20180813_FIRE_bh-s-mobo-c/1534195934_-01320.jpg
+  deslocamento_s: -1320
+  sha256: fac99a24515ce49a020b4694937dc228f40691ec448e3dbc673e0685e35a6838
+  phash: 95947d129576709d
+  tipo_negativo: null
+  revisao: pendente
+  proprio: false
+  observacao: 'pré-seleção 2026-12-06: tipo proposto ''nevoa_seca'' (névoa no vale); confirmar na revisão'
+- id: figlib-20180813_FIRE_bh-s-mobo-c_1534196294
+  sequencia: 20180813_FIRE_bh-s-mobo-c
+  url: https://cdn.hpwren.ucsd.edu/HPWREN-FIgLib-Data/20180813_FIRE_bh-s-mobo-c/1534196294_-00960.jpg
+  deslocamento_s: -960
+  sha256: c69766df9d12f0a95345201779506dabb645bedf363f62a116862895fb34e03b
+  phash: 95946d129577709d
+  tipo_negativo: null
+  revisao: pendente
+  proprio: false
+  observacao: 'pré-seleção 2026-12-06: tipo proposto ''nevoa_seca'' (névoa no vale); confirmar na revisão'

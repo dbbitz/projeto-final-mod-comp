@@ -63,3 +63,4 @@ verificacao:
 pendencias:
 - sem_negativos_no_teste
 - limiar_phash_nao_conferido
+- 'negativos_pendentes_de_revisao: 50'
