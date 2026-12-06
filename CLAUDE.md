@@ -21,8 +21,15 @@ docs/
   memory/constitution.md          # constituição do projeto (princípios inegociáveis)
   templates/                      # modelos do Spec Kit (spec, plan, tasks)
 .claude/skills/                   # comandos /speckit-* do Spec Kit
-specs/001-dados/                  # spec da etapa 001 (dados, metadados e divisão)
-media/                            # vídeos e imagens preliminares (ver achados no ROTEIRO)
+specs/001-dados/                  # spec, plano, pesquisa, modelo de dados e contratos da etapa 001
+media/                            # vídeos e imagens de entrada (nunca alterados)
+src/plumas/                       # pacote e CLI `python -m plumas` (planejado na spec 001)
+configs/                          # configurações YAML versionadas
+data/raw/                         # cópias verificadas dos originais (versionado)
+data/metadata/, data/splits/, data/annotations/   # fichas, divisões e rótulos (versionados)
+data/derived/, data/external/     # quadros e downloads públicos, regeneráveis (fora do git)
+experiments/runs/                 # registros de execução em JSON
+tests/                            # pytest: unit/ e integration/
 CLAUDE.md                         # este arquivo: regras e registro do processo
 ```
 
@@ -69,6 +76,7 @@ Registrar aqui, em ordem cronológica, as etapas concluídas e as decisões toma
 | 2026-12-05 | Material próprio | Adicionados `media/video-fogos.MP4` (fogos de artifício, 2023-02-12 01:07 UTC, Neo Química Arena, SP; 6,7 s, câmera na mão, fumaça sem contorno definido) → teste da P1, mas **não cumpre o §3.1**. Uma foto de nuvem de tempestade (`pluma-registrada.jpg`) foi avaliada e descartada a pedido do grupo, por não conter pluma. Detalhes em `docs/ROTEIRO.md` (Etapa 0). |
 | 2026-12-05 | Decisão §3.1 | O grupo adotou `media/video-fogos.MP4` como o vídeo próprio, apesar das limitações. Ele entra no teste da P1, mas fica **bloqueado para P3/P4** (FR-005: câmera na mão, sem azimute). A P3 segue com `video-fabrica-caio.mp4` como piloto; a P4 fica sem vídeo elegível até haver um vídeo com câmera fixa e azimute. |
 | 2026-12-05 | Clarify 001 | `/speckit-clarify` na spec 001 (4 perguntas): (1) negativos **públicos** podem entrar no teste, marcados como não próprios, com falsos positivos informados por origem; positivos do teste só próprios; (2) plumas fundidas recebem **uma caixa** com atributo `fundida`; fonte `pirotecnia` adicionada; (3) nenhum arquivo de `media/` além de `video-fogos.MP4` é do grupo; (4) padrões propostos **confirmados** (2 quadros/s, pHash ≤ 6, 80/20, CVAT + YOLO, YAML/JSON, critério de pluma pequena e P5). |
+| 2026-12-05 | Plano 001 | Criados `plan.md`, `research.md`, `data-model.md`, `quickstart.md` e `contracts/` em `specs/001-dados/`. Stack: Python 3.12 + uv, PyAV (sem `ffmpeg` no sistema), ImageHash, jsonschema; CLI `python -m plumas`. **Negativos do teste**: 50 quadros do FIgLib (10 sequências, ≥ 10 min antes da pluma visível; CC BY-NC 4.0, atribuição obrigatória). D-Fire (CC0) só no treino, sem as imagens `PublicDataset*`. **Conflito apontado**: `caio-fixo` (topo cortado) é bloqueado para a P3 pelo FR-005, então seu uso como piloto passa a ser exploratório. |
 
 ### Decisões em aberto
 
@@ -84,5 +92,6 @@ Registrar aqui, em ordem cronológica, as etapas concluídas e as decisões toma
 
 <!-- SPECKIT START -->
 For additional context about technologies to be used, project structure,
-shell commands, and other important information, read the current plan
+shell commands, and other important information, read the current plan:
+[`specs/001-dados/plan.md`](specs/001-dados/plan.md)
 <!-- SPECKIT END -->
