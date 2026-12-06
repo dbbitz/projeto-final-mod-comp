@@ -50,10 +50,18 @@ def carregar_lista(projeto: Projeto) -> dict:
     return dados
 
 
+CABECALHO_LISTA = (
+    "# Negativos públicos para o teste (spec 001, clarificação 1; research R8).\n"
+    "# Só a lista e os hashes são versionados; os arquivos ficam em data/external/ (fora do git).\n"
+)
+
+
 def gravar_lista(projeto: Projeto, dados: dict) -> None:
+    """Grava a lista sempre no mesmo formato, para que regravar o mesmo conteúdo dê os mesmos bytes."""
     caminho_lista(projeto).parent.mkdir(parents=True, exist_ok=True)
     caminho_lista(projeto).write_text(
-        yaml.safe_dump(dados, allow_unicode=True, sort_keys=False, width=110), encoding="utf-8")
+        CABECALHO_LISTA + yaml.safe_dump(dados, allow_unicode=True, sort_keys=False, width=120),
+        encoding="utf-8")
 
 
 def validar_selecao(dados: dict, cfg: dict) -> list[str]:

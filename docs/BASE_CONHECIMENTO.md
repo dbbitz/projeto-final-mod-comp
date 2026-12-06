@@ -92,11 +92,21 @@ mapa de erros colorido (acerto / vazamento / perdido).
   [gaiasd.github.io/DFireDataset](https://gaiasd.github.io/DFireDataset) ·
   [GitHub](https://github.com/gaiasd/DFireDataset). Bom para pré-treino ou para aumentar a variedade;
   o teste final continua sendo o vídeo próprio (§3.1).
+  *Licença conferida em 2026-12-05*: CC0 1.0 (repositório canônico
+  [gaia-solutions-on-demand/DFireDataset](https://github.com/gaia-solutions-on-demand/DFireDataset)). As
+  imagens com prefixo `PublicDataset` vêm de terceiros (inclusive HPWREN) e mantêm as licenças originais;
+  ficam fora de qualquer uso junto com o FIgLib (research R9 da spec 001).
 - **FIgLib & SmokeyNet** — Dewangan et al. (2022), *Remote Sensing* 14(4):1007,
   [doi:10.3390/rs14041007](https://doi.org/10.3390/rs14041007) ·
   [arXiv:2112.08598](https://arxiv.org/abs/2112.08598). ~25.000 imagens de 315 sequências de câmeras
   fixas (HPWREN, Califórnia), organizadas **por sequência**, o que facilita a divisão sem vazamento.
   SmokeyNet usa informação espaço-temporal. Dados: http://hpwren.ucsd.edu/HPWREN-FIgLib/.
+  *Licença conferida em 2026-12-05*: CC BY-NC 4.0 ([HPWREN Data Use](https://www.hpwren.ucsd.edu/cc.html)),
+  com uso em pesquisa e ensino permitido, **atribuição obrigatória** ("Data courtesy of HPWREN, University
+  of California San Diego" + https://www.hpwren.ucsd.edu/ + Dewangan et al., 2022) e proibição de
+  redistribuir o recorte como conjunto de dados. Em 2026-12: 528 sequências; nomes
+  `<epoch>_<deslocamento em s até a pluma visível>.jpg`. **Usado na spec 001** como fonte dos 50
+  negativos do teste (`data/metadata/negativos_publicos.yaml`).
 - **SMOKE5K** — Yan, Zhang & Barnes (2022), *Transmission-Guided Bayesian Generative Model for Smoke
   Segmentation*, AAAI. [arXiv:2303.00900](https://arxiv.org/abs/2303.00900) ·
   [GitHub](https://github.com/redlessme/Transmission-BVM). 1.400 imagens reais + 4.000 sintéticas com

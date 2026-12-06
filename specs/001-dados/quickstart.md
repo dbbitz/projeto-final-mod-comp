@@ -42,7 +42,7 @@ uv run python -m plumas extrair --taxa 2
 uv run python -m plumas extrair --taxa 2   # de novo
 ```
 
-**Esperado**: ~14 quadros de `fogos-arena`, ~64 de `caio-fixo`, ~48 de `caio-movel` e 1 por imagem.
+**Esperado**: 14 quadros de `fogos-arena`, 64 de `caio-fixo`, 49 de `caio-movel` e 1 por imagem (131 no total).
 Os quadros de `fogos-arena` saem na vertical (720×1280). A segunda execução gera manifestos com os
 mesmos hashes da primeira (SC-003).
 
@@ -76,7 +76,7 @@ uv run python -m plumas dividir              # provisória
 uv run python -m plumas dividir --finalizar  # só passa com positivos e negativos no teste
 ```
 
-**Esperado**: `caio-fixo`, `caio-movel` e `caio-rodovia` no mesmo grupo; `fogos-arena` e as sequências
+**Esperado**: `caio-fixo`, `caio-movel` e `caio-rodovia` no mesmo grupo (com `prototipo-*` no treino e `navio` na validação, semente 42); `fogos-arena` e as sequências
 do FIgLib no teste; verificação de vazamento vazia; desvio de 80/20 informado.
 
 **Teste de vazamento**: o teste de integração `tests/integration/test_divisao_vazamento.py` cria um par
