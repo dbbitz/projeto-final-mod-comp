@@ -21,6 +21,17 @@ docs/
   memory/constitution.md          # constituição do projeto (princípios inegociáveis)
   templates/                      # modelos do Spec Kit (spec, plan, tasks)
 .claude/skills/                   # comandos /speckit-* do Spec Kit
+specs/001-dados/                  # spec, plano, pesquisa, modelo de dados e contratos da etapa 001
+media/                            # vídeos e imagens de entrada (nunca alterados)
+docs/GUIA_ANOTACAO.md             # regras de anotação no CVAT (FR-018)
+src/plumas/                       # pacote e CLI `python -m plumas` (uv run python -m plumas --help)
+pyproject.toml, uv.lock           # dependências fixadas; `uv sync` e `uv run pytest`
+configs/                          # configurações YAML versionadas
+data/raw/                         # cópias verificadas dos originais (versionado)
+data/metadata/, data/splits/, data/annotations/   # fichas, divisões e rótulos (versionados)
+data/derived/, data/external/     # quadros e downloads públicos, regeneráveis (fora do git)
+experiments/runs/                 # registros de execução em JSON
+tests/                            # pytest: unit/ e integration/
 CLAUDE.md                         # este arquivo: regras e registro do processo
 ```
 
@@ -62,18 +73,31 @@ Registrar aqui, em ordem cronológica, as etapas concluídas e as decisões toma
 | 2026-11-16 | Roteiro | Criado `docs/ROTEIRO.md`: Etapa 0 (decisões + vídeo) e specs 001 Dados → 002 YOLO → 003 SAM → 004 Temporal → 005 ERA5 (+ 006 SR opcional), com escopo, critérios de aceite e prompt para `/speckit-specify`. |
 | 2026-11-16 | Decisão §1 | **Definição de pluma**: qualquer emissão *visível* de gases ou fumaça a partir de uma fonte (chaminé, queimada, veículo, torre de resfriamento, escape industrial etc.), incluindo vapor condensado e fumaça escura, branca ou translúcida. Classe única `pluma` no detector; o tipo visual fica como atributo de análise. Gases invisíveis não são detectáveis em RGB. Negativos: nuvens, neblina, névoa seca, poeira levantada, reflexos e céu claro. |
 | 2026-11-16 | Decisão §2 | **Perguntas de pesquisa**: adotadas P1 (detector por tipo de pluma e condição, com falsos positivos em negativos), P2 (consistência da segmentação SAM), P3 (variação temporal de área, orientação e centroide) e P4 (compatibilidade da direção do deslocamento com o vento do ERA5). P5 (super-resolução) só entra se as plumas no teste forem pequenas, critério a definir na spec 001. Métricas de cada uma em `docs/ROTEIRO.md`. |
+| 2026-12-01 | Achados `media/` | Inspecionados 2 vídeos e 4 imagens (amostra de 9 quadros por vídeo). Não encontradas data nem localização nos metadados dos vídeos; autoria desconhecida. Dois vídeos e o `.avif` aparentam ser do mesmo incêndio (Caio): manter no mesmo grupo. Nenhum entra no teste até confirmar autoria. `video-fabrica-caio.mp4` serve de piloto temporal. Detalhes em `docs/ROTEIRO.md` (Etapa 0). |
+| 2026-12-01 | Spec 001 | Criada `specs/001-dados/spec.md` (rascunho). **Padrões propostos, a confirmar pelo grupo**: 2 quadros/s; pHash com Hamming ≤ 6; treino/validação 80/20 por grupos e teste só com material próprio; CVAT + YOLO; registro em YAML/JSON; pluma pequena < 32 px (menor lado, entrada de 640 px), com P5 se ≥ 20 % das caixas do teste. |
+| 2026-12-05 | Material próprio | Adicionados `media/video-fogos.MP4` (fogos de artifício, 2023-02-12 01:07 UTC, Neo Química Arena, SP; 6,7 s, câmera na mão, fumaça sem contorno definido) → teste da P1, mas **não cumpre o §3.1**. Uma foto de nuvem de tempestade (`pluma-registrada.jpg`) foi avaliada e descartada a pedido do grupo, por não conter pluma. Detalhes em `docs/ROTEIRO.md` (Etapa 0). |
+| 2026-12-05 | Decisão §3.1 | O grupo adotou `media/video-fogos.MP4` como o vídeo próprio, apesar das limitações. Ele entra no teste da P1, mas fica **bloqueado para P3/P4** (FR-005: câmera na mão, sem azimute). A P3 segue com `video-fabrica-caio.mp4` como piloto; a P4 fica sem vídeo elegível até haver um vídeo com câmera fixa e azimute. |
+| 2026-12-05 | Clarify 001 | `/speckit-clarify` na spec 001 (4 perguntas): (1) negativos **públicos** podem entrar no teste, marcados como não próprios, com falsos positivos informados por origem; positivos do teste só próprios; (2) plumas fundidas recebem **uma caixa** com atributo `fundida`; fonte `pirotecnia` adicionada; (3) nenhum arquivo de `media/` além de `video-fogos.MP4` é do grupo; (4) padrões propostos **confirmados** (2 quadros/s, pHash ≤ 6, 80/20, CVAT + YOLO, YAML/JSON, critério de pluma pequena e P5). |
+| 2026-12-05 | Plano 001 | Criados `plan.md`, `research.md`, `data-model.md`, `quickstart.md` e `contracts/` em `specs/001-dados/`. Stack: Python 3.12 + uv, PyAV (sem `ffmpeg` no sistema), ImageHash, jsonschema; CLI `python -m plumas`. **Negativos do teste**: 50 quadros do FIgLib (10 sequências, ≥ 10 min antes da pluma visível; CC BY-NC 4.0, atribuição obrigatória). D-Fire (CC0) só no treino, sem as imagens `PublicDataset*`. **Conflito apontado**: `caio-fixo` (topo cortado) é bloqueado para a P3 pelo FR-005, então seu uso como piloto passa a ser exploratório. |
+| 2026-12-06 | Implementação 001 | `/speckit-implement`: 46 de 56 tarefas concluídas (US6 opcional não iniciada). Pacote `plumas` (CLI `python -m plumas`) com catalogar, validar, extrair, deduplicar, negativos-publicos, dividir, anotacao e p5; 56 testes passando. 7 originais catalogados em `data/raw/` (`media/` intacto) e 131 quadros extraídos, de forma reprodutível. pHash: 258 pares com d ≤ 6, todos dentro da mesma sequência; 62 quadros redundantes. **Divisão v1 provisória**: treino = `caio-*` + `prototipo-*`, validação = `navio`, teste = `fogos-arena` (desvio −0,13 de 80/20). Criado `docs/GUIA_ANOTACAO.md`. **Pendentes (julgamento humano)**: conferir o limiar do pHash (T037), escolher e revisar os 50 negativos do FIgLib (T038–T039) e finalizar a divisão (T040). |
+| 2026-12-06 | Negativos e limiar | Pré-seleção de 50 negativos do FIgLib (10 sequências: 3 noturnas, 4 com nuvens, 3 com névoa/céu claro; `Holyflareup` trocada por `69bravo` por risco de fumaça residual). **Aprovados pelo grupo** com base na pré-revisão visual (25 nuvem, 15 névoa seca, 10 céu claro); `bh-s` e `MonteFire` têm névoa regional, classificada como névoa seca. **Limiar de pHash 6 confirmado** pela folha de contatos (301 pares, todos na mesma sequência). Divisão v1 provisória sem pendências: teste = `fogos-arena` + 10 sequências de negativos (11 grupos). |
+| 2026-12-06 | **Divisão final** | `data/splits/divisao_v1.yaml` **finalizada** (semente 42, imutável; mudanças só em nova versão com justificativa, FR-015). Treino: `caio-*`, `prototipo-*`; validação: `navio`; teste: `fogos-arena` + 50 negativos do FIgLib. Verificação de vazamento vazia. Libera o treino da etapa 002. |
+| 2026-12-06 | **Etapa 001 concluída** | Quickstart refeito do zero num clone limpo (T055): `uv sync` + 56 testes ok; recatalogação com os mesmos SHA-256 e campos automáticos; 131 quadros idênticos aos versionados; 50 negativos rebaixados com hashes conferidos; 301 pares de pHash iguais; **divisão v1 reproduzida byte a byte**. Ajuste: `negativos_publicos.yaml` passa a ser gravado sempre no mesmo formato. Licenças do D-Fire e do FIgLib registradas em `docs/BASE_CONHECIMENTO.md`. 53 de 56 tarefas; US6 (D-Fire no treino) opcional e não iniciada. **Pendente para a P5**: anotar o lote de teste no CVAT (`docs/GUIA_ANOTACAO.md`). |
 
 ### Decisões em aberto
 
 - [x] Definir o que será considerado "pluma" e quais variações visuais entram no escopo (§1). → ver registro de 2026-11-16 e `docs/ROTEIRO.md` (Etapa 0).
 - [x] Escolher as perguntas de pesquisa (§2). → P1–P4 adotadas, P5 condicional; ver `docs/ROTEIRO.md` (Etapa 0).
-- [ ] Gravar e documentar o vídeo próprio (§3.1).
+- [x] Gravar e documentar o vídeo próprio (§3.1). → `media/video-fogos.MP4`, adotado com limitações (registro de 2026-12-05).
 - [ ] Escolher a versão do YOLO e do SAM.
-- [ ] Definir a ferramenta de anotação e o formato dos rótulos.
+- [x] Definir a ferramenta de anotação e o formato dos rótulos. → CVAT + YOLO, confirmado em 2026-12-05 (spec 001).
 - [ ] Definir o produto ERA5 (níveis únicos vs. níveis de pressão) e o método de associação (célula mais próxima vs. interpolação).
-- [ ] Definir como registrar experimentos (ex.: planilha, MLflow, arquivos YAML/JSON versionados).
+- [x] Definir como registrar experimentos (ex.: planilha, MLflow, arquivos YAML/JSON versionados). → YAML/JSON versionados, confirmado em 2026-12-05 (spec 001).
+- [x] Confirmar a autoria e a origem dos arquivos de `media/`. → só `video-fogos.MP4` é do grupo; os demais são de terceiros (2026-12-05). A origem exata dos de terceiros segue desconhecida.
+- [ ] Registrar o prazo de entrega.
 
 <!-- SPECKIT START -->
 For additional context about technologies to be used, project structure,
-shell commands, and other important information, read the current plan
+shell commands, and other important information, read the current plan:
+[`specs/001-dados/plan.md`](specs/001-dados/plan.md)
 <!-- SPECKIT END -->

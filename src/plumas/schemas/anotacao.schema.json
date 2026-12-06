@@ -1,0 +1,105 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "anotacao.schema.json",
+  "title": "Atributos de um lote de anotação (data-model: Anotação)",
+  "description": "Caixas normalizadas em [0, 1] são medidas aparentes (FR-023). A validação de conteúdo fica em plumas.anotacao.validar.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "lote",
+    "unidade",
+    "quadros"
+  ],
+  "properties": {
+    "lote": {
+      "type": "string"
+    },
+    "unidade": {
+      "const": "fração da imagem (aparente)"
+    },
+    "quadros": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "estado",
+          "largura",
+          "altura",
+          "caixas"
+        ],
+        "properties": {
+          "estado": {
+            "enum": [
+              "nao_anotado",
+              "revisado"
+            ]
+          },
+          "largura": {
+            "type": "integer"
+          },
+          "altura": {
+            "type": "integer"
+          },
+          "caixas": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "rotulo",
+                "xc",
+                "yc",
+                "w",
+                "h",
+                "px",
+                "tipo_visual",
+                "fonte",
+                "fundida"
+              ],
+              "properties": {
+                "rotulo": {
+                  "type": "string"
+                },
+                "xc": {
+                  "type": "number"
+                },
+                "yc": {
+                  "type": "number"
+                },
+                "w": {
+                  "type": "number"
+                },
+                "h": {
+                  "type": "number"
+                },
+                "px": {
+                  "type": "object",
+                  "description": "coordenadas aparentes em pixels (xtl, ytl, xbr, ybr)"
+                },
+                "tipo_visual": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "fonte": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "fundida": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,249 @@
+# Divisão gerada por 'plumas dividir' (specs/001-dados). Não editar à mão.
+# Data, versões e commit da geração: experiments/runs/*_dividir.json
+versao: 1
+estado: final
+semente: 42
+config:
+  divisao:
+    semente: 42
+    proporcao_treino_validacao:
+    - 0.8
+    - 0.2
+  quase_duplicatas:
+    algoritmo: phash
+    hash_size: 8
+    limiar_hamming: 6
+    faixa_folha_contatos:
+    - 4
+    - 9
+  extracao:
+    taxa_quadros: 2
+    formato: png
+justificativa: null
+grupos:
+- id: g-caio-fixo
+  itens:
+  - caio-fixo
+  - caio-movel
+  - caio-rodovia
+  ligacoes:
+  - 'evento: incendio-caio'
+  subconjunto: treino
+- id: g-prototipo-1
+  itens:
+  - prototipo-1
+  - prototipo-2
+  ligacoes:
+  - 'evento: prototipo'
+  subconjunto: treino
+- id: g-navio
+  itens:
+  - navio
+  ligacoes: []
+  subconjunto: validacao
+- id: g-figlib-20171016_FIRE_sdsc-e-mobo-c_1508159031
+  itens:
+  - figlib-20171016_FIRE_sdsc-e-mobo-c_1508159031
+  - figlib-20171016_FIRE_sdsc-e-mobo-c_1508159391
+  - figlib-20171016_FIRE_sdsc-e-mobo-c_1508159751
+  - figlib-20171016_FIRE_sdsc-e-mobo-c_1508160111
+  - figlib-20171016_FIRE_sdsc-e-mobo-c_1508160471
+  ligacoes:
+  - 'quase_duplicata: figlib-20171016_FIRE_sdsc-e-mobo-c_1508159391 × figlib-20171016_FIRE_sdsc-e-mobo-c_1508159751
+    (d=6)'
+  - 'quase_duplicata: figlib-20171016_FIRE_sdsc-e-mobo-c_1508160111 × figlib-20171016_FIRE_sdsc-e-mobo-c_1508160471
+    (d=4)'
+  - 'sequencia: figlib:20171016_FIRE_sdsc-e-mobo-c'
+  subconjunto: teste
+- id: g-figlib-20180813_FIRE_bh-s-mobo-c_1534194854
+  itens:
+  - figlib-20180813_FIRE_bh-s-mobo-c_1534194854
+  - figlib-20180813_FIRE_bh-s-mobo-c_1534195214
+  - figlib-20180813_FIRE_bh-s-mobo-c_1534195574
+  - figlib-20180813_FIRE_bh-s-mobo-c_1534195934
+  - figlib-20180813_FIRE_bh-s-mobo-c_1534196294
+  ligacoes:
+  - 'quase_duplicata: figlib-20180813_FIRE_bh-s-mobo-c_1534194854 × figlib-20180813_FIRE_bh-s-mobo-c_1534195214
+    (d=4)'
+  - 'quase_duplicata: figlib-20180813_FIRE_bh-s-mobo-c_1534194854 × figlib-20180813_FIRE_bh-s-mobo-c_1534195574
+    (d=4)'
+  - 'quase_duplicata: figlib-20180813_FIRE_bh-s-mobo-c_1534194854 × figlib-20180813_FIRE_bh-s-mobo-c_1534195934
+    (d=2)'
+  - 'quase_duplicata: figlib-20180813_FIRE_bh-s-mobo-c_1534194854 × figlib-20180813_FIRE_bh-s-mobo-c_1534196294
+    (d=4)'
+  - 'quase_duplicata: figlib-20180813_FIRE_bh-s-mobo-c_1534195214 × figlib-20180813_FIRE_bh-s-mobo-c_1534195574
+    (d=0)'
+  - 'quase_duplicata: figlib-20180813_FIRE_bh-s-mobo-c_1534195214 × figlib-20180813_FIRE_bh-s-mobo-c_1534195934
+    (d=2)'
+  - 'quase_duplicata: figlib-20180813_FIRE_bh-s-mobo-c_1534195214 × figlib-20180813_FIRE_bh-s-mobo-c_1534196294
+    (d=0)'
+  - 'quase_duplicata: figlib-20180813_FIRE_bh-s-mobo-c_1534195574 × figlib-20180813_FIRE_bh-s-mobo-c_1534195934
+    (d=2)'
+  - 'quase_duplicata: figlib-20180813_FIRE_bh-s-mobo-c_1534195574 × figlib-20180813_FIRE_bh-s-mobo-c_1534196294
+    (d=0)'
+  - 'quase_duplicata: figlib-20180813_FIRE_bh-s-mobo-c_1534195934 × figlib-20180813_FIRE_bh-s-mobo-c_1534196294
+    (d=2)'
+  - 'sequencia: figlib:20180813_FIRE_bh-s-mobo-c'
+  subconjunto: teste
+- id: g-figlib-20190813_FIRE_69bravo-e-mobo-c_1565728784
+  itens:
+  - figlib-20190813_FIRE_69bravo-e-mobo-c_1565728784
+  - figlib-20190813_FIRE_69bravo-e-mobo-c_1565729144
+  - figlib-20190813_FIRE_69bravo-e-mobo-c_1565729504
+  - figlib-20190813_FIRE_69bravo-e-mobo-c_1565729864
+  - figlib-20190813_FIRE_69bravo-e-mobo-c_1565730224
+  ligacoes:
+  - 'quase_duplicata: figlib-20190813_FIRE_69bravo-e-mobo-c_1565728784 × figlib-20190813_FIRE_69bravo-e-mobo-c_1565729144
+    (d=0)'
+  - 'quase_duplicata: figlib-20190813_FIRE_69bravo-e-mobo-c_1565728784 × figlib-20190813_FIRE_69bravo-e-mobo-c_1565729504
+    (d=2)'
+  - 'quase_duplicata: figlib-20190813_FIRE_69bravo-e-mobo-c_1565728784 × figlib-20190813_FIRE_69bravo-e-mobo-c_1565729864
+    (d=2)'
+  - 'quase_duplicata: figlib-20190813_FIRE_69bravo-e-mobo-c_1565728784 × figlib-20190813_FIRE_69bravo-e-mobo-c_1565730224
+    (d=4)'
+  - 'quase_duplicata: figlib-20190813_FIRE_69bravo-e-mobo-c_1565729144 × figlib-20190813_FIRE_69bravo-e-mobo-c_1565729504
+    (d=2)'
+  - 'quase_duplicata: figlib-20190813_FIRE_69bravo-e-mobo-c_1565729144 × figlib-20190813_FIRE_69bravo-e-mobo-c_1565729864
+    (d=2)'
+  - 'quase_duplicata: figlib-20190813_FIRE_69bravo-e-mobo-c_1565729144 × figlib-20190813_FIRE_69bravo-e-mobo-c_1565730224
+    (d=4)'
+  - 'quase_duplicata: figlib-20190813_FIRE_69bravo-e-mobo-c_1565729504 × figlib-20190813_FIRE_69bravo-e-mobo-c_1565729864
+    (d=0)'
+  - 'quase_duplicata: figlib-20190813_FIRE_69bravo-e-mobo-c_1565729504 × figlib-20190813_FIRE_69bravo-e-mobo-c_1565730224
+    (d=2)'
+  - 'quase_duplicata: figlib-20190813_FIRE_69bravo-e-mobo-c_1565729864 × figlib-20190813_FIRE_69bravo-e-mobo-c_1565730224
+    (d=2)'
+  - 'sequencia: figlib:20190813_FIRE_69bravo-e-mobo-c'
+  subconjunto: teste
+- id: g-figlib-20190925_FIRE_wc-e-mobo-c_1569440000
+  itens:
+  - figlib-20190925_FIRE_wc-e-mobo-c_1569440000
+  - figlib-20190925_FIRE_wc-e-mobo-c_1569440360
+  - figlib-20190925_FIRE_wc-e-mobo-c_1569440720
+  - figlib-20190925_FIRE_wc-e-mobo-c_1569441080
+  - figlib-20190925_FIRE_wc-e-mobo-c_1569441440
+  ligacoes:
+  - 'quase_duplicata: figlib-20190925_FIRE_wc-e-mobo-c_1569440720 × figlib-20190925_FIRE_wc-e-mobo-c_1569441080
+    (d=6)'
+  - 'quase_duplicata: figlib-20190925_FIRE_wc-e-mobo-c_1569440720 × figlib-20190925_FIRE_wc-e-mobo-c_1569441440
+    (d=6)'
+  - 'quase_duplicata: figlib-20190925_FIRE_wc-e-mobo-c_1569441080 × figlib-20190925_FIRE_wc-e-mobo-c_1569441440
+    (d=4)'
+  - 'sequencia: figlib:20190925_FIRE_wc-e-mobo-c'
+  subconjunto: teste
+- id: g-figlib-20201105_Roundfire_om-e-mobo-c_1604612197
+  itens:
+  - figlib-20201105_Roundfire_om-e-mobo-c_1604612197
+  - figlib-20201105_Roundfire_om-e-mobo-c_1604612557
+  - figlib-20201105_Roundfire_om-e-mobo-c_1604612917
+  - figlib-20201105_Roundfire_om-e-mobo-c_1604613277
+  - figlib-20201105_Roundfire_om-e-mobo-c_1604613637
+  ligacoes:
+  - 'sequencia: figlib:20201105_Roundfire_om-e-mobo-c'
+  subconjunto: teste
+- id: g-figlib-20240721_EagleFire_stgo-n-mobo-c_1721545295
+  itens:
+  - figlib-20240721_EagleFire_stgo-n-mobo-c_1721545295
+  - figlib-20240721_EagleFire_stgo-n-mobo-c_1721545715
+  - figlib-20240721_EagleFire_stgo-n-mobo-c_1721546076
+  - figlib-20240721_EagleFire_stgo-n-mobo-c_1721546495
+  - figlib-20240721_EagleFire_stgo-n-mobo-c_1721546855
+  ligacoes:
+  - 'quase_duplicata: figlib-20240721_EagleFire_stgo-n-mobo-c_1721545295 × figlib-20240721_EagleFire_stgo-n-mobo-c_1721545715
+    (d=2)'
+  - 'quase_duplicata: figlib-20240721_EagleFire_stgo-n-mobo-c_1721545295 × figlib-20240721_EagleFire_stgo-n-mobo-c_1721546495
+    (d=2)'
+  - 'quase_duplicata: figlib-20240721_EagleFire_stgo-n-mobo-c_1721545295 × figlib-20240721_EagleFire_stgo-n-mobo-c_1721546855
+    (d=2)'
+  - 'quase_duplicata: figlib-20240721_EagleFire_stgo-n-mobo-c_1721545715 × figlib-20240721_EagleFire_stgo-n-mobo-c_1721546076
+    (d=6)'
+  - 'quase_duplicata: figlib-20240721_EagleFire_stgo-n-mobo-c_1721545715 × figlib-20240721_EagleFire_stgo-n-mobo-c_1721546495
+    (d=2)'
+  - 'quase_duplicata: figlib-20240721_EagleFire_stgo-n-mobo-c_1721545715 × figlib-20240721_EagleFire_stgo-n-mobo-c_1721546855
+    (d=2)'
+  - 'quase_duplicata: figlib-20240721_EagleFire_stgo-n-mobo-c_1721546495 × figlib-20240721_EagleFire_stgo-n-mobo-c_1721546855
+    (d=2)'
+  - 'sequencia: figlib:20240721_EagleFire_stgo-n-mobo-c'
+  subconjunto: teste
+- id: g-figlib-20240724_GroveFire_tp-w-mobo-c_1721849085
+  itens:
+  - figlib-20240724_GroveFire_tp-w-mobo-c_1721849085
+  - figlib-20240724_GroveFire_tp-w-mobo-c_1721849446
+  - figlib-20240724_GroveFire_tp-w-mobo-c_1721849806
+  - figlib-20240724_GroveFire_tp-w-mobo-c_1721850166
+  - figlib-20240724_GroveFire_tp-w-mobo-c_1721850526
+  ligacoes:
+  - 'sequencia: figlib:20240724_GroveFire_tp-w-mobo-c'
+  subconjunto: teste
+- id: g-figlib-20240802_WarnersFire_sojr-s-mobo-c_1722629248
+  itens:
+  - figlib-20240802_WarnersFire_sojr-s-mobo-c_1722629248
+  - figlib-20240802_WarnersFire_sojr-s-mobo-c_1722629608
+  - figlib-20240802_WarnersFire_sojr-s-mobo-c_1722630028
+  - figlib-20240802_WarnersFire_sojr-s-mobo-c_1722630388
+  - figlib-20240802_WarnersFire_sojr-s-mobo-c_1722630749
+  ligacoes:
+  - 'sequencia: figlib:20240802_WarnersFire_sojr-s-mobo-c'
+  subconjunto: teste
+- id: g-figlib-20250101_Fire_dwpgm-s-mobo-c_1735716752
+  itens:
+  - figlib-20250101_Fire_dwpgm-s-mobo-c_1735716752
+  - figlib-20250101_Fire_dwpgm-s-mobo-c_1735717112
+  - figlib-20250101_Fire_dwpgm-s-mobo-c_1735717473
+  - figlib-20250101_Fire_dwpgm-s-mobo-c_1735717833
+  - figlib-20250101_Fire_dwpgm-s-mobo-c_1735718193
+  ligacoes:
+  - 'quase_duplicata: figlib-20250101_Fire_dwpgm-s-mobo-c_1735717112 × figlib-20250101_Fire_dwpgm-s-mobo-c_1735717473
+    (d=6)'
+  - 'sequencia: figlib:20250101_Fire_dwpgm-s-mobo-c'
+  subconjunto: teste
+- id: g-figlib-20250617_MonteFire_cp-w-mobo-c_1750194270
+  itens:
+  - figlib-20250617_MonteFire_cp-w-mobo-c_1750194270
+  - figlib-20250617_MonteFire_cp-w-mobo-c_1750194690
+  - figlib-20250617_MonteFire_cp-w-mobo-c_1750195050
+  - figlib-20250617_MonteFire_cp-w-mobo-c_1750195410
+  - figlib-20250617_MonteFire_cp-w-mobo-c_1750195770
+  ligacoes:
+  - 'quase_duplicata: figlib-20250617_MonteFire_cp-w-mobo-c_1750194270 × figlib-20250617_MonteFire_cp-w-mobo-c_1750194690
+    (d=0)'
+  - 'quase_duplicata: figlib-20250617_MonteFire_cp-w-mobo-c_1750194270 × figlib-20250617_MonteFire_cp-w-mobo-c_1750195050
+    (d=0)'
+  - 'quase_duplicata: figlib-20250617_MonteFire_cp-w-mobo-c_1750194270 × figlib-20250617_MonteFire_cp-w-mobo-c_1750195410
+    (d=2)'
+  - 'quase_duplicata: figlib-20250617_MonteFire_cp-w-mobo-c_1750194270 × figlib-20250617_MonteFire_cp-w-mobo-c_1750195770
+    (d=2)'
+  - 'quase_duplicata: figlib-20250617_MonteFire_cp-w-mobo-c_1750194690 × figlib-20250617_MonteFire_cp-w-mobo-c_1750195050
+    (d=0)'
+  - 'quase_duplicata: figlib-20250617_MonteFire_cp-w-mobo-c_1750194690 × figlib-20250617_MonteFire_cp-w-mobo-c_1750195410
+    (d=2)'
+  - 'quase_duplicata: figlib-20250617_MonteFire_cp-w-mobo-c_1750194690 × figlib-20250617_MonteFire_cp-w-mobo-c_1750195770
+    (d=2)'
+  - 'quase_duplicata: figlib-20250617_MonteFire_cp-w-mobo-c_1750195050 × figlib-20250617_MonteFire_cp-w-mobo-c_1750195410
+    (d=2)'
+  - 'quase_duplicata: figlib-20250617_MonteFire_cp-w-mobo-c_1750195050 × figlib-20250617_MonteFire_cp-w-mobo-c_1750195770
+    (d=2)'
+  - 'quase_duplicata: figlib-20250617_MonteFire_cp-w-mobo-c_1750195410 × figlib-20250617_MonteFire_cp-w-mobo-c_1750195770
+    (d=0)'
+  - 'sequencia: figlib:20250617_MonteFire_cp-w-mobo-c'
+  subconjunto: teste
+- id: g-fogos-arena
+  itens:
+  - fogos-arena
+  ligacoes: []
+  subconjunto: teste
+contagens:
+  treino:
+    grupos: 2
+    itens: 5
+  validacao:
+    grupos: 1
+    itens: 1
+  teste:
+    grupos: 11
+    itens: 51
+  desvio_80_20: 2/3 = 0.67 dos grupos em treino (alvo 0.80; desvio -0.13)
+verificacao:
+  grupos_cruzados: []
+  pares_quase_identicos_cruzados: []
+pendencias: []

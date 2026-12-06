@@ -1,0 +1,28 @@
+id: prototipo-1
+tipo: imagem
+arquivo: prototipo-1/pluma-1.jpeg
+origem_em_media: media/pluma-1.jpeg
+sha256: 5b3975cc9876559202c7f506724f772231195ff0376d0c9cb2a6db6ebec8b839
+autoria: terceiros
+fonte: terceiros não identificados; arquivo recebido pelo grupo (ver docs/ROTEIRO.md, achados de 2026-12-01)
+licenca: desconhecido
+inicio_utc: desconhecido
+fuso_original: desconhecido
+local: desconhecido
+azimute_graus: desconhecido
+inclinacao_graus: desconhecido
+camera: desconhecido
+resolucao:
+  largura: 1200
+  altura: 1600
+taxa_quadros: null
+duracao_s: null
+rotacao_graus: 0
+condicoes:
+- imagem_do_prototipo
+camera_estavel: desconhecido
+pluma_cortada: desconhecido
+posicao_fonte: desconhecido
+evento: prototipo
+sequencia: prototipo-1
+observacoes: ''

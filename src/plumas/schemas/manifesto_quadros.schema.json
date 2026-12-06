@@ -1,0 +1,141 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "manifesto_quadros.schema.json",
+  "title": "Manifesto de quadros extraídos de um original (data-model: Quadro, Transformação)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "original",
+    "original_sha256",
+    "config",
+    "versoes",
+    "quadros"
+  ],
+  "properties": {
+    "original": {
+      "type": "string"
+    },
+    "original_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "config": {
+      "type": "object"
+    },
+    "versoes": {
+      "type": "object"
+    },
+    "quadros": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "indice",
+          "t_s",
+          "instante_utc",
+          "arquivo",
+          "sha256",
+          "phash",
+          "transformacoes",
+          "selecionado_para_anotacao"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9-]+_f\\d{6}$"
+          },
+          "indice": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "t_s": {
+            "type": "number",
+            "minimum": 0
+          },
+          "instante_utc": {
+            "anyOf": [
+              {
+                "const": "desconhecido"
+              },
+              {
+                "type": "string",
+                "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?Z$"
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "valor",
+                  "incerteza"
+                ],
+                "properties": {
+                  "valor": {
+                    "type": "string",
+                    "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?Z$"
+                  },
+                  "incerteza": {
+                    "type": [
+                      "string",
+                      "number"
+                    ]
+                  }
+                }
+              }
+            ]
+          },
+          "arquivo": {
+            "type": "string"
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "phash": {
+            "type": "string",
+            "pattern": "^[0-9a-f]+$"
+          },
+          "transformacoes": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "ordem",
+                "operacao",
+                "parametros"
+              ],
+              "properties": {
+                "ordem": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "operacao": {
+                  "enum": [
+                    "decodificar",
+                    "rotacionar",
+                    "espelhar",
+                    "converter_formato",
+                    "redimensionar",
+                    "recortar"
+                  ]
+                },
+                "parametros": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "selecionado_para_anotacao": {
+            "type": "boolean"
+          },
+          "motivo_exclusao": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

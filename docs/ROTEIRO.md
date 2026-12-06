@@ -78,7 +78,8 @@ Não é uma spec: são decisões de pesquisa que todas as specs usam. Registrar 
   **Limites já previstos**: P3 e P4 dependem de o vídeo próprio ter duração e estabilidade de câmera
   suficientes; P4 depende do azimute da câmera e só observa a componente do vento perpendicular à
   linha de visada (ver `BASE_CONHECIMENTO.md` §3).
-- [ ] **Gravar o vídeo próprio** (§3.1), de preferência mais de uma sequência (dias ou ângulos
+- [x] **Gravar o vídeo próprio** (§3.1) → decisão de 2026-12-05: adotado `media/video-fogos.MP4`,
+      com as limitações registradas abaixo. Para um vídeo novo, de preferência mais de uma sequência (dias ou ângulos
       diferentes), com tripé. Anotar na hora:
   - data e hora com fuso; coordenadas GPS da câmera e incerteza;
   - **azimute da câmera** (bússola do celular) e inclinação aproximada;
@@ -86,11 +87,57 @@ Não é uma spec: são decisões de pesquisa que todas as specs usam. Registrar 
   - posição aproximada da fonte da pluma, se conhecida.
 - [ ] **Gravar negativos**: nuvens, vapor, neblina, estruturas parecidas com pluma.
 
+### Achados sobre o material em `media/` (2026-12-01)
+
+Inspeção visual por amostragem (9 quadros por vídeo) e busca de metadados nos arquivos de vídeo, que
+não revelou data de criação nem localização. Autoria de todos os arquivos desconhecida.
+
+| Arquivo | Conteúdo | Limitações | Uso proposto |
+|---|---|---|---|
+| `video-fabrica-caio.mp4` (360×360, 30 fps, ~32 s) | pluma escura e pluma clara, nuvens; câmera quase fixa | baixa resolução; topo cortado; pequenos deslocamentos | treino/validação; piloto de 002 → 004 |
+| `pluma-incendio-fabrica.mp4` (720×1272, 30 fps, ~24 s) | pluma escura e fumaça clara, nuvens; câmera em veículo | câmera móvel; texto sobreposto; retrovisor; topo cortado | treino/validação; não serve para P3/P4 |
+| `novo-projeto-2-.avif` (984×620) | pluma escura, rodovia | bordas laterais desfocadas artificiais; topo cortado | treino/validação |
+| `Navio-pluma.jpg` (1086×652) | pluma escura de navio | marca-d'água aparente; origem desconhecida | treino/validação, se a origem for confirmada |
+| `pluma-1.jpeg`, `pluma-2.jpg` | imagens do protótipo | sem metadados | ilustração e testes rápidos |
+
+- **Mesmo evento provável**: os dois vídeos e o `.avif` aparentam mostrar o incêndio na fábrica da
+  Caio. Formam um único grupo na divisão.
+- **Não substituem o vídeo próprio**: confirmados como de terceiros (2026-12-05); ficam fora do teste.
+- **Duas plumas por cena** contrariam a hipótese de uma pluma por cena da etapa 004.
+- `media/readme.md` aponta um vídeo do YouTube ainda não avaliado.
+- **Negativos**: nenhum arquivo dedicado.
+
+### Material próprio adicionado em 2026-12-05
+
+Material do grupo. Metadados lidos do arquivo (EXIF / contêiner MP4) e complementados pelo autor.
+
+| Arquivo | Conteúdo | Metadados | Limitações | Uso proposto |
+|---|---|---|---|---|
+| `video-fogos.MP4` (1280×720, vertical, ~30 fps, 6,7 s, 200 quadros, com áudio) | fumaça de fogos de artifício à noite, iluminada em cores variáveis; público na borda | **gravação**: 2023-02-11 22:07 (−03:00) = **2023-02-12 01:07 UTC** (informada pelo autor); **local**: estacionamento da Neo Química Arena, São Paulo; GPS do arquivo −23,5457, −46,4726, alt. ~792 m (coerente com o local informado; incerteza não registrada); câmera: celular (modelo não registrado no arquivo) | arquivo reexportado (`mp42`, 720p): o `creation_time` do contêiner (2026-12-05 22:57 UTC) é a data da exportação, não da gravação; fumaça ocupa quase todo o quadro, vinda de vários pontos (sem pluma delimitada); cor muda a cada quadro; câmera na mão; curto demais para P3/P4; azimute não registrado | **vídeo próprio do §3.1** (decisão do grupo, 2026-12-05); **teste da P1** (tipo "fumaça de pirotecnia iluminada"); **bloqueado para P3/P4** pelo FR-005 da spec 001 (câmera na mão, sem azimute) |
+
+- O original do vídeo (`.MOV` do celular), se existir, deve substituir o MP4 reexportado como fonte,
+  porque preserva a resolução e a data de gravação. O MP4 atual não deve ser apagado.
+- **Decisão de 2026-12-05**: o grupo adotou este vídeo como o vídeo próprio do §3.1, ciente das
+  limitações. Consequências:
+  - o teste fica com um único grupo, de ~13 quadros a 2 quadros/s (menos após o filtro pHash), o que
+    limita o alcance estatístico da P1 e sua generalização para outros tipos de pluma;
+  - P3 e P4 não podem usar este vídeo (FR-005). A P3 pode seguir com `video-fabrica-caio.mp4` como
+    piloto, fora do teste; a P4 fica sem vídeo elegível (falta azimute e câmera estável), o que deve
+    constar no relatório como limitação;
+  - um vídeo novo com câmera fixa, ≥ 30 s e azimute registrado pode ser adicionado depois sem refazer
+    a divisão de treino/validação.
+
 **Pronto quando**: as definições estão escritas e há pelo menos um vídeo com todos os metadados acima.
 
 ---
 
 ## 001 — Dados, metadados e divisão
+
+**Estado**: spec em rascunho em [`specs/001-dados/spec.md`](../specs/001-dados/spec.md) (2026-12-01), esclarecida em
+2026-12-05 (4 perguntas: negativos públicos no teste, plumas fundidas, autoria de `media/`, padrões
+confirmados). Implementada em 2026-12-06 (pacote `plumas`); **divisão v1 final** em
+`data/splits/divisao_v1.yaml`: treino = `caio-*` + `prototipo-*`, validação = `navio`, teste =
+`fogos-arena` + 50 negativos do FIgLib (10 sequências).
 
 **Objetivo**: organizar os dados brutos de forma imutável e rastreável e definir a divisão
 treino/validação/teste **antes** de qualquer treino.

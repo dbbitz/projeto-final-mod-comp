@@ -1,0 +1,71 @@
+{
+  "comando": "deduplicar",
+  "argumentos": {
+    "raiz": null,
+    "config": null,
+    "comando": "deduplicar",
+    "limiar": null,
+    "folha_contatos": false,
+    "confirmar_limiar": null
+  },
+  "config": {
+    "extracao": {
+      "taxa_quadros": 2,
+      "formato": "png"
+    },
+    "quase_duplicatas": {
+      "algoritmo": "phash",
+      "hash_size": 8,
+      "limiar_hamming": 6,
+      "faixa_folha_contatos": [
+        4,
+        9
+      ]
+    },
+    "divisao": {
+      "semente": 42,
+      "proporcao_treino_validacao": [
+        0.8,
+        0.2
+      ]
+    },
+    "pluma_pequena": {
+      "entrada_detector_px": 640,
+      "menor_lado_px": 32,
+      "fracao_minima_p5": 0.2
+    },
+    "negativos_publicos": {
+      "fonte": "figlib",
+      "deslocamento_max_s": -600,
+      "espacamento_min_s": 300,
+      "por_sequencia": 5,
+      "sequencias": 10
+    }
+  },
+  "semente": null,
+  "versoes": {
+    "python": "3.12.3",
+    "bibliotecas": {
+      "av": "19.0.2",
+      "ImageHash": "4.3.2",
+      "pillow": "13.0.0",
+      "numpy": "2.5.5",
+      "PyYAML": "6.0.4",
+      "jsonschema": "4.26.0",
+      "plumas": "0.1.0"
+    },
+    "git_commit": "49a674214ca3dfe6e638c92e46c489be75af75c4",
+    "git_sujo": true
+  },
+  "entradas": [],
+  "saidas": [
+    {
+      "caminho": "data/metadata/quase_duplicatas.json",
+      "sha256": "4179e0af9a193c8eb0b0701605c37c43809f529319c8fa186133f961451b787e"
+    }
+  ],
+  "notas": [],
+  "inicio_utc": "2026-12-06T17:40:58.649337Z",
+  "fim_utc": "2026-12-06T17:40:58.723180Z",
+  "status": "ok"
+}

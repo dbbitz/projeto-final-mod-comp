@@ -1,0 +1,93 @@
+{
+  "original": "fogos-arena",
+  "original_sha256": "f5a42ccfb2d2017ed2e94965c34053537594fe7ce1145a22fab6ee52aae64ae3",
+  "taxa_quadros": 2.0,
+  "diretorio": "data/derived/frames/fogos-arena/fps2-png",
+  "n_quadros": 14,
+  "quadros": [
+    {
+      "id": "fogos-arena_f000000",
+      "t_s": 0.0,
+      "sha256": "2bbd015715c247fe81cee364a4c993a2743b52c1316307d9175e5662bfe8aeb1",
+      "phash": "dd4a6c3752a90cb3"
+    },
+    {
+      "id": "fogos-arena_f000015",
+      "t_s": 0.5,
+      "sha256": "91ea5c875c490181f3369e5e3cd161397a97d1c3de08600b654c00210355b6fe",
+      "phash": "da716d1633885ae6"
+    },
+    {
+      "id": "fogos-arena_f000030",
+      "t_s": 1.001667,
+      "sha256": "738e9dc90a40441483434685968bf262038fc70c768f1e976338d4b1ad8eed38",
+      "phash": "ca782946b7385ea5"
+    },
+    {
+      "id": "fogos-arena_f000045",
+      "t_s": 1.501667,
+      "sha256": "2890c5c443c1c0b05392e754684a8c687de65d44ac8a5003568f17064745d037",
+      "phash": "c55f3a32918e4b96"
+    },
+    {
+      "id": "fogos-arena_f000060",
+      "t_s": 2.001667,
+      "sha256": "aeb2a446f8e7b8d2fa47ae1e4eb139af4d812a1952cf65e1de3a454ee6ce7046",
+      "phash": "d7691a389d916c5a"
+    },
+    {
+      "id": "fogos-arena_f000075",
+      "t_s": 2.501667,
+      "sha256": "d985cf545d4e26bc9690859d959d2b1acf548bd22051e67fe39d90d0dd8098db",
+      "phash": "d7687338a4c3d847"
+    },
+    {
+      "id": "fogos-arena_f000090",
+      "t_s": 3.003333,
+      "sha256": "4268ab5ffd9d9b8e3368a5374a5372353507a602eb827fccc8ccb3c791c7dd85",
+      "phash": "d26c261269b64ded"
+    },
+    {
+      "id": "fogos-arena_f000105",
+      "t_s": 3.503333,
+      "sha256": "8f538832c455e396f68a0f7e4768076793b6948a87215fca288cba93820daf90",
+      "phash": "c5da6a2552e334ab"
+    },
+    {
+      "id": "fogos-arena_f000120",
+      "t_s": 4.003333,
+      "sha256": "1fe94a2104c7dc8c0aaab8914ec5980828956048ed0dc4b8b0ccb7d74cc2e56d",
+      "phash": "a5df4a2558aa3ad4"
+    },
+    {
+      "id": "fogos-arena_f000135",
+      "t_s": 4.503333,
+      "sha256": "0c1d075230ea1c73e94de553a7741948ccba7598dd8786945b3060650d9bac27",
+      "phash": "a4ca656215ad2f6b"
+    },
+    {
+      "id": "fogos-arena_f000150",
+      "t_s": 5.005,
+      "sha256": "3966b245e12241652a4b06f41195fffa6ff80c094c67807ef3e12a899a45c122",
+      "phash": "c0c560726db933ed"
+    },
+    {
+      "id": "fogos-arena_f000165",
+      "t_s": 5.505,
+      "sha256": "ae1abc938247aced65302482635900c682a5f0862ed073968cb7d894054dc2b3",
+      "phash": "c5c763593aaa1aa6"
+    },
+    {
+      "id": "fogos-arena_f000180",
+      "t_s": 6.005,
+      "sha256": "155299c40c5c02cef399f34757197cd362050d1fd8e019a45c5b5d66fd3171dc",
+      "phash": "8ddc67685aa832ea"
+    },
+    {
+      "id": "fogos-arena_f000195",
+      "t_s": 6.505,
+      "sha256": "bcf8050d63155e95f4e7c117ba9ec5933256f6dd62e01bbd4383b237bd58ab08",
+      "phash": "8cc457606bcd3eaa"
+    }
+  ]
+}

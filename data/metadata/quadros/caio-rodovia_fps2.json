@@ -1,0 +1,15 @@
+{
+  "original": "caio-rodovia",
+  "original_sha256": "20337576802eaa2bb8a576d2b5ec1aa4bb736fdfe8f2730e18148267855f475a",
+  "taxa_quadros": 2.0,
+  "diretorio": "data/derived/frames/caio-rodovia/fps2-png",
+  "n_quadros": 1,
+  "quadros": [
+    {
+      "id": "caio-rodovia_f000000",
+      "t_s": 0.0,
+      "sha256": "982c518f4f096f13e1ea37392f7b99813edd28b25f8c381f2744b80771841ed7",
+      "phash": "f33c1cae162992cd"
+    }
+  ]
+}

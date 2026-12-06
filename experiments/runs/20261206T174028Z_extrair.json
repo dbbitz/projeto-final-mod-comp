@@ -1,0 +1,156 @@
+{
+  "comando": "extrair",
+  "argumentos": {
+    "ids": [
+      "caio-fixo",
+      "caio-movel",
+      "caio-rodovia",
+      "fogos-arena",
+      "navio",
+      "prototipo-1",
+      "prototipo-2"
+    ],
+    "taxa": 2.0
+  },
+  "config": {
+    "extracao": {
+      "taxa_quadros": 2,
+      "formato": "png"
+    },
+    "quase_duplicatas": {
+      "algoritmo": "phash",
+      "hash_size": 8,
+      "limiar_hamming": 6,
+      "faixa_folha_contatos": [
+        4,
+        9
+      ]
+    },
+    "divisao": {
+      "semente": 42,
+      "proporcao_treino_validacao": [
+        0.8,
+        0.2
+      ]
+    },
+    "pluma_pequena": {
+      "entrada_detector_px": 640,
+      "menor_lado_px": 32,
+      "fracao_minima_p5": 0.2
+    },
+    "negativos_publicos": {
+      "fonte": "figlib",
+      "deslocamento_max_s": -600,
+      "espacamento_min_s": 300,
+      "por_sequencia": 5,
+      "sequencias": 10
+    }
+  },
+  "semente": null,
+  "versoes": {
+    "python": "3.12.3",
+    "bibliotecas": {
+      "av": "19.0.2",
+      "ImageHash": "4.3.2",
+      "pillow": "13.0.0",
+      "numpy": "2.5.5",
+      "PyYAML": "6.0.4",
+      "jsonschema": "4.26.0",
+      "plumas": "0.1.0"
+    },
+    "git_commit": "49a674214ca3dfe6e638c92e46c489be75af75c4",
+    "git_sujo": true
+  },
+  "entradas": [
+    {
+      "caminho": "data/raw/caio-fixo/video-fabrica-caio.mp4",
+      "sha256": "5d06ced53779e4e84f2d84d5170a37afe1509493538b394d2cf15ac8b1cb06db"
+    },
+    {
+      "caminho": "data/raw/caio-movel/pluma-incendio-fabrica.mp4",
+      "sha256": "e2adb471bf29db16a9ca8affb6d7a72e5aa3495797e1b9ffa302ea44188dae29"
+    },
+    {
+      "caminho": "data/raw/caio-rodovia/novo-projeto-2-.avif",
+      "sha256": "20337576802eaa2bb8a576d2b5ec1aa4bb736fdfe8f2730e18148267855f475a"
+    },
+    {
+      "caminho": "data/raw/fogos-arena/video-fogos.MP4",
+      "sha256": "f5a42ccfb2d2017ed2e94965c34053537594fe7ce1145a22fab6ee52aae64ae3"
+    },
+    {
+      "caminho": "data/raw/navio/Navio-pluma.jpg",
+      "sha256": "19c4c77065c21d7303362eca9625616238cfd15d415f8235ab9aae49456f54b7"
+    },
+    {
+      "caminho": "data/raw/prototipo-1/pluma-1.jpeg",
+      "sha256": "5b3975cc9876559202c7f506724f772231195ff0376d0c9cb2a6db6ebec8b839"
+    },
+    {
+      "caminho": "data/raw/prototipo-2/pluma-2.jpg",
+      "sha256": "e7023c7339384a5da3966f9dbab7d1de6fd4ee82676650b2be4691442a1f7b84"
+    }
+  ],
+  "saidas": [
+    {
+      "caminho": "data/derived/frames/caio-fixo/fps2-png/manifesto.json",
+      "sha256": "8b9f052fe591ac716dd5fcf7bebd46c69f1b36e2ab1125fbdb31a2ff15c558f5"
+    },
+    {
+      "caminho": "data/metadata/quadros/caio-fixo_fps2.json",
+      "sha256": "5b10de561a77e483ad60675f0936cc428803f8a5ad84a843024d0f35357f3dcd"
+    },
+    {
+      "caminho": "data/derived/frames/caio-movel/fps2-png/manifesto.json",
+      "sha256": "601df93ecf6b8016b06375afdc74c794441361bba638b50e98d4d0d66ac58b9c"
+    },
+    {
+      "caminho": "data/metadata/quadros/caio-movel_fps2.json",
+      "sha256": "f72344fad4c16c72d9567d689208ef84f61c561079f430e54293e98f0061be7e"
+    },
+    {
+      "caminho": "data/derived/frames/caio-rodovia/fps2-png/manifesto.json",
+      "sha256": "abbe216a5c45192ddc647fee7c2494220c034cfbca30978a4aaac95d93743f4d"
+    },
+    {
+      "caminho": "data/metadata/quadros/caio-rodovia_fps2.json",
+      "sha256": "11354266a70fc70c61e3ae4401b9df1ad8c408e5cd0d421604b1f443c814e59c"
+    },
+    {
+      "caminho": "data/derived/frames/fogos-arena/fps2-png/manifesto.json",
+      "sha256": "79fc1d2f02d7832dd9372cb0818cbc0097ac1bd0aa72089bca1d942439cdd012"
+    },
+    {
+      "caminho": "data/metadata/quadros/fogos-arena_fps2.json",
+      "sha256": "aee86a0e546aee3ec0f62f85310c5761b5ec7da38a7f0f35064373f07806bb0c"
+    },
+    {
+      "caminho": "data/derived/frames/navio/fps2-png/manifesto.json",
+      "sha256": "9acd744272d0a11d1858760237909508053ac43dc67fea567ef342c3b933ce23"
+    },
+    {
+      "caminho": "data/metadata/quadros/navio_fps2.json",
+      "sha256": "cd3c23296f3637a4ebeee7369332f950ce9c3a11635287b491b0618000932369"
+    },
+    {
+      "caminho": "data/derived/frames/prototipo-1/fps2-png/manifesto.json",
+      "sha256": "fa935cc19cf425d8fcda88e09a406fde6e9f221eb0ea15c1e2033d1377dd43ca"
+    },
+    {
+      "caminho": "data/metadata/quadros/prototipo-1_fps2.json",
+      "sha256": "d9999da365cff8e96f278893dd9081edd2fcde77bf2eb8737306cd86ee2fb070"
+    },
+    {
+      "caminho": "data/derived/frames/prototipo-2/fps2-png/manifesto.json",
+      "sha256": "a8e7a8d231e2f67520b088b9837488bc4d06400c6383cdf5b9a7882aec903771"
+    },
+    {
+      "caminho": "data/metadata/quadros/prototipo-2_fps2.json",
+      "sha256": "8e074ae3357a74765ecb858b5664edf18c4eb4618054fbb3a14e6bf67a13f16b"
+    }
+  ],
+  "notas": [],
+  "inicio_utc": "2026-12-06T17:40:28.331440Z",
+  "fim_utc": "2026-12-06T17:40:40.154519Z",
+  "status": "ok"
+}

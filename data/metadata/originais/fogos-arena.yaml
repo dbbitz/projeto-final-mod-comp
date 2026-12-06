@@ -1,0 +1,44 @@
+id: fogos-arena
+tipo: video
+arquivo: fogos-arena/video-fogos.MP4
+origem_em_media: media/video-fogos.MP4
+sha256: f5a42ccfb2d2017ed2e94965c34053537594fe7ce1145a22fab6ee52aae64ae3
+autoria: grupo
+fonte: gravado por integrante do grupo (celular)
+licenca: uso do grupo
+inicio_utc:
+  valor: '2023-02-12T01:07:00Z'
+  metodo: informado pelo autor (2023-02-11 22:07 -03:00); o contêiner traz a data da exportação
+  incerteza: ±60 s
+fuso_original: -03:00
+local:
+  lat: -23.5457
+  lon: -46.4726
+  alt_m: 791.8
+  incerteza_m: desconhecido
+  descricao: estacionamento da Neo Química Arena, São Paulo (GPS do arquivo, coerente com o relato do
+    autor)
+azimute_graus: desconhecido
+inclinacao_graus: desconhecido
+camera: desconhecido
+resolucao:
+  largura: 720
+  altura: 1280
+taxa_quadros: 29.9925
+duracao_s: 6.6683
+rotacao_graus: -90
+condicoes:
+- noite
+- camera_na_mao
+- iluminacao_colorida_variavel
+- reexportado_720p
+- fumaca_fundida
+camera_estavel: false
+pluma_cortada: false
+posicao_fonte: vários pontos de lançamento; fumaça fundida
+evento: fogos-arena-2023-02-11
+sequencia: fogos-arena-1
+observacoes: 'creation_time do contêiner (2026-12-05T22:57:15Z) é a data da exportação, não da gravação.
+  GPS do contêiner: -23.5457, -46.4726, +791.8 m. Original .MOV não disponível. Metadados do arquivo (sugestões;
+  conferir antes de usar como valor): creation_time=2026-12-05T22:57:15.000000Z; location=-23.5457-046.4726+791.778992/;
+  stream.creation_time=2026-12-05T22:57:15.000000Z'

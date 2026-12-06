@@ -1,0 +1,71 @@
+{
+  "comando": "anotacao-preparar",
+  "argumentos": {
+    "raiz": null,
+    "config": null,
+    "comando": "anotacao",
+    "acao": "preparar",
+    "divisao": 1,
+    "subconjunto": "treino"
+  },
+  "config": {
+    "extracao": {
+      "taxa_quadros": 2,
+      "formato": "png"
+    },
+    "quase_duplicatas": {
+      "algoritmo": "phash",
+      "hash_size": 8,
+      "limiar_hamming": 6,
+      "faixa_folha_contatos": [
+        4,
+        9
+      ]
+    },
+    "divisao": {
+      "semente": 42,
+      "proporcao_treino_validacao": [
+        0.8,
+        0.2
+      ]
+    },
+    "pluma_pequena": {
+      "entrada_detector_px": 640,
+      "menor_lado_px": 32,
+      "fracao_minima_p5": 0.2
+    },
+    "negativos_publicos": {
+      "fonte": "figlib",
+      "deslocamento_max_s": -600,
+      "espacamento_min_s": 300,
+      "por_sequencia": 5,
+      "sequencias": 10
+    }
+  },
+  "semente": null,
+  "versoes": {
+    "python": "3.12.3",
+    "bibliotecas": {
+      "av": "19.0.2",
+      "ImageHash": "4.3.2",
+      "pillow": "13.0.0",
+      "numpy": "2.5.5",
+      "PyYAML": "6.0.4",
+      "jsonschema": "4.26.0",
+      "plumas": "0.1.0"
+    },
+    "git_commit": "948ddd0aaf33a698a614165b78d5f8b79a7c69d3",
+    "git_sujo": true
+  },
+  "entradas": [],
+  "saidas": [
+    {
+      "caminho": "data/annotations/preparo/v1_treino/lista.json",
+      "sha256": "2f95228a0776b6e50b34b5947835f5e3f6bd8ab7a4c72eece096e6c494bbb5d9"
+    }
+  ],
+  "notas": [],
+  "inicio_utc": "2026-12-06T16:17:33.545317Z",
+  "fim_utc": "2026-12-06T16:17:33.577380Z",
+  "status": "ok"
+}

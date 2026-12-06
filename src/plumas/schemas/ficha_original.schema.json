@@ -1,0 +1,608 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "ficha_original.schema.json",
+  "title": "Ficha de metadados de um original (specs/001-dados/data-model.md, Original)",
+  "description": "Todo campo é obrigatório. Campos de metadado aceitam valor, estimativa {valor, metodo, incerteza} ou 'desconhecido' (FR-004).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "tipo",
+    "arquivo",
+    "origem_em_media",
+    "sha256",
+    "autoria",
+    "fonte",
+    "licenca",
+    "inicio_utc",
+    "fuso_original",
+    "local",
+    "azimute_graus",
+    "inclinacao_graus",
+    "camera",
+    "resolucao",
+    "taxa_quadros",
+    "duracao_s",
+    "rotacao_graus",
+    "condicoes",
+    "camera_estavel",
+    "pluma_cortada",
+    "posicao_fonte",
+    "evento",
+    "sequencia",
+    "observacoes"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+    },
+    "tipo": {
+      "enum": [
+        "video",
+        "imagem"
+      ]
+    },
+    "arquivo": {
+      "type": "string",
+      "minLength": 1
+    },
+    "origem_em_media": {
+      "type": "string",
+      "minLength": 1
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "autoria": {
+      "enum": [
+        "grupo",
+        "terceiros",
+        "desconhecida"
+      ]
+    },
+    "fonte": {
+      "anyOf": [
+        {
+          "const": "desconhecido"
+        },
+        {
+          "type": "string"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "valor",
+            "metodo",
+            "incerteza"
+          ],
+          "properties": {
+            "valor": {
+              "type": "string"
+            },
+            "metodo": {
+              "type": "string",
+              "minLength": 1
+            },
+            "incerteza": {
+              "type": [
+                "string",
+                "number"
+              ],
+              "minLength": 1
+            }
+          }
+        }
+      ]
+    },
+    "licenca": {
+      "anyOf": [
+        {
+          "const": "desconhecido"
+        },
+        {
+          "type": "string"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "valor",
+            "metodo",
+            "incerteza"
+          ],
+          "properties": {
+            "valor": {
+              "type": "string"
+            },
+            "metodo": {
+              "type": "string",
+              "minLength": 1
+            },
+            "incerteza": {
+              "type": [
+                "string",
+                "number"
+              ],
+              "minLength": 1
+            }
+          }
+        }
+      ]
+    },
+    "inicio_utc": {
+      "anyOf": [
+        {
+          "const": "desconhecido"
+        },
+        {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}(:\\d{2}(\\.\\d+)?)?Z$"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "valor",
+            "metodo",
+            "incerteza"
+          ],
+          "properties": {
+            "valor": {
+              "type": "string",
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}(:\\d{2}(\\.\\d+)?)?Z$"
+            },
+            "metodo": {
+              "type": "string",
+              "minLength": 1
+            },
+            "incerteza": {
+              "type": [
+                "string",
+                "number"
+              ],
+              "minLength": 1
+            }
+          }
+        }
+      ]
+    },
+    "fuso_original": {
+      "anyOf": [
+        {
+          "const": "desconhecido"
+        },
+        {
+          "type": "string",
+          "pattern": "^[+-]\\d{2}:\\d{2}$"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "valor",
+            "metodo",
+            "incerteza"
+          ],
+          "properties": {
+            "valor": {
+              "type": "string",
+              "pattern": "^[+-]\\d{2}:\\d{2}$"
+            },
+            "metodo": {
+              "type": "string",
+              "minLength": 1
+            },
+            "incerteza": {
+              "type": [
+                "string",
+                "number"
+              ],
+              "minLength": 1
+            }
+          }
+        }
+      ]
+    },
+    "local": {
+      "anyOf": [
+        {
+          "const": "desconhecido"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "lat",
+            "lon",
+            "incerteza_m",
+            "descricao"
+          ],
+          "properties": {
+            "lat": {
+              "type": "number",
+              "minimum": -90,
+              "maximum": 90
+            },
+            "lon": {
+              "type": "number",
+              "minimum": -180,
+              "maximum": 180
+            },
+            "alt_m": {
+              "type": "number"
+            },
+            "incerteza_m": {
+              "anyOf": [
+                {
+                  "const": "desconhecido"
+                },
+                {
+                  "type": "number",
+                  "minimum": 0
+                }
+              ]
+            },
+            "descricao": {
+              "type": "string"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "valor",
+            "metodo",
+            "incerteza"
+          ],
+          "properties": {
+            "valor": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "lat",
+                "lon",
+                "incerteza_m",
+                "descricao"
+              ],
+              "properties": {
+                "lat": {
+                  "type": "number",
+                  "minimum": -90,
+                  "maximum": 90
+                },
+                "lon": {
+                  "type": "number",
+                  "minimum": -180,
+                  "maximum": 180
+                },
+                "alt_m": {
+                  "type": "number"
+                },
+                "incerteza_m": {
+                  "anyOf": [
+                    {
+                      "const": "desconhecido"
+                    },
+                    {
+                      "type": "number",
+                      "minimum": 0
+                    }
+                  ]
+                },
+                "descricao": {
+                  "type": "string"
+                }
+              }
+            },
+            "metodo": {
+              "type": "string",
+              "minLength": 1
+            },
+            "incerteza": {
+              "type": [
+                "string",
+                "number"
+              ],
+              "minLength": 1
+            }
+          }
+        }
+      ]
+    },
+    "azimute_graus": {
+      "anyOf": [
+        {
+          "const": "desconhecido"
+        },
+        {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 360
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "valor",
+            "metodo",
+            "incerteza"
+          ],
+          "properties": {
+            "valor": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 360
+            },
+            "metodo": {
+              "type": "string",
+              "minLength": 1
+            },
+            "incerteza": {
+              "type": [
+                "string",
+                "number"
+              ],
+              "minLength": 1
+            }
+          }
+        }
+      ]
+    },
+    "inclinacao_graus": {
+      "anyOf": [
+        {
+          "const": "desconhecido"
+        },
+        {
+          "type": "number",
+          "minimum": -90,
+          "maximum": 90
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "valor",
+            "metodo",
+            "incerteza"
+          ],
+          "properties": {
+            "valor": {
+              "type": "number",
+              "minimum": -90,
+              "maximum": 90
+            },
+            "metodo": {
+              "type": "string",
+              "minLength": 1
+            },
+            "incerteza": {
+              "type": [
+                "string",
+                "number"
+              ],
+              "minLength": 1
+            }
+          }
+        }
+      ]
+    },
+    "camera": {
+      "anyOf": [
+        {
+          "const": "desconhecido"
+        },
+        {
+          "type": "string"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "valor",
+            "metodo",
+            "incerteza"
+          ],
+          "properties": {
+            "valor": {
+              "type": "string"
+            },
+            "metodo": {
+              "type": "string",
+              "minLength": 1
+            },
+            "incerteza": {
+              "type": [
+                "string",
+                "number"
+              ],
+              "minLength": 1
+            }
+          }
+        }
+      ]
+    },
+    "resolucao": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "largura",
+        "altura"
+      ],
+      "properties": {
+        "largura": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "altura": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "taxa_quadros": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "exclusiveMinimum": 0
+    },
+    "duracao_s": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "rotacao_graus": {
+      "type": "integer"
+    },
+    "condicoes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "camera_estavel": {
+      "anyOf": [
+        {
+          "const": "desconhecido"
+        },
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "valor",
+            "metodo",
+            "incerteza"
+          ],
+          "properties": {
+            "valor": {
+              "type": "boolean"
+            },
+            "metodo": {
+              "type": "string",
+              "minLength": 1
+            },
+            "incerteza": {
+              "type": [
+                "string",
+                "number"
+              ],
+              "minLength": 1
+            }
+          }
+        }
+      ]
+    },
+    "pluma_cortada": {
+      "anyOf": [
+        {
+          "const": "desconhecido"
+        },
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "valor",
+            "metodo",
+            "incerteza"
+          ],
+          "properties": {
+            "valor": {
+              "type": "boolean"
+            },
+            "metodo": {
+              "type": "string",
+              "minLength": 1
+            },
+            "incerteza": {
+              "type": [
+                "string",
+                "number"
+              ],
+              "minLength": 1
+            }
+          }
+        }
+      ]
+    },
+    "posicao_fonte": {
+      "anyOf": [
+        {
+          "const": "desconhecido"
+        },
+        {
+          "type": "string"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "valor",
+            "metodo",
+            "incerteza"
+          ],
+          "properties": {
+            "valor": {
+              "type": "string"
+            },
+            "metodo": {
+              "type": "string",
+              "minLength": 1
+            },
+            "incerteza": {
+              "type": [
+                "string",
+                "number"
+              ],
+              "minLength": 1
+            }
+          }
+        }
+      ]
+    },
+    "evento": {
+      "type": "string",
+      "minLength": 1
+    },
+    "sequencia": {
+      "type": "string",
+      "minLength": 1
+    },
+    "observacoes": {
+      "type": "string"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "tipo": {
+            "const": "imagem"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "taxa_quadros": {
+            "type": "null"
+          },
+          "duracao_s": {
+            "type": "null"
+          }
+        }
+      }
+    }
+  ]
+}

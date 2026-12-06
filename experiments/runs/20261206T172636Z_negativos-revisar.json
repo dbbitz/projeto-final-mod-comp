@@ -1,0 +1,72 @@
+{
+  "comando": "negativos-revisar",
+  "argumentos": {
+    "raiz": null,
+    "config": null,
+    "comando": "negativos-publicos",
+    "acao": "revisar",
+    "id": "figlib-20190925_FIRE_wc-e-mobo-c_1569440000",
+    "estado": "revisado_sem_fumaca",
+    "tipo": "nuvem"
+  },
+  "config": {
+    "extracao": {
+      "taxa_quadros": 2,
+      "formato": "png"
+    },
+    "quase_duplicatas": {
+      "algoritmo": "phash",
+      "hash_size": 8,
+      "limiar_hamming": 6,
+      "faixa_folha_contatos": [
+        4,
+        9
+      ]
+    },
+    "divisao": {
+      "semente": 42,
+      "proporcao_treino_validacao": [
+        0.8,
+        0.2
+      ]
+    },
+    "pluma_pequena": {
+      "entrada_detector_px": 640,
+      "menor_lado_px": 32,
+      "fracao_minima_p5": 0.2
+    },
+    "negativos_publicos": {
+      "fonte": "figlib",
+      "deslocamento_max_s": -600,
+      "espacamento_min_s": 300,
+      "por_sequencia": 5,
+      "sequencias": 10
+    }
+  },
+  "semente": null,
+  "versoes": {
+    "python": "3.12.3",
+    "bibliotecas": {
+      "av": "19.0.2",
+      "ImageHash": "4.3.2",
+      "pillow": "13.0.0",
+      "numpy": "2.5.5",
+      "PyYAML": "6.0.4",
+      "jsonschema": "4.26.0",
+      "plumas": "0.1.0"
+    },
+    "git_commit": "5112fd16f8a22048c4c88db849560d32098ed224",
+    "git_sujo": true
+  },
+  "entradas": [],
+  "saidas": [
+    {
+      "caminho": "data/metadata/negativos_publicos.yaml",
+      "sha256": "0a05b75ee6521e057e0f81dfd0e0a2c3a813fa0926bd21a74f6cbe7de53e5784"
+    }
+  ],
+  "notas": [],
+  "inicio_utc": "2026-12-06T17:26:36.034641Z",
+  "fim_utc": "2026-12-06T17:26:36.072446Z",
+  "status": "ok"
+}

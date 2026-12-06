@@ -1,0 +1,269 @@
+{
+  "comando": "negativos-baixar",
+  "argumentos": {
+    "raiz": null,
+    "config": null,
+    "comando": "negativos-publicos",
+    "acao": "baixar"
+  },
+  "config": {
+    "extracao": {
+      "taxa_quadros": 2,
+      "formato": "png"
+    },
+    "quase_duplicatas": {
+      "algoritmo": "phash",
+      "hash_size": 8,
+      "limiar_hamming": 6,
+      "faixa_folha_contatos": [
+        4,
+        9
+      ]
+    },
+    "divisao": {
+      "semente": 42,
+      "proporcao_treino_validacao": [
+        0.8,
+        0.2
+      ]
+    },
+    "pluma_pequena": {
+      "entrada_detector_px": 640,
+      "menor_lado_px": 32,
+      "fracao_minima_p5": 0.2
+    },
+    "negativos_publicos": {
+      "fonte": "figlib",
+      "deslocamento_max_s": -600,
+      "espacamento_min_s": 300,
+      "por_sequencia": 5,
+      "sequencias": 10
+    }
+  },
+  "semente": null,
+  "versoes": {
+    "python": "3.12.3",
+    "bibliotecas": {
+      "av": "19.0.2",
+      "ImageHash": "4.3.2",
+      "pillow": "13.0.0",
+      "numpy": "2.5.5",
+      "PyYAML": "6.0.4",
+      "jsonschema": "4.26.0",
+      "plumas": "0.1.0"
+    },
+    "git_commit": "3d3935c206b8237d024eb6fe4dd83c535945bfd2",
+    "git_sujo": true
+  },
+  "entradas": [],
+  "saidas": [
+    {
+      "caminho": "data/external/figlib/20171016_FIRE_sdsc-e-mobo-c/1508159031_-02400.jpg",
+      "sha256": "3cce26baff6b32ae040cb2b68bfb9da76a14dae6ee46b7a0a2bf55a309456885"
+    },
+    {
+      "caminho": "data/external/figlib/20171016_FIRE_sdsc-e-mobo-c/1508159391_-02040.jpg",
+      "sha256": "d038c796b14a8d00294568d25d3bea17d12cb15331c998a39b6dcbc2df14c59d"
+    },
+    {
+      "caminho": "data/external/figlib/20171016_FIRE_sdsc-e-mobo-c/1508159751_-01680.jpg",
+      "sha256": "6c7d119bfc7d0fb34e02985bbbb1866782a6470c09d003b5cbc9067d5fa02d6a"
+    },
+    {
+      "caminho": "data/external/figlib/20171016_FIRE_sdsc-e-mobo-c/1508160111_-01320.jpg",
+      "sha256": "9971368ba2d0d53eaf99dfff61f693cb8c086640675fb2d784eb93ce0cbe8a68"
+    },
+    {
+      "caminho": "data/external/figlib/20171016_FIRE_sdsc-e-mobo-c/1508160471_-00960.jpg",
+      "sha256": "c7b12ffffbec0eda9ad852a197ffb8dfec3839e483b5044389580b8125b9bac1"
+    },
+    {
+      "caminho": "data/external/figlib/20240721_EagleFire_stgo-n-mobo-c/1721545295_-02368.jpg",
+      "sha256": "dbd09f86959d061ab3c1d5bf63d7af206c4872db22021c8257205649d77ca8b7"
+    },
+    {
+      "caminho": "data/external/figlib/20240721_EagleFire_stgo-n-mobo-c/1721545715_-01948.jpg",
+      "sha256": "c9f41c01631bc498f6731009562734200fe80a038f81264de2cb70b35767e365"
+    },
+    {
+      "caminho": "data/external/figlib/20240721_EagleFire_stgo-n-mobo-c/1721546076_-01587.jpg",
+      "sha256": "030a3c24614e52180b63f71fd78a60419136c7acca31018416ecce3543877a7e"
+    },
+    {
+      "caminho": "data/external/figlib/20240721_EagleFire_stgo-n-mobo-c/1721546495_-01168.jpg",
+      "sha256": "70051ea5ac8429cde974255d3c50c601d82c2e403b33283b170f43f961afdfaa"
+    },
+    {
+      "caminho": "data/external/figlib/20240721_EagleFire_stgo-n-mobo-c/1721546855_-00808.jpg",
+      "sha256": "c9ff6eb1d2c5d44c10bb56bbb36a42133a2631613e6ba2f361d5597b257aed52"
+    },
+    {
+      "caminho": "data/external/figlib/20250101_Fire_dwpgm-s-mobo-c/1735716752_-02341.jpg",
+      "sha256": "bf8a492f67bc7b52c9b4161c1d3a245a8ca638b1b64b75231bbc2ba4bcf9205e"
+    },
+    {
+      "caminho": "data/external/figlib/20250101_Fire_dwpgm-s-mobo-c/1735717112_-01981.jpg",
+      "sha256": "3e29fd8dc3f13c9d27c3f95e467399f3c50fc15fc18b18d4043adbd091cf062e"
+    },
+    {
+      "caminho": "data/external/figlib/20250101_Fire_dwpgm-s-mobo-c/1735717473_-01620.jpg",
+      "sha256": "a8c8ebedd810f9264336461efc2648e60f92c539cfdcd750ded419e1451b0a11"
+    },
+    {
+      "caminho": "data/external/figlib/20250101_Fire_dwpgm-s-mobo-c/1735717833_-01260.jpg",
+      "sha256": "19bbf481d7004858083ef0c92737b75e79d8bff6345e75e992b8d4020b89c4eb"
+    },
+    {
+      "caminho": "data/external/figlib/20250101_Fire_dwpgm-s-mobo-c/1735718193_-00900.jpg",
+      "sha256": "2204d82ca5750a3a7c2199880402df98e9dd61164b2a09cf05525087d0afcd7b"
+    },
+    {
+      "caminho": "data/external/figlib/20240724_GroveFire_tp-w-mobo-c/1721849085_-02377.jpg",
+      "sha256": "458a18df16904c0dbfa993c87958d071145f636df33c59a01384f224d61c28f8"
+    },
+    {
+      "caminho": "data/external/figlib/20240724_GroveFire_tp-w-mobo-c/1721849446_-02016.jpg",
+      "sha256": "a378a7bf1a6fe525a381991abc3e5c651e20cc2b3adeeeb4eabfb46b396b38e9"
+    },
+    {
+      "caminho": "data/external/figlib/20240724_GroveFire_tp-w-mobo-c/1721849806_-01656.jpg",
+      "sha256": "ed7a3ffc1191f057297f9ea4bcbbd5be32798986f04ceef5e1d340fb4e1d611d"
+    },
+    {
+      "caminho": "data/external/figlib/20240724_GroveFire_tp-w-mobo-c/1721850166_-01296.jpg",
+      "sha256": "c8e83e129f8d81e9c62fbd98d98249ed50ac36960136fd5694da2b60208e07e6"
+    },
+    {
+      "caminho": "data/external/figlib/20240724_GroveFire_tp-w-mobo-c/1721850526_-00936.jpg",
+      "sha256": "503aeb69fb39eaee69ec85a24bfe4543c3f4d5b5220a420fe53369e7e00d85d7"
+    },
+    {
+      "caminho": "data/external/figlib/20240802_WarnersFire_sojr-s-mobo-c/1722629248_-02400.jpg",
+      "sha256": "3a8e2f9a1be3fc4df521e4af9d80b290a19479c0cf7430820b2725dfc577ec99"
+    },
+    {
+      "caminho": "data/external/figlib/20240802_WarnersFire_sojr-s-mobo-c/1722629608_-02040.jpg",
+      "sha256": "cfcb80ced9066e6d8c6f844e49ce71bc04775965ae29dd814469050bc9bf42f6"
+    },
+    {
+      "caminho": "data/external/figlib/20240802_WarnersFire_sojr-s-mobo-c/1722630028_-01620.jpg",
+      "sha256": "5b99f00667a47c207915dbb962c7f3204d59fb928e6583c1d248916e9dfbe2bc"
+    },
+    {
+      "caminho": "data/external/figlib/20240802_WarnersFire_sojr-s-mobo-c/1722630388_-01260.jpg",
+      "sha256": "09a3b24325a565ebb8d36aee13d0de539223ccf0e792eea1765c736c3e8bfd8a"
+    },
+    {
+      "caminho": "data/external/figlib/20240802_WarnersFire_sojr-s-mobo-c/1722630749_-00899.jpg",
+      "sha256": "0e95974d7ef9e3a2a4fe567df0d589c22000aeba621b0507cb6ced81820b7518"
+    },
+    {
+      "caminho": "data/external/figlib/20190925_FIRE_wc-e-mobo-c/1569440000_-02400.jpg",
+      "sha256": "2b428b8656c85cf2e584729bc224423ee89cea61e5c76ca1707963daba9ff1f5"
+    },
+    {
+      "caminho": "data/external/figlib/20190925_FIRE_wc-e-mobo-c/1569440360_-02040.jpg",
+      "sha256": "f2c83911fbaa5989ba7228ea106b35809ed675d979275bf5af440b0e00f483e5"
+    },
+    {
+      "caminho": "data/external/figlib/20190925_FIRE_wc-e-mobo-c/1569440720_-01680.jpg",
+      "sha256": "c5850f1e511b56a8a4d5a20656b378e746499ee55de60faece038f9b93bf0e8a"
+    },
+    {
+      "caminho": "data/external/figlib/20190925_FIRE_wc-e-mobo-c/1569441080_-01320.jpg",
+      "sha256": "3d605145dbd4e5d0b4106e06782256a2adadb92715bd76f5c8d1a5d9e86df3ef"
+    },
+    {
+      "caminho": "data/external/figlib/20190925_FIRE_wc-e-mobo-c/1569441440_-00960.jpg",
+      "sha256": "8dbf1cfd61443fc7fe71cfc103adb3964d9a71aad7211bf84c951ae391615aec"
+    },
+    {
+      "caminho": "data/external/figlib/20201105_Roundfire_om-e-mobo-c/1604612197_-02400.jpg",
+      "sha256": "620a25afa2c317c8367cc8efbea2a8c2ef560d5a93bd1a16efbfafc8d2c51415"
+    },
+    {
+      "caminho": "data/external/figlib/20201105_Roundfire_om-e-mobo-c/1604612557_-02040.jpg",
+      "sha256": "ed678b61e1f5229975eb7b16d0bab5a8a0dbfdd12cf0378d85146b1bc2e1330a"
+    },
+    {
+      "caminho": "data/external/figlib/20201105_Roundfire_om-e-mobo-c/1604612917_-01680.jpg",
+      "sha256": "525f05c45a63e8bfe3cabd9fbd7d17af6594e3c8dcfb035b7247b54a1616b58c"
+    },
+    {
+      "caminho": "data/external/figlib/20201105_Roundfire_om-e-mobo-c/1604613277_-01320.jpg",
+      "sha256": "f87f825e1c0ff5be6bb3742ad876f869810a69d61648aea91ea3b4afba34434e"
+    },
+    {
+      "caminho": "data/external/figlib/20201105_Roundfire_om-e-mobo-c/1604613637_-00960.jpg",
+      "sha256": "ee3b814c7aacb267c4e2514c20ac091a754375656d9c3aa956ffc8c3b348f43b"
+    },
+    {
+      "caminho": "data/external/figlib/20180827_Holyflareup_sp-e-mobo-c/1535381068_-02400.jpg",
+      "sha256": "a978279795416a8de0dadd87414d2b7e5f64d3f19795adcea59e46e1ed879791"
+    },
+    {
+      "caminho": "data/external/figlib/20180827_Holyflareup_sp-e-mobo-c/1535381428_-02040.jpg",
+      "sha256": "570b73151c31df748454e88bfefcbf54888055da0c25fc063a273b8a98a8b959"
+    },
+    {
+      "caminho": "data/external/figlib/20180827_Holyflareup_sp-e-mobo-c/1535381788_-01680.jpg",
+      "sha256": "7eae027dd68a2cf7520d8007b2b7c0dc290a27aa2d7a9616e3a85f56937c9cb8"
+    },
+    {
+      "caminho": "data/external/figlib/20180827_Holyflareup_sp-e-mobo-c/1535382148_-01320.jpg",
+      "sha256": "8c4ddbcc04836b33231b07948deae7495f8822b627a24c0a2d3edc30e9ea7160"
+    },
+    {
+      "caminho": "data/external/figlib/20180827_Holyflareup_sp-e-mobo-c/1535382508_-00960.jpg",
+      "sha256": "43ce7c1a20b2046b03466c034a72ef7d6c05a262f7a14eb89715452e30d59242"
+    },
+    {
+      "caminho": "data/external/figlib/20250617_MonteFire_cp-w-mobo-c/1750194270_-02345.jpg",
+      "sha256": "6911b3eac58c36fd572bcc3584ab3874b59e70ffce8b4c8b2cc11dd89c18d035"
+    },
+    {
+      "caminho": "data/external/figlib/20250617_MonteFire_cp-w-mobo-c/1750194690_-01925.jpg",
+      "sha256": "cdeaa0d53ec3a96f85901d02c8198f4ec6870115e63f8c9ca2e92fd79fc11cbe"
+    },
+    {
+      "caminho": "data/external/figlib/20250617_MonteFire_cp-w-mobo-c/1750195050_-01565.jpg",
+      "sha256": "84dd558fbe51d7bf5737eba81b341c31c710658d291a134aed96b5bd643bbbbf"
+    },
+    {
+      "caminho": "data/external/figlib/20250617_MonteFire_cp-w-mobo-c/1750195410_-01205.jpg",
+      "sha256": "91f3b7bbd2d835af7a659436dd6084fdbc60318184efc3ea365242f32319c38b"
+    },
+    {
+      "caminho": "data/external/figlib/20250617_MonteFire_cp-w-mobo-c/1750195770_-00845.jpg",
+      "sha256": "bef5a2ef763d129a7a3997918fc1cbf6f7c66d15850594336234ed626df5ed04"
+    },
+    {
+      "caminho": "data/external/figlib/20180813_FIRE_bh-s-mobo-c/1534194854_-02400.jpg",
+      "sha256": "26523a24edc2a0b3a302abb41ef1cc73c7269dbfe298438bc2cb26d32cac491c"
+    },
+    {
+      "caminho": "data/external/figlib/20180813_FIRE_bh-s-mobo-c/1534195214_-02040.jpg",
+      "sha256": "0b565fbdb6e47f685a8af4ec2b9013ca890cab2a52e79f9b3a49a4e9aaf435d3"
+    },
+    {
+      "caminho": "data/external/figlib/20180813_FIRE_bh-s-mobo-c/1534195574_-01680.jpg",
+      "sha256": "92e0f693eaf869c0f50656668ac1d87d0f0758bf5355d9cedcb96f227633a9f1"
+    },
+    {
+      "caminho": "data/external/figlib/20180813_FIRE_bh-s-mobo-c/1534195934_-01320.jpg",
+      "sha256": "fac99a24515ce49a020b4694937dc228f40691ec448e3dbc673e0685e35a6838"
+    },
+    {
+      "caminho": "data/external/figlib/20180813_FIRE_bh-s-mobo-c/1534196294_-00960.jpg",
+      "sha256": "c69766df9d12f0a95345201779506dabb645bedf363f62a116862895fb34e03b"
+    },
+    {
+      "caminho": "data/metadata/negativos_publicos.yaml",
+      "sha256": "01de524018cff54f16701df08ef2d601dc93b9eb312931bcc82e023205a8657d"
+    }
+  ],
+  "notas": [],
+  "inicio_utc": "2026-12-06T17:22:56.102042Z",
+  "fim_utc": "2026-12-06T17:24:04.355474Z",
+  "status": "ok"
+}

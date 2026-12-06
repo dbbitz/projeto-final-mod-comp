@@ -1,0 +1,30 @@
+id: caio-rodovia
+tipo: imagem
+arquivo: caio-rodovia/novo-projeto-2-.avif
+origem_em_media: media/novo-projeto-2-.avif
+sha256: 20337576802eaa2bb8a576d2b5ec1aa4bb736fdfe8f2730e18148267855f475a
+autoria: terceiros
+fonte: terceiros não identificados; arquivo recebido pelo grupo (ver docs/ROTEIRO.md, achados de 2026-12-01)
+licenca: desconhecido
+inicio_utc: desconhecido
+fuso_original: desconhecido
+local: desconhecido
+azimute_graus: desconhecido
+inclinacao_graus: desconhecido
+camera: desconhecido
+resolucao:
+  largura: 984
+  altura: 620
+taxa_quadros: null
+duracao_s: null
+rotacao_graus: 0
+condicoes:
+- bordas_desfocadas_artificiais
+- topo_cortado
+- rodovia
+camera_estavel: desconhecido
+pluma_cortada: true
+posicao_fonte: desconhecido
+evento: incendio-caio
+sequencia: caio-rodovia
+observacoes: ''

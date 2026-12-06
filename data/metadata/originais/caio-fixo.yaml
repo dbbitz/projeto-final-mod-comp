@@ -1,0 +1,34 @@
+id: caio-fixo
+tipo: video
+arquivo: caio-fixo/video-fabrica-caio.mp4
+origem_em_media: media/video-fabrica-caio.mp4
+sha256: 5d06ced53779e4e84f2d84d5170a37afe1509493538b394d2cf15ac8b1cb06db
+autoria: terceiros
+fonte: terceiros não identificados; arquivo recebido pelo grupo (ver docs/ROTEIRO.md, achados de 2026-12-01)
+licenca: desconhecido
+inicio_utc: desconhecido
+fuso_original: desconhecido
+local: desconhecido
+azimute_graus: desconhecido
+inclinacao_graus: desconhecido
+camera: desconhecido
+resolucao:
+  largura: 360
+  altura: 360
+taxa_quadros: 30.0
+duracao_s: 31.9957
+rotacao_graus: 0
+condicoes:
+- baixa_resolucao
+- topo_cortado
+- duas_plumas
+- nuvens
+camera_estavel:
+  valor: true
+  metodo: inspeção visual de 9 quadros (docs/ROTEIRO.md, 2026-12-01)
+  incerteza: câmera quase fixa, com pequenos deslocamentos
+pluma_cortada: true
+posicao_fonte: desconhecido
+evento: incendio-caio
+sequencia: caio-fixo
+observacoes: ''

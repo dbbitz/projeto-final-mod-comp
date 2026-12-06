@@ -1,0 +1,28 @@
+id: navio
+tipo: imagem
+arquivo: navio/Navio-pluma.jpg
+origem_em_media: media/Navio-pluma.jpg
+sha256: 19c4c77065c21d7303362eca9625616238cfd15d415f8235ab9aae49456f54b7
+autoria: terceiros
+fonte: terceiros não identificados; arquivo recebido pelo grupo (ver docs/ROTEIRO.md, achados de 2026-12-01)
+licenca: desconhecido
+inicio_utc: desconhecido
+fuso_original: desconhecido
+local: desconhecido
+azimute_graus: desconhecido
+inclinacao_graus: desconhecido
+camera: desconhecido
+resolucao:
+  largura: 1086
+  altura: 652
+taxa_quadros: null
+duracao_s: null
+rotacao_graus: 0
+condicoes:
+- marca_dagua_aparente
+camera_estavel: desconhecido
+pluma_cortada: desconhecido
+posicao_fonte: desconhecido
+evento: navio
+sequencia: navio
+observacoes: ''
