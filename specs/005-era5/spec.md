@@ -332,8 +332,8 @@ Para o `fogos-arena` real, a saída é "não testável", com os motivos.
   etapa. A fumaça dos fogos sobe até algumas centenas de metros, e o vento a 100 m é o nível mais
   próximo disponível nos níveis únicos.
 - **Área**: ±0,5° ao redor do ponto (5 × 5 células), suficiente para a bilinear e para mostrar a
-  variação espacial. **Janela**: horas cheias de 22:00 UTC do dia 11 a 04:00 UTC do dia 12 de
-  fevereiro de 2023, ou seja, 3 h antes e depois das 01:07 UTC.
+  variação espacial. **Janela**: horas cheias de 22:00 UTC do dia 11 a 05:00 UTC do dia 12 de
+  fevereiro de 2023, ou seja, da hora cheia anterior ao início menos 3 h até a hora cheia posterior ao fim mais 3 h (plano, R2).
 - **Limiares da P4** (padrões propostos, a confirmar no `/speckit-clarify`):
   - diferença angular ≤ 45°;
   - |Δx| mínimo de 1 px por intervalo;
