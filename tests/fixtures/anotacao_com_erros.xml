@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Fixture com exatamente 6 erros propositais (SC-007). Quadros do vídeo sintético "video-a" (32×64). -->
+<annotations>
+  <version>1.1</version>
+  <image id="0" name="video-a_f000000.png" width="32" height="64">
+    <!-- erro 1: caixa fora da imagem -->
+    <box label="pluma" source="manual" occluded="0" xtl="-5" ytl="2" xbr="20" ybr="30" z_order="0">
+      <attribute name="tipo_visual">cinza</attribute><attribute name="fonte">queimada</attribute><attribute name="fundida">nao</attribute>
+    </box>
+    <tag label="revisado" source="manual"/>
+  </image>
+  <image id="1" name="video-a_f000005.png" width="32" height="64">
+    <!-- erro 2: largura zero -->
+    <box label="pluma" source="manual" occluded="0" xtl="10" ytl="2" xbr="10" ybr="30" z_order="0">
+      <attribute name="tipo_visual">cinza</attribute><attribute name="fonte">queimada</attribute><attribute name="fundida">nao</attribute>
+    </box>
+  </image>
+  <image id="2" name="video-a_f000010.png" width="32" height="64">
+    <!-- erro 3: rótulo diferente de "pluma" -->
+    <box label="fogo" source="manual" occluded="0" xtl="1" ytl="2" xbr="20" ybr="30" z_order="0">
+      <attribute name="tipo_visual">cinza</attribute><attribute name="fonte">queimada</attribute><attribute name="fundida">nao</attribute>
+    </box>
+  </image>
+  <image id="3" name="video-a_f000015.png" width="32" height="64">
+    <!-- erro 4: valor de atributo fora da lista -->
+    <box label="pluma" source="manual" occluded="0" xtl="1" ytl="2" xbr="20" ybr="30" z_order="0">
+      <attribute name="tipo_visual">cinza</attribute><attribute name="fonte">vulcao</attribute><attribute name="fundida">nao</attribute>
+    </box>
+  </image>
+  <image id="4" name="figlib-s1_1000.jpg" width="80" height="40">
+    <!-- erro 5: negativo revisado com caixa -->
+    <box label="pluma" source="manual" occluded="0" xtl="1" ytl="2" xbr="20" ybr="30" z_order="0">
+      <attribute name="tipo_visual">branca</attribute><attribute name="fonte">desconhecida</attribute><attribute name="fundida">nao</attribute>
+    </box>
+    <tag label="revisado" source="manual"/>
+  </image>
+  <image id="5" name="inexistente_f000099.png" width="32" height="64">
+    <!-- erro 6: quadro que não existe nos manifestos -->
+    <tag label="revisado" source="manual"/>
+  </image>
+  <image id="6" name="video-a_f000020.png" width="32" height="64">
+    <!-- correto -->
+    <box label="pluma" source="manual" occluded="0" xtl="2" ytl="4" xbr="30" ybr="60" z_order="0">
+      <attribute name="tipo_visual">escura</attribute><attribute name="fonte">industrial</attribute><attribute name="fundida">nao</attribute>
+    </box>
+    <tag label="revisado" source="manual"/>
+  </image>
+</annotations>

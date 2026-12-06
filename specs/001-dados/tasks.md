@@ -148,15 +148,15 @@ escreva os testes antes e confirme que falham.
 
 ### Tests for User Story 4
 
-- [ ] T041 [P] [US4] Criar `tests/fixtures/anotacao_com_erros.xml` (formato "CVAT for images 1.1") com: caixa fora da imagem, caixa de largura zero, rótulo diferente de `pluma`, `fonte` fora da lista, negativo `revisado` com caixa, quadro inexistente no manifesto, e um quadro correto; e `tests/fixtures/anotacao_ok.xml` com um positivo `fundida = sim`, um negativo revisado sem caixa e um quadro sem a tag `revisado`
-- [ ] T042 [P] [US4] Teste unitário em `tests/unit/test_anotacao.py`: `validar` aponta exatamente os 6 erros de `anotacao_com_erros.xml`; `importar` de `anotacao_ok.xml` gera YOLO `0 xc yc w h` normalizado, `atributos.json` com os atributos e distingue `revisado` sem caixas de `nao_anotado` (US4, cenários 1 e 2)
+- [X] T041 [P] [US4] Criar `tests/fixtures/anotacao_com_erros.xml` (formato "CVAT for images 1.1") com: caixa fora da imagem, caixa de largura zero, rótulo diferente de `pluma`, `fonte` fora da lista, negativo `revisado` com caixa, quadro inexistente no manifesto, e um quadro correto; e `tests/fixtures/anotacao_ok.xml` com um positivo `fundida = sim`, um negativo revisado sem caixa e um quadro sem a tag `revisado`
+- [X] T042 [P] [US4] Teste unitário em `tests/unit/test_anotacao.py`: `validar` aponta exatamente os 6 erros de `anotacao_com_erros.xml`; `importar` de `anotacao_ok.xml` gera YOLO `0 xc yc w h` normalizado, `atributos.json` com os atributos e distingue `revisado` sem caixas de `nao_anotado` (US4, cenários 1 e 2)
 
 ### Implementation for User Story 4
 
-- [ ] T043 [P] [US4] Escrever `docs/GUIA_ANOTACAO.md` (FR-018): definição de pluma da Etapa 0; o que não é pluma (clarão e faíscas sem fumaça, nuvens, neblina, névoa seca, poeira, reflexos); bordas translúcidas (incluir até onde a fumaça ainda é distinguível do fundo); plumas fundidas → uma caixa com `fundida = sim`, caixas separadas só com espaço sem fumaça entre elas; oclusão; pluma cortada na borda; atributos `tipo_visual`, `fonte` (incluindo `pirotecnia`) e `fundida`; tag `revisado` em todo quadro concluído, inclusive negativos; exemplos com quadros de `fogos-arena` e `caio-fixo`
-- [ ] T044 [P] [US4] Escrever `src/plumas/schemas/anotacao.schema.json` para `atributos.json` conforme o data-model
-- [ ] T045 [US4] Implementar `src/plumas/anotacao.py`: `preparar(divisao, subconjunto)` (lista de quadros selecionados e `labels_cvat.json` com o rótulo `pluma` e seus atributos + rótulo-tag `revisado`); `importar(xml, lote)` (copia o XML para `data/annotations/<lote>/cvat_export.xml`, gera `labels/<quadro>.txt` e `atributos.json`); `validar(lote)` com as regras do data-model
-- [ ] T046 [US4] Ligar o subcomando `anotacao` (`preparar`, `importar`, `validar`) em `src/plumas/__main__.py`
+- [X] T043 [P] [US4] Escrever `docs/GUIA_ANOTACAO.md` (FR-018): definição de pluma da Etapa 0; o que não é pluma (clarão e faíscas sem fumaça, nuvens, neblina, névoa seca, poeira, reflexos); bordas translúcidas (incluir até onde a fumaça ainda é distinguível do fundo); plumas fundidas → uma caixa com `fundida = sim`, caixas separadas só com espaço sem fumaça entre elas; oclusão; pluma cortada na borda; atributos `tipo_visual`, `fonte` (incluindo `pirotecnia`) e `fundida`; tag `revisado` em todo quadro concluído, inclusive negativos; exemplos com quadros de `fogos-arena` e `caio-fixo`
+- [X] T044 [P] [US4] Escrever `src/plumas/schemas/anotacao.schema.json` para `atributos.json` conforme o data-model
+- [X] T045 [US4] Implementar `src/plumas/anotacao.py`: `preparar(divisao, subconjunto)` (lista de quadros selecionados e `labels_cvat.json` com o rótulo `pluma` e seus atributos + rótulo-tag `revisado`); `importar(xml, lote)` (copia o XML para `data/annotations/<lote>/cvat_export.xml`, gera `labels/<quadro>.txt` e `atributos.json`); `validar(lote)` com as regras do data-model
+- [X] T046 [US4] Ligar o subcomando `anotacao` (`preparar`, `importar`, `validar`) em `src/plumas/__main__.py`
 
 **Checkpoint**: US4 completa: guia escrito, lotes importáveis e validáveis. A anotação manual em si fica fora do escopo da 001.
 
@@ -170,9 +170,9 @@ escreva os testes antes e confirme que falham.
 
 **Depends on**: US4 (lote do teste anotado e validado) para a decisão real; o código pode ser feito antes.
 
-- [ ] T047 [P] [US5] Teste unitário em `tests/unit/test_p5.py`: imagem 720×1280 redimensionada para 640 no maior lado (escala 0,5); caixa de 60×100 px originais → menor lado 30 px na entrada → pequena; 64×100 → 32 px → não pequena; com 1 de 5 caixas pequenas (20 %) → `p5_entra: true`; 0 de 5 → `false`; execução repetida dá o mesmo JSON
-- [ ] T048 [US5] Implementar `src/plumas/p5.py`: ler o lote, converter caixas normalizadas para pixels da imagem e da entrada do detector, classificar pela config `pluma_pequena`, gravar `data/metadata/decisao_p5.json` com critério, contagens, fração, `p5_entra` e histogramas em pixels e fração da imagem, todos rotulados "aparente" (FR-021, FR-023)
-- [ ] T049 [US5] Ligar o subcomando `p5` em `src/plumas/__main__.py`
+- [X] T047 [P] [US5] Teste unitário em `tests/unit/test_p5.py`: imagem 720×1280 redimensionada para 640 no maior lado (escala 0,5); caixa de 60×100 px originais → menor lado 30 px na entrada → pequena; 64×100 → 32 px → não pequena; com 1 de 5 caixas pequenas (20 %) → `p5_entra: true`; 0 de 5 → `false`; execução repetida dá o mesmo JSON
+- [X] T048 [US5] Implementar `src/plumas/p5.py`: ler o lote, converter caixas normalizadas para pixels da imagem e da entrada do detector, classificar pela config `pluma_pequena`, gravar `data/metadata/decisao_p5.json` com critério, contagens, fração, `p5_entra` e histogramas em pixels e fração da imagem, todos rotulados "aparente" (FR-021, FR-023)
+- [X] T049 [US5] Ligar o subcomando `p5` em `src/plumas/__main__.py`
 
 **Checkpoint**: US5 pronta para rodar assim que o lote do teste for anotado.
 

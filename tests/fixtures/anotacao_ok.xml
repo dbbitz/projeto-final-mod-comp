@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<annotations>
+  <version>1.1</version>
+  <image id="0" name="video-a_f000000.png" width="32" height="64">
+    <box label="pluma" source="manual" occluded="0" xtl="0" ytl="0" xbr="16" ybr="32" z_order="0">
+      <attribute name="tipo_visual">branca</attribute><attribute name="fonte">pirotecnia</attribute><attribute name="fundida">sim</attribute>
+    </box>
+    <tag label="revisado" source="manual"/>
+  </image>
+  <image id="1" name="figlib-s1_1000.jpg" width="80" height="40">
+    <tag label="revisado" source="manual"/>
+  </image>
+  <image id="2" name="video-a_f000005.png" width="32" height="64"/>
+</annotations>
