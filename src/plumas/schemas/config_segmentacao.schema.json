@@ -1,0 +1,71 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Configuração da segmentação com SAM (spec 003)",
+  "type": "object",
+  "required": ["modelo", "prompts", "selecao", "refinamento", "pos_processamento", "alertas", "avaliacao", "threads"],
+  "additionalProperties": false,
+  "properties": {
+    "modelo": {
+      "type": "object",
+      "required": ["nome", "arquitetura", "url", "licenca", "sha256"],
+      "additionalProperties": false,
+      "properties": {
+        "nome": {"type": "string", "minLength": 1},
+        "arquitetura": {"enum": ["vit_b"]},
+        "url": {"type": "string"},
+        "licenca": {"type": "string"},
+        "sha256": {"type": "string", "pattern": "^([0-9a-f]{64})?$"}
+      }
+    },
+    "prompts": {
+      "type": "object", "required": ["pontos"], "additionalProperties": false,
+      "properties": {"pontos": {"enum": ["nenhum"]}}
+    },
+    "selecao": {
+      "type": "object",
+      "required": ["criterio", "cobertura_minima", "cobertura_maxima", "tol_fora", "fixado_em"],
+      "additionalProperties": false,
+      "properties": {
+        "criterio": {"enum": ["lexicografico", "maior_escore"]},
+        "uso": {"enum": ["comparacao"]},
+        "cobertura_minima": {"type": "number", "minimum": 0, "maximum": 1},
+        "cobertura_maxima": {"type": "number", "minimum": 0, "maximum": 1},
+        "tol_fora": {"type": "number", "minimum": 0, "maximum": 1},
+        "fixado_em": {"anyOf": [{"type": "null"}, {"type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$"}]}
+      }
+    },
+    "refinamento": {
+      "type": "object", "required": ["iteracoes"], "additionalProperties": false,
+      "properties": {"iteracoes": {"type": "integer", "minimum": 0, "maximum": 3}}
+    },
+    "pos_processamento": {
+      "type": "object", "required": ["fechamento_frac", "ilha_frac", "preencher_buracos"], "additionalProperties": false,
+      "properties": {
+        "fechamento_frac": {"type": "number", "minimum": 0, "maximum": 0.2},
+        "ilha_frac": {"type": "number", "minimum": 0, "maximum": 1},
+        "preencher_buracos": {"type": "boolean"}
+      }
+    },
+    "alertas": {
+      "type": "object", "required": ["area_minima_px", "fora_maxima", "lado_pequeno_px"], "additionalProperties": false,
+      "properties": {
+        "area_minima_px": {"type": "integer", "minimum": 0},
+        "fora_maxima": {"type": "number", "minimum": 0, "maximum": 1},
+        "lado_pequeno_px": {"type": "integer", "minimum": 1}
+      }
+    },
+    "avaliacao": {
+      "type": "object", "required": ["bootstrap", "semente_sorteio", "n_ajuste", "n_dupla"], "additionalProperties": false,
+      "properties": {
+        "bootstrap": {
+          "type": "object", "required": ["n", "semente"], "additionalProperties": false,
+          "properties": {"n": {"type": "integer", "minimum": 1}, "semente": {"type": "integer"}}
+        },
+        "semente_sorteio": {"type": "integer"},
+        "n_ajuste": {"type": "integer", "minimum": 1},
+        "n_dupla": {"type": "integer", "minimum": 1}
+      }
+    },
+    "threads": {"type": "integer", "minimum": 1}
+  }
+}

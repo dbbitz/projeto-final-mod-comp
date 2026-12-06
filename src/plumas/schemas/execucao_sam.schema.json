@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Registro de uma execução de segmentação (spec 003, FR-003)",
+  "type": "object",
+  "required": ["execucao", "estado", "fonte", "modelo", "configuracao", "ambiente", "quadros", "n_propostas", "n_lacunas", "duracao_s"],
+  "properties": {
+    "execucao": {"type": "string", "pattern": "^[A-Za-z0-9_.-]+-[0-9a-f]{8}$"},
+    "estado": {"enum": ["em_execucao", "concluida", "falhou"]},
+    "fonte": {
+      "type": "object", "required": ["tipo", "nome", "sha256"],
+      "properties": {
+        "tipo": {"enum": ["detector", "referencia"]},
+        "nome": {"type": "string"},
+        "sha256": {"type": "string"},
+        "limiar": {"type": ["number", "null"]},
+        "divisao": {"type": ["integer", "null"]}
+      }
+    },
+    "modelo": {"type": "object", "required": ["nome", "sha256"]},
+    "configuracao": {"type": "object"},
+    "originais": {"type": "array", "items": {"type": "string"}},
+    "ambiente": {"type": "object"},
+    "quadros": {"type": "array", "items": {"type": "string"}},
+    "n_propostas": {"type": "integer", "minimum": 0},
+    "n_lacunas": {"type": "integer", "minimum": 0},
+    "duracao_s": {"type": "number", "minimum": 0}
+  }
+}

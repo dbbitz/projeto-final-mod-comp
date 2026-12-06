@@ -13,6 +13,8 @@ dependencies = [
     "ultralytics==8.4.228",
     "torch==2.15.0",
     "torchvision==0.29.2",
+    "opencv-python==5.1.0.95",
+    "scipy==1.18.1",
 ]
 
 [dependency-groups]

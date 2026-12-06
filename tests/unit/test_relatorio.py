@@ -67,3 +67,34 @@ def test_sem_avaliacoes(projeto_tmp):
     with pytest.raises(ErroValidacao):
         gerar(carregar_projeto(projeto_tmp))
     assert resumo([]) == {}
+
+
+def test_relatorio_p2(projeto_tmp):
+    from plumas.relatorio import gerar_p2
+
+    proj = carregar_projeto(projeto_tmp)
+    with pytest.raises(ErroValidacao):
+        gerar_p2(proj)
+    met = {"consulta": 1, "data": "2026-12-10T10:00:00Z", "fixado_em": "2026-12-06", "funcao": "avaliacao",
+           "por_fonte": {
+               "referencia": {"execucao": "ref-teste-v1-00000000", "n_quadros": 14, "perdidas": [],
+                              "iou": {"valor": 0.7, "ic95": [0.6, 0.8]}, "precisao": {"valor": 0.8, "ic95": None},
+                              "revocacao": {"valor": 0.75, "ic95": None}, "por_quadro": {}},
+               "detector": {"execucao": "projeto-s42-1-00000000", "n_quadros": 14, "perdidas": ["q1", "q2"],
+                            "iou": {"valor": 0.55, "ic95": [0.4, 0.7]}, "precisao": {"valor": 0.8, "ic95": None},
+                            "revocacao": {"valor": 0.6, "ic95": None}, "por_quadro": {}}},
+           "teto_anotadores": {"n_quadros": 5, "anotadores": ["a", "b"], "iou": {"valor": 0.82, "min": 0.7, "max": 0.9}},
+           "revisao": {"contagens": {"aceita": 10, "rejeitada": 2}, "proporcoes": {"aceita": 0.83, "rejeitada": 0.17}},
+           "sem_referencia": {"aceita": {"n": 10, "componentes_media": 1.0, "fracao_fora_media": 0.01,
+                                         "fracao_imagem_media": 0.2}},
+           "estabilidade_area": {"proprio": {"n_pares": 13, "camera": "movel", "mediana": 0.1, "q1": 0.05, "q3": 0.2}},
+           "avisos": ["teste com um único vídeo"]}
+    d = projeto_tmp / "experiments/avaliacoes_sam/projeto-s42-1-00000000/consulta-1"
+    d.mkdir(parents=True)
+    (d / "metricas.json").write_text(json.dumps(met))
+    caminho, _ = gerar_p2(proj)
+    texto = caminho.read_text(encoding="utf-8")
+    assert "0,700 (0,600–0,800)" in texto and "0,550" in texto and "0,820" in texto
+    assert "detector (pipeline)" in texto and "um único vídeo" in texto and "consulta 1" in texto
+    with pytest.raises(ErroValidacao):
+        gerar_p2(proj, 9)

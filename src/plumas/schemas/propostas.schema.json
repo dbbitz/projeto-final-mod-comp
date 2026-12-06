@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Propostas de máscara de uma execução (spec 003, FR-004–FR-008)",
+  "type": "object",
+  "required": ["execucao", "propostas", "lacunas"],
+  "$defs": {
+    "hipotese": {
+      "type": "object",
+      "required": ["escore_sam", "area_px", "cobertura_caixa", "fracao_fora", "componentes", "elegivel"],
+      "properties": {
+        "escore_sam": {"type": "number"},
+        "area_px": {"type": "integer", "minimum": 0},
+        "cobertura_caixa": {"type": "number", "minimum": 0, "maximum": 1},
+        "fracao_fora": {"type": "number", "minimum": 0, "maximum": 1},
+        "componentes": {"type": "integer", "minimum": 0},
+        "elegivel": {"type": "boolean"}
+      }
+    }
+  },
+  "properties": {
+    "execucao": {"type": "string"},
+    "propostas": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "quadro", "original", "subconjunto", "dentro_da_amostra", "caixa_xyxy_px",
+                     "escore_caixa", "tipo_visual", "hipoteses", "escolhida", "maior_escore", "motivo",
+                     "metricas", "marcas", "mascara"],
+        "properties": {
+          "id": {"type": "string", "pattern": "-c[0-9]+$"},
+          "quadro": {"type": "string"},
+          "original": {"type": "string"},
+          "subconjunto": {"type": "string"},
+          "dentro_da_amostra": {"type": "boolean"},
+          "caixa_xyxy_px": {"type": "array", "items": {"type": "number"}, "minItems": 4, "maxItems": 4},
+          "escore_caixa": {"type": ["number", "null"]},
+          "tipo_visual": {"type": ["string", "null"]},
+          "hipoteses": {"type": "array", "items": {"$ref": "#/$defs/hipotese"}, "minItems": 1},
+          "escolhida": {"type": "integer", "minimum": 0},
+          "maior_escore": {"type": "integer", "minimum": 0},
+          "motivo": {"type": "string", "minLength": 1},
+          "metricas": {
+            "type": "object", "required": ["area_px", "componentes", "fracao_fora", "fracao_imagem"]
+          },
+          "marcas": {
+            "type": "array",
+            "items": {"enum": ["truncada", "pequena", "fundida", "vazia", "vazamento", "criterio_fallback"]},
+            "uniqueItems": true
+          },
+          "mascara": {
+            "type": "object", "required": ["arquivo", "sha256"],
+            "properties": {"arquivo": {"type": "string"}, "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}}
+          }
+        }
+      }
+    },
+    "lacunas": {
+      "type": "array",
+      "items": {
+        "type": "object", "required": ["quadro", "motivo"],
+        "properties": {"quadro": {"type": "string"}, "motivo": {"enum": ["sem_deteccao"]}}
+      }
+    }
+  }
+}

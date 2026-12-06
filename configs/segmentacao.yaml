@@ -1,0 +1,32 @@
+# Configuração da segmentação com SAM (spec 003; research R1–R10; contracts/formatos.md).
+# Mudar qualquer valor muda o identificador das execuções: propostas antigas nunca são sobrescritas.
+modelo:
+  nome: sam_vit_b_01ec64.pth
+  arquitetura: vit_b
+  url: https://dl.fbaipublicfiles.com/segment_anything/sam_vit_b_01ec64.pth
+  licenca: Apache-2.0
+  sha256: ""                      # preenchido depois de 'plumas sam baixar' (T010)
+prompts:
+  pontos: nenhum                  # R3: só a caixa
+selecao:                          # R4: fixado no subconjunto de ajuste, antes da avaliação
+  criterio: lexicografico
+  cobertura_minima: 0.05
+  cobertura_maxima: 0.98
+  tol_fora: 0.02
+  fixado_em: null                 # AAAA-MM-DD; obrigatório antes da 1ª consulta à avaliação (FR-020)
+refinamento:
+  iteracoes: 1                    # R5, lição 4 do protótipo
+pos_processamento:
+  fechamento_frac: 0.01           # raio do fechamento ÷ diagonal da caixa
+  ilha_frac: 0.01                 # remove componentes menores que 1 % da maior
+  preencher_buracos: true
+alertas:
+  area_minima_px: 16              # abaixo disso: marca 'vazia'
+  fora_maxima: 0.25               # fração da máscara fora da caixa acima disso: marca 'vazamento'
+  lado_pequeno_px: 32             # menor lado da caixa abaixo disso: marca 'pequena' (spec 001)
+avaliacao:
+  bootstrap: {n: 1000, semente: 42}
+  semente_sorteio: 42
+  n_ajuste: 10
+  n_dupla: 5
+threads: 8

@@ -22,3 +22,6 @@ Thumbs.db
 data/derived/yolo/
 data/derived/treinos/
 /runs/
+
+# Etapa 003: hipóteses, máscaras intermediárias e figuras do SAM (regeneráveis)
+data/derived/sam/

@@ -90,13 +90,14 @@ Registrar aqui, em ordem cronológica, as etapas concluídas e as decisões toma
 | 2026-12-06 | **Etapa 001 concluída** | Quickstart refeito do zero num clone limpo (T055): `uv sync` + 56 testes ok; recatalogação com os mesmos SHA-256 e campos automáticos; 131 quadros idênticos aos versionados; 50 negativos rebaixados com hashes conferidos; 301 pares de pHash iguais; **divisão v1 reproduzida byte a byte**. Ajuste: `negativos_publicos.yaml` passa a ser gravado sempre no mesmo formato. Licenças do D-Fire e do FIgLib registradas em `docs/BASE_CONHECIMENTO.md`. 53 de 56 tarefas; US6 (D-Fire no treino) opcional e não iniciada. **Pendente para a P5**: anotar o lote de teste no CVAT (`docs/GUIA_ANOTACAO.md`). |
 | 2026-12-06 | Spec e plano 002 | `specs/002-detector-yolo/`: spec com 5 clarificações (D-Fire como comparação em duas fases, `smoke` → `pluma` e `fire` descartado, recorte de 1.000 imagens, 3 sementes no projeto e no ajuste) e plano. **Escolhas**: Ultralytics 8.4.228 com **YOLO26n** (AGPL-3.0), PyTorch só CPU; 640 px; mosaico e inversão vertical desligados; limiar 0,25 e última época fixados antes do teste; avaliador próprio com *bootstrap*; divisão v2 herda os subconjuntos da v1. **Achados do ambiente**: RTX 4050 sem driver ativo e só 3,1 GB livres em disco (risco para o zip do D-Fire). |
 | 2026-12-06 | Implementação 002 (código) | `/speckit-implement`: 32 de 46 tarefas; 104 testes passando (inclusive treinos curtos sintéticos). Comandos `detector montar/treinar/avaliar/inspecionar/prever`, `dfire baixar/recortar`, `dividir --herdar` e `relatorio p1`. **Achados**: o `model.val()` do YOLO26 avalia previsões diferentes das do `predict`, então o avaliador próprio é conferido contra `match_predictions` + `ap_per_class` (R7); o Ultralytics troca o `PIL.Image.open` global e tenta `pip install` sozinho, o que foi neutralizado em `carregar_yolo()`; figuras por quadro ficam fora do git. **Pendentes**: anotação no CVAT (T017) e espaço para o zip do D-Fire (T034; 1,6 GB livres). |
+| 2026-12-06 | Spec e plano 003 | `specs/003-segmentacao-sam/`: spec com 4 clarificações (P2 com caixas de referência e do detector lado a lado; segmentar e revisar os 131 quadros; referência 14 + 10 quadros, 5 em dobro como teto entre anotadores; propagação em vídeo adiada para a 004) e plano. **Escolhas**: SAM ViT-B (checkpoint oficial da Meta, Apache-2.0) executado pelo Ultralytics já instalado, sem dependência nova; critério lexicográfico de seleção fixado no ajuste; revisão em YAML versionado e correções pelo CVAT (*Segmentation mask 1.1*). |
 
 ### Decisões em aberto
 
 - [x] Definir o que será considerado "pluma" e quais variações visuais entram no escopo (§1). → ver registro de 2026-11-16 e `docs/ROTEIRO.md` (Etapa 0).
 - [x] Escolher as perguntas de pesquisa (§2). → P1–P4 adotadas, P5 condicional; ver `docs/ROTEIRO.md` (Etapa 0).
 - [x] Gravar e documentar o vídeo próprio (§3.1). → `media/video-fogos.MP4`, adotado com limitações (registro de 2026-12-05).
-- [ ] Escolher a versão do YOLO e do SAM. → YOLO: Ultralytics 8.4.228 + YOLO26n (plano 002, 2026-12-06); SAM pendente.
+- [x] Escolher a versão do YOLO e do SAM. → YOLO: Ultralytics 8.4.228 + YOLO26n (plano 002); SAM ViT-B, checkpoint `sam_vit_b_01ec64.pth` (plano 003), ambos em 2026-12-06.
 - [x] Definir a ferramenta de anotação e o formato dos rótulos. → CVAT + YOLO, confirmado em 2026-12-05 (spec 001).
 - [ ] Definir o produto ERA5 (níveis únicos vs. níveis de pressão) e o método de associação (célula mais próxima vs. interpolação).
 - [x] Definir como registrar experimentos (ex.: planilha, MLflow, arquivos YAML/JSON versionados). → YAML/JSON versionados, confirmado em 2026-12-05 (spec 001).
@@ -106,5 +107,5 @@ Registrar aqui, em ordem cronológica, as etapas concluídas e as decisões toma
 <!-- SPECKIT START -->
 For additional context about technologies to be used, project structure,
 shell commands, and other important information, read the current plan:
-[`specs/002-detector-yolo/plan.md`](specs/002-detector-yolo/plan.md)
+[`specs/003-segmentacao-sam/plan.md`](specs/003-segmentacao-sam/plan.md)
 <!-- SPECKIT END -->

@@ -61,3 +61,19 @@ def test_carregar_yolo_preserva_o_image_open_do_pillow():
     import os
     assert Image.open is original or Image.open.__module__.startswith("PIL")
     assert os.environ["YOLO_OFFLINE"] == "1" and os.environ["YOLO_AUTOINSTALL"] == "False"
+
+
+def test_integridade_violada_aceita_mensagem_simples():
+    from plumas.erros import IntegridadeViolada
+
+    e = IntegridadeViolada("pesos de 'x' diferem do hash registrado")
+    assert e.codigo_saida == 3 and "pesos" in str(e)
+    assert "esperado a" in str(IntegridadeViolada("arq", "a", "b"))
+
+
+def test_ajuda_do_sam_nao_importa_torch(projeto_tmp):
+    codigo = ("import sys; from plumas.__main__ import main\n"
+              "try:\n    main(['sam', '--help'])\nexcept SystemExit:\n    pass\n"
+              "print('torch' in sys.modules)")
+    r = subprocess.run([sys.executable, "-c", codigo], cwd=RAIZ_REPO, capture_output=True, text=True)
+    assert r.stdout.strip().splitlines()[-1] == "False", r.stdout + r.stderr

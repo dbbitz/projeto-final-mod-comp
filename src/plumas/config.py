@@ -139,6 +139,27 @@ class Projeto:
     def dfire(self) -> Path:
         return self.external / "dfire"
 
+    # Etapa 003 (segmentação)
+    @property
+    def masks(self) -> Path:
+        return self.caminho("data", "masks")
+
+    @property
+    def mascaras_ref(self) -> Path:
+        return self.annotations / "mascaras"
+
+    @property
+    def atributos(self) -> Path:
+        return self.caminho("data", "atributos")
+
+    @property
+    def sam_derivados(self) -> Path:
+        return self.derived / "sam"
+
+    @property
+    def avaliacoes_sam(self) -> Path:
+        return self.caminho("experiments", "avaliacoes_sam")
+
     def relativo(self, caminho: Path | str) -> str:
         """Caminho relativo à raiz, com ``/``, para gravar em metadados."""
         p = Path(caminho)
@@ -198,3 +219,30 @@ def validar_config_detector(cfg: dict) -> None:
             diferentes = sorted(k for k in a.keys() | b.keys() if a.get(k) != b.get(k))
             raise ErroUso("'projeto' e 'dfire_ajuste' devem diferir só na partida (FR-017); "
                           f"diferem em: {', '.join(diferentes)}")
+
+
+CONFIG_SEGMENTACAO = Path("configs/segmentacao.yaml")
+
+
+def carregar_config_segmentacao(projeto: Projeto, caminho: Path | str | None = None) -> dict:
+    """Lê e valida ``configs/segmentacao.yaml`` (spec 003, FR-001, FR-005)."""
+    caminho = Path(caminho) if caminho else projeto.raiz / CONFIG_SEGMENTACAO
+    if not caminho.exists():
+        raise ErroUso(f"configuração da segmentação não encontrada: {caminho}")
+    cfg = yaml.safe_load(caminho.read_text(encoding="utf-8")) or {}
+    validar_config_segmentacao(cfg)
+    return cfg
+
+
+def validar_config_segmentacao(cfg: dict) -> None:
+    from . import schemas
+
+    problemas = schemas.erros("config_segmentacao", cfg)
+    if problemas:
+        raise ErroUso("configuração da segmentação inválida: " + "; ".join(problemas))
+    sel = cfg["selecao"]
+    if sel["criterio"] == "maior_escore" and sel.get("uso") != "comparacao":
+        raise ErroUso("o critério 'maior_escore' só é aceito com 'uso: comparacao' (FR-005: a hipótese "
+                      "não é escolhida pelo maior escore do segmentador)")
+    if sel["cobertura_minima"] >= sel["cobertura_maxima"]:
+        raise ErroUso("selecao.cobertura_minima deve ser menor que selecao.cobertura_maxima")

@@ -244,3 +244,56 @@ def lote_sintetico(raiz: Path, nome: str, quadros: dict) -> Path:
     (pasta / "atributos.json").write_text(json.dumps(
         {"lote": nome, "unidade": "fração da imagem (aparente)", "quadros": saida}, indent=2))
     return pasta
+
+
+# ---------------------------------------------------------------- etapa 003 (segmentação)
+
+CONFIG_SAM = RAIZ_REPO / "configs" / "segmentacao.yaml"
+
+
+def previsoes_sinteticas(raiz: Path, versao: str = "projeto-s42-0000abcd", sem_caixa: tuple[str, ...] = ()) -> dict:
+    """Arquivos de previsões no formato da spec 002: uma caixa central por quadro, exceto ``sem_caixa``."""
+    import json
+
+    from plumas.config import carregar_projeto
+    from plumas.detector.comum import indice_imagens
+
+    proj = carregar_projeto(raiz)
+    d = yaml.safe_load((raiz / "data/splits/divisao_v1.yaml").read_text("utf-8"))
+    sub = {i: g["subconjunto"] for g in d["grupos"] for i in g["itens"]}
+    por_original: dict[str, list] = {}
+    for qid, im in sorted(indice_imagens(proj).items()):
+        if im.origem != "projeto":
+            continue
+        with Image.open(im.caminho) as f:
+            w, h = f.size
+        caixas = [] if qid in sem_caixa else [
+            {"xyxy_px": [w * 0.2, h * 0.2, w * 0.8, h * 0.8], "xywh_frac": [0.5, 0.5, 0.6, 0.6],
+             "escore": 0.8, "acima_do_limiar": True},
+            {"xyxy_px": [0, 0, 4, 4], "xywh_frac": [0, 0, 0.1, 0.1], "escore": 0.1, "acima_do_limiar": False}]
+        por_original.setdefault(im.item, []).append({
+            "id": qid, "subconjunto": sub[im.item], "dentro_da_amostra": sub[im.item] != "teste",
+            "largura": w, "altura": h, "caixas": caixas})
+    pasta = raiz / "data/predictions" / versao
+    pasta.mkdir(parents=True)
+    for orig, qs in por_original.items():
+        (pasta / f"{orig}.json").write_text(json.dumps({
+            "versao": versao, "original": orig, "limiar_operacional": 0.25, "escore_minimo": 0.001,
+            "unidade": "aparente", "divisao": 1, "quadros": qs}))
+    return por_original
+
+
+def execucao_sintetica(raiz: Path, cfg: dict | None = None, sem_caixa: tuple[str, ...] = ()) -> str:
+    """Projeto com divisão, previsões sintéticas e uma execução de segmentação com o modelo falso."""
+    from plumas.config import carregar_projeto
+    from plumas.segmentacao.execucao import caixas_detector, segmentar
+    from tests.fakes import SegmentadorFalso
+
+    if not (raiz / "data/splits/divisao_v1.yaml").exists():
+        projeto_com_divisao(raiz)
+    if not (raiz / "data/predictions/projeto-s42-0000abcd").exists():
+        previsoes_sinteticas(raiz, sem_caixa=sem_caixa)
+    proj = carregar_projeto(raiz)
+    cfg = cfg or yaml.safe_load(CONFIG_SAM.read_text("utf-8"))
+    return segmentar(proj, cfg, caixas_detector(proj, "projeto-s42-0000abcd"),
+                     segmentador=SegmentadorFalso())["execucao"]
