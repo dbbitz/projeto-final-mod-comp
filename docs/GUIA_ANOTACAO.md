@@ -143,9 +143,11 @@ As referências medem a qualidade do SAM. Por isso, são desenhadas **sem ver as
 
 - **Quadros**: só os listados em `data/annotations/mascaras/sorteio.yaml`, gravado por
   `plumas sam importar-referencias --sortear`. Faça o commit do sorteio antes de anotar.
-  - `ajuste`: 10 quadros de treino e validação, para escolher o critério.
-  - `avaliacao`: os quadros do teste do projeto.
-  - `dupla`: 5 quadros do teste, anotados por **outro** integrante.
+  - `avaliacao`: os 14 quadros do teste do projeto. **Só estes são anotados** (versão reduzida,
+    2026-12-06).
+  - `ajuste` e `dupla`: sorteados, mas **não anotados** na versão reduzida.
+- **Preparo**: as imagens ficam em `data/derived/cvat/mascaras-avaliacao/` e os rótulos em
+  `data/derived/cvat/labels_mascaras.json` (cole em *Labels → Raw*). Não renomeie os arquivos.
 - **Rótulos** (polígonos ou pincel no CVAT):
   - `pluma`: a parte visível da pluma.
   - `incerto`: a franja sem limite objetivo e os trechos em que não dá para decidir. Esses pixels

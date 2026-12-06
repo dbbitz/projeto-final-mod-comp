@@ -224,9 +224,9 @@ foi adiada para a etapa 004 na clarificação de 2026-12-06 e não tem tarefas a
 ### Execução com os dados reais
 
 - [X] T036 [US4] Rodar `sam importar-referencias --sortear` e fazer o commit do sorteio antes de anotar
-- [ ] T037 [US4] **(humano)** Anotar no CVAT os 10 quadros de ajuste e importar `mascaras-ajuste-v1`
-- [ ] T038 [US4] Comparar no ajuste as variantes do critério (R4: `maior_escore` como linha de base e o lexicográfico com 2 ou 3 valores de `tol_fora`); escolher, gravar `selecao.fixado_em` em `configs/segmentacao.yaml` e fazer o commit **antes** de qualquer consulta à avaliação; registrar a escolha no `CLAUDE.md`
-- [ ] T039 [US4] **(humano)** Anotar os 14 quadros da avaliação (`mascaras-avaliacao-v1`) e, por outro integrante e sem ver a primeira, os 5 da dupla (`mascaras-dupla-v1`); importar os dois lotes
+- [X] T037 [US4] ~~**(humano)** Anotar no CVAT os 10 quadros de ajuste e importar `mascaras-ajuste-v1`~~ → **cancelada** (versão reduzida, 2026-12-06)
+- [X] T038 [US4] *(Versão reduzida, 2026-12-06: sem ajuste, o critério lexicográfico com os valores padrão foi fixado de antemão em `selecao.fixado_em`, sem comparar variantes.)* ~~Comparar no ajuste as variantes do critério (R4: `maior_escore` como linha de base e o lexicográfico com 2 ou 3 valores de `tol_fora`); escolher, gravar `selecao.fixado_em` em `configs/segmentacao.yaml` e fazer o commit **antes** de qualquer consulta à avaliação; registrar a escolha no `CLAUDE.md`~~
+- [ ] T039 [US4] **(humano)** Anotar os 14 quadros da avaliação (`mascaras-avaliacao-v1`) e importar o lote. *(A dupla `mascaras-dupla-v1` foi cancelada na versão reduzida.)*
 - [ ] T040 [US4] Segmentar o teste com as caixas do detector da versão escolhida no T041 da spec 002, revisar, consultar a avaliação (consulta 1) e gerar o relatório P2
 
 **Checkpoint**: P2 respondida e relatada.

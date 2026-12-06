@@ -12,6 +12,7 @@
 - Q: Com quais caixas avaliar a P2? → A: Com as duas, lado a lado: as caixas de referência isolam o segmentador e as do detector medem o pipeline; positivos perdidos pelo detector contam como máscara vazia na segunda coluna.
 - Q: Quais quadros segmentar e revisar? → A: Todos os 131 quadros extraídos, inclusive os marcados como redundantes pelo pHash, para que a série temporal da etapa 004 fique completa.
 - Q: Como medir a variação da própria referência? → A: 14 quadros do teste (avaliação) e 10 de treino/validação (ajuste) com um anotador; 5 quadros do teste anotados de novo, às cegas, por outro integrante; o IoU entre anotadores é o teto de referência da P2.
+- Q: (revisão de 2026-12-06, após o sorteio) Manter as 29 referências manuais? → A: Não; **versão reduzida**: só os 14 quadros da avaliação são anotados. O ajuste (10 quadros) e a dupla (5) ficam fora, para reduzir o trabalho manual de ~2 h para ~1 h. Consequências: o critério de seleção é fixado de antemão (lexicográfico com os valores padrão da R4, justificado pelas lições 2, 5 e 8 do protótipo), sem comparação de variantes; o teto entre anotadores não é medido e o relatório P2 registra essa limitação.
 - Q: A propagação em vídeo (US5) entra nesta etapa? → A: Não; fica adiada para a etapa 004, a retomar se houver um vídeo com câmera fixa elegível para a P3. A US5 e o FR-023 ficam registrados, fora do escopo desta implementação.
 
 ## User Scenarios & Testing *(mandatory)*
@@ -242,9 +243,9 @@ tempo), mas fumaça translúcida e sem borda pode quebrar a premissa de "objeto"
 **Avaliação (P2)**
 
 - **FR-019**: Máscaras de referência MUST ser anotadas à mão com três classes: `pluma`, `incerto` (franja sem limite objetivo) e `fundo`. Os pixels `incerto` ficam fora de IoU, precisão e revocação.
-- **FR-019a**: O subconjunto de avaliação MUST ter 14 quadros (todos os positivos do teste) e o de ajuste 10 quadros de treino e validação de sequências diferentes. Cinco quadros da avaliação MUST ser anotados de novo por outro integrante, sem ver a primeira referência. O relatório MUST trazer o IoU entre os dois anotadores (fora os pixels `incerto` de qualquer um deles) como teto de concordância, ao lado do IoU do segmentador.
+- **FR-019a**: O subconjunto de avaliação MUST ter 14 quadros (todos os positivos do teste). *(Revisado em 2026-12-06, versão reduzida.)* O ajuste (10 quadros de treino e validação) e a anotação em dobro (5 quadros) foram sorteados, mas não são anotados. Sem a dupla, o relatório MUST declarar que o teto de concordância entre anotadores não foi medido.
 - **FR-020**: Os quadros com referência MUST formar dois subconjuntos fixados antes da avaliação:
-  - **ajuste**: só quadros de treino e validação, usados para escolher o critério e os parâmetros;
+  - **ajuste**: só quadros de treino e validação, usados para escolher o critério e os parâmetros *(não anotado na versão reduzida: o critério e os parâmetros são fixados de antemão, com data em `selecao.fixado_em`, antes de qualquer consulta)*;
   - **avaliação**: só quadros do teste da divisão final.
   Os parâmetros MUST NOT mudar depois de consultar a avaliação sem nova versão da configuração. As consultas MUST ser numeradas e registradas (Princípio II).
 - **FR-021**: A avaliação MUST relatar IoU, precisão e revocação por máscara, com média e intervalo de 95 % por *bootstrap* de quadros. A avaliação MUST relatar também: as proporções de revisão, as métricas sem referência e a variação relativa da área aparente entre quadros consecutivos, por sequência e com o número de pares.
@@ -298,7 +299,7 @@ tempo), mas fumaça translúcida e sem borda pode quebrar a premissa de "objeto"
   - o pouco espaço em disco: 1,6 GB livres, o que exclui modelos grandes como o `vit_h`.
 - **Critério de seleção**: ponto de partida, a confirmar no subconjunto de ajuste. Ele combina pouca área fora da caixa, poucas componentes e boa cobertura da caixa, a partir das lições 1, 2, 5 e 8 do protótipo. O pós-processamento parte do usado no protótipo: fechamento com borda replicada, ilhas < 1 % da maior componente e preenchimento de buracos.
 - **Ferramenta**: a correção de máscaras e a anotação das referências usam o CVAT, já adotado na spec 001, com regras novas em `docs/GUIA_ANOTACAO.md`.
-- **Tamanho do subconjunto de referência**: definido na clarificação de 2026-12-06 (FR-019a): 14 + 10 quadros, com 5 anotados em dobro.
+- **Tamanho do subconjunto de referência**: definido na clarificação de 2026-12-06 (FR-019a): 14 + 10 quadros, com 5 anotados em dobro; reduzido no mesmo dia aos 14 quadros da avaliação.
 - **Dependência da etapa 002**: a etapa depende de uma versão do detector escolhida no T041 da spec 002. Antes disso, a segmentação pode partir das caixas de referência dos lotes do CVAT, o que permite revisar e ajustar sem esperar o treino.
 - **Super-resolução**: fica de fora; é a etapa 006. As caixas e as máscaras usam a resolução original dos quadros extraídos.
 - **Fora do escopo**:
