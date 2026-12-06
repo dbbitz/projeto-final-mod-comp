@@ -33,7 +33,8 @@
       "sem_deteccao": "nenhuma caixa acima do limiar",
       "pendente": "proposta ainda não revisada (ou corrigida sem máscara importada)",
       "rejeitada": "todas as propostas do quadro rejeitadas",
-      "mascara_vazia": "máscara revisada sem nenhum pixel"
+      "mascara_vazia": "máscara revisada sem nenhum pixel",
+      "nao_anotado": "quadro do lote de referência sem anotação revisada (sem caixa para o SAM)"
     }
   }
 }

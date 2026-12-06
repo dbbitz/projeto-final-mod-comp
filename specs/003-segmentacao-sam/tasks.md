@@ -173,7 +173,7 @@ foi adiada para a etapa 004 na clarificação de 2026-12-06 e não tem tarefas a
 
 - [X] T027 [US3] Implementar `src/plumas/segmentacao/atributos.py` (R11): `atributos_mascara` (momentos centrais, centro do pixel em +0,5, orientação em (−90°, 90°]), `extrair(projeto, execucao)` → `atributos.csv`, `lacunas.csv` e `dicionario.json` em `data/atributos/<execucao>/`, com o instante no vídeo vindo do manifesto de quadros
 - [X] T028 [US3] Ligar `sam atributos` em `src/plumas/segmentacao/cli.py`, informando quantas propostas ainda estão pendentes
-- [X] T029 [US3] *(2026-12-06: 8 linhas e 50 lacunas. **SC-009 não cumprido**: os quadros não anotados do CVAT (10 dos fogos, 51 do treino) não aparecem nem nos atributos nem nas lacunas.)* Extrair os atributos da execução revisada no T025 e conferir o SC-009 nos dados reais
+- [X] T029 [US3] *(2026-12-06: 8 linhas e 50 lacunas. SC-009 corrigido no mesmo dia: quadros não anotados do lote entram nas lacunas com o motivo `nao_anotado` (61 no total).)* Extrair os atributos da execução revisada no T025 e conferir o SC-009 nos dados reais
 
 **Checkpoint**: entrada da etapa 004 pronta (exploratória para `caio-fixo`, com os usos bloqueados indicados).
 
@@ -227,7 +227,7 @@ foi adiada para a etapa 004 na clarificação de 2026-12-06 e não tem tarefas a
 - [X] T037 [US4] ~~**(humano)** Anotar no CVAT os 10 quadros de ajuste e importar `mascaras-ajuste-v1`~~ → **cancelada** (versão reduzida, 2026-12-06)
 - [X] T038 [US4] *(Versão reduzida, 2026-12-06: sem ajuste, o critério lexicográfico com os valores padrão foi fixado de antemão em `selecao.fixado_em`, sem comparar variantes.)* ~~Comparar no ajuste as variantes do critério (R4: `maior_escore` como linha de base e o lexicográfico com 2 ou 3 valores de `tol_fora`); escolher, gravar `selecao.fixado_em` em `configs/segmentacao.yaml` e fazer o commit **antes** de qualquer consulta à avaliação; registrar a escolha no `CLAUDE.md`~~
 - [X] T039 [US4] ~~**(humano)** Anotar os 14 quadros da avaliação (`mascaras-avaliacao-v1`) e importar o lote.~~ → **cancelada** (P2 sem referências, 2026-12-06). `sam avaliar` passou a aceitar a falta de referências: `--referencia` é opcional, e a consulta sai sem IoU, com o aviso (teste `test_consulta_sem_referencias`).
-- [ ] T040 [US4] Segmentar o teste com as caixas do detector da versão escolhida no T041 da spec 002, revisar, consultar a avaliação (consulta 1, `sam avaliar --detector <execucao>`, sem referências) e gerar o relatório P2
+- [ ] T040 [US4] *(Parcial, 2026-12-06: consulta 1 feita com as caixas de referência (`ref-teste-v1-d522ee34`), sem coluna do detector, que não detectou nenhuma pluma na P1; relatório `experiments/relatorios/p2_20261206.md`.)* Segmentar o teste com as caixas do detector da versão escolhida no T041 da spec 002, revisar, consultar a avaliação (consulta 1, `sam avaliar --detector <execucao>`, sem referências) e gerar o relatório P2
 
 **Checkpoint**: P2 respondida e relatada.
 

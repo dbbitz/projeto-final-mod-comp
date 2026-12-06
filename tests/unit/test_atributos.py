@@ -91,3 +91,23 @@ def test_extrair_so_revisadas_lacunas_e_correcao(projeto_tmp):
     d = json.loads((r["pasta"] / "dicionario.json").read_text())
     assert "(u, v)" in d["convencoes"] and set(d["colunas"]) == set(COLUNAS)
     assert carregar_revisao(proj, ex)[pc["id"]]["status"] == "corrigida"
+
+
+def test_nao_anotados_do_lote_de_referencia_viram_lacunas(projeto_tmp):
+    """SC-009: quadro do lote sem anotação revisada aparece nas lacunas como 'nao_anotado'."""
+    import copy
+
+    from plumas.detector.comum import indice_imagens
+    from plumas.segmentacao.execucao import caixas_referencia, segmentar
+    from tests.conftest import CONFIG_SAM, lote_sintetico, projeto_com_divisao
+    from tests.fakes import SegmentadorFalso
+
+    projeto_com_divisao(projeto_tmp)
+    proj = carregar_projeto(projeto_tmp)
+    proprio = sorted(q for q, im in indice_imagens(proj).items() if im.item == "proprio")
+    lote_sintetico(projeto_tmp, "teste-v1", {proprio[0]: [(0.5, 0.5, 0.6, 0.6)], proprio[1]: None})
+    cfg = copy.deepcopy(yaml.safe_load(CONFIG_SAM.read_text("utf-8")))
+    ex = segmentar(proj, cfg, caixas_referencia(proj, "teste-v1"), segmentador=SegmentadorFalso())["execucao"]
+    r = extrair(proj, ex)
+    lac = {ln["quadro"]: ln["motivo"] for ln in csv.DictReader(open(r["pasta"] / "lacunas.csv"))}
+    assert lac == {proprio[0]: "pendente", proprio[1]: "nao_anotado"}

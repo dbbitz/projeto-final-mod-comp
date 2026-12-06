@@ -1,0 +1,102 @@
+{
+ "consulta": 1,
+ "data": "2026-12-06T21:57:12.462655Z",
+ "fixado_em": "2026-12-06",
+ "funcao": "avaliacao",
+ "por_fonte": {},
+ "teto_anotadores": null,
+ "revisao": {
+  "n": 4,
+  "contagens": {
+   "pendente": 0,
+   "aceita": 4,
+   "corrigida": 0,
+   "rejeitada": 0
+  },
+  "proporcoes": {
+   "pendente": 0.0,
+   "aceita": 1.0,
+   "corrigida": 0.0,
+   "rejeitada": 0.0
+  },
+  "corrigida_sem_mascara": 0,
+  "por_original": {
+   "fogos-arena": {
+    "aceita": 4
+   }
+  },
+  "por_subconjunto": {
+   "teste": {
+    "aceita": 4
+   }
+  },
+  "por_tipo_visual": {
+   "branca": {
+    "aceita": 4
+   }
+  }
+ },
+ "sem_referencia": {
+  "aceita": {
+   "n": 4,
+   "componentes_media": 1.5,
+   "fracao_fora_media": 0.02445,
+   "fracao_imagem_media": 0.665619
+  }
+ },
+ "estabilidade_area": {
+  "fogos-arena": {
+   "n_pares": 3,
+   "camera": "movel",
+   "mediana": 0.13358673872309065,
+   "q1": 0.09637156643186807,
+   "q3": 0.19719786831370423
+  }
+ },
+ "avisos": [
+  "sem máscaras de referência (decisão do grupo de 2026-12-06): IoU, precisão e revocação não foram medidos; a P2 avalia a consistência pela revisão humana, pelas métricas sem referência e pela estabilidade da área, e não a exatidão do contorno",
+  "teste com um único vídeo de pirotecnia noturna, câmera na mão (spec 001)"
+ ],
+ "configuracao": {
+  "modelo": {
+   "nome": "sam_vit_b_01ec64.pth",
+   "arquitetura": "vit_b",
+   "url": "https://dl.fbaipublicfiles.com/segment_anything/sam_vit_b_01ec64.pth",
+   "licenca": "Apache-2.0",
+   "sha256": "ec2df62732614e57411cdcf32a23ffdf28910380d03139ee0f4fcbe91eb8c912"
+  },
+  "prompts": {
+   "pontos": "nenhum"
+  },
+  "selecao": {
+   "criterio": "lexicografico",
+   "cobertura_minima": 0.05,
+   "cobertura_maxima": 0.98,
+   "tol_fora": 0.02,
+   "fixado_em": "2026-12-06"
+  },
+  "refinamento": {
+   "iteracoes": 1
+  },
+  "pos_processamento": {
+   "fechamento_frac": 0.01,
+   "ilha_frac": 0.01,
+   "preencher_buracos": true
+  },
+  "alertas": {
+   "area_minima_px": 16,
+   "fora_maxima": 0.25,
+   "lado_pequeno_px": 32
+  },
+  "avaliacao": {
+   "bootstrap": {
+    "n": 1000,
+    "semente": 42
+   },
+   "semente_sorteio": 42,
+   "n_ajuste": 10,
+   "n_dupla": 5
+  },
+  "threads": 8
+ }
+}

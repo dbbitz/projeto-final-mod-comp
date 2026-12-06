@@ -107,6 +107,20 @@ def _fmt(v):
     return "" if v is None else v
 
 
+def _nao_anotados(projeto: Projeto, reg: dict, instantes: dict) -> list[dict]:
+    """Quadros do lote de referência que ficaram fora da execução por não estarem revisados (SC-009)."""
+    fonte = reg.get("fonte", {})
+    if fonte.get("tipo") != "referencia":
+        return []
+    arq = projeto.annotations / fonte["nome"].removeprefix("ref-") / "atributos.json"
+    if not arq.exists():
+        return []
+    dados = json.loads(arq.read_text(encoding="utf-8"))
+    dentro = set(reg["quadros"])
+    return [{"quadro": q, "original": q.rsplit("_f", 1)[0], "instante_s": instantes.get(q), "motivo": "nao_anotado"}
+            for q, d in sorted(dados["quadros"].items()) if d["estado"] != "revisado" and q not in dentro]
+
+
 def extrair(projeto: Projeto, execucao: str) -> dict:
     reg, prop = carregar_execucao(projeto, execucao)
     rev = carregar_revisao(projeto, execucao)
@@ -154,6 +168,8 @@ def extrair(projeto: Projeto, execucao: str) -> dict:
             motivo = "rejeitada"
         orig = original_de.get(q) or q.rsplit("_f", 1)[0]
         lacunas.append({"quadro": q, "original": orig, "instante_s": instantes.get(q), "motivo": motivo})
+    lacunas += _nao_anotados(projeto, reg, instantes)
+    lacunas.sort(key=lambda ln: ln["quadro"])
     pasta = projeto.atributos / execucao
     pasta.mkdir(parents=True, exist_ok=True)
     with open(pasta / "atributos.csv", "w", newline="", encoding="utf-8") as f:
@@ -169,7 +185,8 @@ def extrair(projeto: Projeto, execucao: str) -> dict:
          "lacunas": {"motivos": {"sem_deteccao": "nenhuma caixa acima do limiar",
                                  "pendente": "proposta ainda não revisada (ou corrigida sem máscara importada)",
                                  "rejeitada": "todas as propostas do quadro rejeitadas",
-                                 "mascara_vazia": "máscara revisada sem nenhum pixel"}}},
+                                 "mascara_vazia": "máscara revisada sem nenhum pixel",
+                                 "nao_anotado": "quadro do lote de referência sem anotação revisada (sem caixa para o SAM)"}}},
         ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     pendentes = sum(1 for p in prop["propostas"] if status_efetivo(rev[p["id"]]) == "pendente")
     return {"pasta": pasta, "arquivos": [pasta / "atributos.csv", pasta / "lacunas.csv", pasta / "dicionario.json"],
