@@ -55,7 +55,7 @@ dependem de julgamento ou trabalho manual do grupo e não são feitas pelo códi
 ### Execução com os dados reais
 
 - [X] T017 [US1] *(Parcial, 2026-12-06: o grupo anotou só alguns quadros por sequência, por serem quase idênticos, e sem a tag `revisado`; importados com `--revisao-implicita`. treino-v1: 3 quadros; validacao-v1: 1; teste-v1: 4 positivos + 50 negativos. `caio-fixo_f000045` excluído por caixa errada.)* **(humano)** Anotar no CVAT os quadros selecionados de treino, validação e teste da divisão v1 (`docs/GUIA_ANOTACAO.md`), importar como `treino-v1`, `validacao-v1` e `teste-v1` e validar cada lote sem erros
-- [ ] T018 [US1] Montar o conjunto da v1 (`--fontes projeto`) e treinar a configuração `projeto` com as sementes 42, 43 e 44; registrar o tempo de cada treino e conferir o SC-007 (≤ 2 h)
+- [X] T018 [US1] *(Piloto, 2026-12-06: conjunto `c-1f78d986` com 3 quadros de treino e 1 de validação; ~1 min por semente, SC-007 ok.)* Montar o conjunto da v1 (`--fontes projeto`) e treinar a configuração `projeto` com as sementes 42, 43 e 44; registrar o tempo de cada treino e conferir o SC-007 (≤ 2 h)
 
 **Checkpoint**: 3 versões `projeto-s4x-*` concluídas.
 
@@ -79,7 +79,7 @@ dependem de julgamento ou trabalho manual do grupo e não são feitas pelo códi
 
 ### Execução
 
-- [ ] T024 [US2] Avaliar as 3 versões `projeto` em `teste-v1` (consulta 1 de cada) e gerar o relatório P1 preliminar
+- [X] T024 [US2] *(2026-12-06: consulta 1 das 3 versões; relatório `experiments/relatorios/p1_20261206.md`.)* Avaliar as 3 versões `projeto` em `teste-v1` (consulta 1 de cada) e gerar o relatório P1 preliminar
 
 **Checkpoint**: P1 respondida para a configuração só projeto.
 
