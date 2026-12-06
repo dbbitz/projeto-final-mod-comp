@@ -10,6 +10,10 @@
 ### Session 2026-12-06
 
 - Q: Os dados públicos entram no treino nesta etapa? → A: Sim, como comparação: treinar e relatar a configuração só com os dados do projeto e a configuração com um recorte público (D-Fire), o que exige concluir a US6 da spec 001 e gerar a divisão v2 com justificativa.
+- Q: Como o recorte do D-Fire entra no treino? → A: Em duas fases: treino no recorte do D-Fire e depois ajuste nos quadros do projeto partindo desses pesos; a configuração de comparação treina só nos quadros do projeto, partindo dos mesmos pesos iniciais genéricos.
+- Q: Como mapear as classes do D-Fire (`smoke`, `fire`)? → A: `smoke` vira `pluma`; caixas `fire` são descartadas; imagens só com fogo entram como negativos (zero caixas), porque chama não é pluma pela definição da Etapa 0.
+- Q: Qual o tamanho do recorte do D-Fire? → A: 1.000 imagens (cerca de 600 com fumaça e 400 negativas, incluindo as só com fogo), sorteadas com semente fixa, sem `PublicDataset*`, divididas 80/20 em treino e validação por grupos.
+- Q: Quantas sementes por configuração? → A: 3 sementes (42, 43, 44) no treino só projeto e no ajuste; 1 semente (42) na fase D-Fire; relatório com média e amplitude entre sementes (7 treinos).
 
 ## User Scenarios & Testing *(mandatory)*
 
@@ -91,8 +95,8 @@ recorte de dados públicos, nas mesmas condições de avaliação.
 diferença entre um detector útil e um que não generaliza, e a comparação entra no relatório da P1
 (clarificação de 2026-12-06). A H1 a H3 podem ser feitas antes, só com os dados do projeto.
 
-**Independent Test**: treinar as duas configurações com a mesma semente e o mesmo protocolo e conferir
-que ambas aparecem lado a lado no relatório, com o recorte público documentado.
+**Independent Test**: treinar as duas configurações com as mesmas 3 sementes e o mesmo protocolo e
+conferir que ambas aparecem lado a lado no relatório, com o recorte público documentado.
 
 **Acceptance Scenarios**:
 
@@ -125,9 +129,10 @@ versão dos pesos e o subconjunto de origem.
 - **Caixas sobrepostas previstas para a mesma pluma**: a supressão de não máximos fica registrada na configuração; caixas que sobram contam como falsos positivos na avaliação.
 - **Pluma fundida** (`fundida = sim`): a referência é uma caixa só; várias caixas previstas dentro dela geram um acerto e falsos positivos. O relatório separa as métricas de quadros com e sem plumas fundidas.
 - **Aumento de dados com espelhamento horizontal**: permitido no treino, mas nenhuma imagem aumentada é gravada nem usada em análises de direção (P3, P4).
-- **Validação com um quadro**: escolhas que dependeriam da validação (limiar, época final) seguem a regra fixada no FR-009, e a limitação é declarada.
+- **Validação com um quadro**: na divisão v1, escolhas que dependeriam da validação (limiar, época final) seguem a regra padrão do FR-009, e a limitação é declarada; na v2, a validação ganha cerca de 200 imagens do D-Fire, mas elas não são do domínio do teste, e isso também é declarado.
 - **Treino sem anotações suficientes**: com menos quadros revisados do que o mínimo da configuração, o treino é recusado.
 - **Ambiente sem GPU**: o treino deve ser viável no processador da estação do grupo; o tempo de treino fica registrado.
+- **Imagem do D-Fire com fogo e fumaça**: só as caixas `smoke` viram `pluma`; a chama fica sem caixa, como no vídeo de fogos, em que clarões e faíscas não recebem caixa (`docs/GUIA_ANOTACAO.md`).
 - **Negativo público com fumaça percebida só na inspeção**: o negativo é marcado como descartado (spec 001), e a avaliação é refeita com a lista corrigida, registrando a mudança.
 
 ## Requirements *(mandatory)*
@@ -161,9 +166,12 @@ versão dos pesos e o subconjunto de origem.
 **Dados públicos (H4, clarificação de 2026-12-06)**
 
 - **FR-016**: Um recorte público usado no treino DEVE registrar origem, licença, data de acesso e conversão de rótulos, excluir itens de terceiros que possam coincidir com o teste e passar pela verificação de quase-duplicatas contra todo o teste antes de ser aceito; isso exige uma nova versão da divisão com justificativa (FR-015 da spec 001).
-- **FR-017**: Na comparação, as configurações DEVEM diferir só nos dados de treino (mesma resolução, épocas, semente, aumento, limiar e regra de escolha da época), e as duas DEVEM ser relatadas no mesmo teste.
+- **FR-017**: A comparação DEVE ter duas configurações, partindo dos mesmos pesos iniciais genéricos do modelo base: (a) **só projeto**: treino só nos quadros do projeto; (b) **D-Fire + ajuste**: primeira fase no recorte do D-Fire e segunda fase de ajuste nos quadros do projeto, partindo dos pesos da primeira fase. A fase de ajuste de (b) e o treino de (a) DEVEM usar a mesma resolução, épocas, semente, aumento, limiar e regra de escolha da época, e as duas configurações DEVEM ser relatadas no mesmo teste. Os pesos da primeira fase recebem versão própria e também são avaliados na validação.
 - **FR-023**: A divisão v2 DEVE manter o teste da v1 sem mudança e os grupos do projeto nos mesmos subconjuntos; o recorte público é dividido em treino e validação por grupos (quase-duplicatas agrupadas), e uma parte dele PODE reforçar a validação, que hoje tem um quadro.
 - **FR-024**: Os pré-requisitos da comparação são a conclusão da US6 da spec 001 (tarefas T050–T052) e a finalização da divisão v2; sem eles, a configuração com dados públicos é recusada.
+- **FR-025**: Na conversão do D-Fire, a classe `smoke` DEVE virar `pluma`, as caixas `fire` DEVEM ser descartadas, e imagens que só tinham `fire` DEVEM entrar como negativos (zero caixas); as imagens sem nenhuma classe também entram como negativos. A conversão registra as contagens de cada caso.
+- **FR-026**: O recorte do D-Fire DEVE ter 1.000 imagens, cerca de 600 com `smoke` e 400 negativas (sem classe ou só com `fire`), sorteadas com semente fixa e sem as imagens `PublicDataset*`; depois da verificação de quase-duplicatas, o recorte é dividido 80/20 em treino e validação por grupos. Tamanho, proporção e semente ficam na configuração.
+- **FR-027**: O treino só projeto e a fase de ajuste DEVEM ser rodados com 3 sementes (42, 43, 44), e a fase no D-Fire, com 1 semente (42), da qual partem os 3 ajustes. O relatório DEVE trazer, por configuração, a média e a amplitude (mínimo–máximo) entre sementes de cada métrica, além das métricas de cada semente; diferenças entre configurações menores que a amplitude entre sementes são relatadas como inconclusivas.
 
 **Previsões (H5)**
 
@@ -180,7 +188,7 @@ versão dos pesos e o subconjunto de origem.
 
 - **Configuração de treino**: arquivo versionado com modelo base, resolução, épocas, lote, semente, otimizador, aumento de dados, limiar de confiança, regra de escolha da época e mínimo de quadros revisados.
 - **Conjunto de treino montado**: lista dos quadros de treino e validação com seus rótulos, derivada da divisão e dos lotes de anotação; registra os excluídos e o motivo.
-- **Versão de pesos**: identificador, arquivo de pesos com hash, registro do treino, configuração, divisão e lotes usados.
+- **Versão de pesos**: identificador, arquivo de pesos com hash, registro do treino, configuração, divisão e lotes usados, e os pesos de partida (genéricos ou de uma fase anterior), formando uma cadeia rastreável.
 - **Avaliação**: versão de pesos, número da consulta ao teste, limiares, métricas gerais e por estrato, incertezas, contagens e caminhos das figuras.
 - **Previsão**: por quadro, as caixas (pixels e fração da imagem), escores, versão de pesos, limiar, subconjunto e marca de dentro da amostra.
 - **Observação de inspeção**: texto, data, autor do registro, versão de pesos e avaliação.
@@ -195,9 +203,9 @@ versão dos pesos e o subconjunto de origem.
 - **SC-004**: A avaliação relata P1 completa: precisão, revocação e mAP@0,5 no teste, taxa de falsos positivos por tipo de negativo e por origem, incertezas e contagens por estrato.
 - **SC-005**: 100 % dos quadros de teste têm figura de inspeção, e 100 % das caixas (referência e previstas) estão classificadas como acerto, falso positivo ou falso negativo.
 - **SC-006**: 100 % dos quadros extraídos têm previsão registrada (inclusive os com zero caixas) para cada versão de pesos publicada para a etapa 003.
-- **SC-007**: Um treino completo com a configuração padrão termina em até 2 horas na estação do grupo, sem GPU.
+- **SC-007**: Na estação do grupo, sem GPU, o treino só com dados do projeto termina em até 2 horas, e a primeira fase no recorte do D-Fire, em até 4 horas.
 - **SC-008**: O número de consultas ao teste por versão de pesos fica registrado, e nenhuma escolha de configuração, limiar ou época é feita depois da primeira consulta.
-- **SC-009**: O relatório da P1 traz as duas configurações (só dados do projeto × com recorte público) lado a lado, com as mesmas métricas, estratos e incertezas.
+- **SC-009**: O relatório da P1 traz as duas configurações (só dados do projeto × D-Fire + ajuste) lado a lado, com as mesmas métricas, estratos e incertezas, e com as 3 sementes de cada uma.
 
 ## Assumptions
 
