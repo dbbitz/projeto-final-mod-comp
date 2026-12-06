@@ -1,0 +1,71 @@
+{
+ "pedido": "fogos-arena-d9fc4fd6",
+ "original": "fogos-arena",
+ "arquivo_sha256": "9d5012e6bc7d0cfd4e56ba9ebf5100a29a5636fc778438d42bb0d2d67ccef7ac",
+ "ponto": {
+  "lat": -23.5457,
+  "lon": -46.4726,
+  "alt_m": 791.8,
+  "incerteza_m": "desconhecido"
+ },
+ "instante_meio_utc": "2023-02-12T01:07:03.334Z",
+ "meio_do_video": {
+  "mais_proxima": {
+   "u10_m_s": -1.615813,
+   "v10_m_s": -0.498268,
+   "vel10_m_s": 1.690894,
+   "dir_de10_graus": 72.8618,
+   "dir_para10_graus": 252.8618,
+   "u100_m_s": -3.534267,
+   "v100_m_s": -1.235415,
+   "vel100_m_s": 3.743968,
+   "dir_de100_graus": 70.7328,
+   "dir_para100_graus": 250.7328,
+   "t2m_c": 20.2807,
+   "relevo_modelo_m": 826.16,
+   "dif_altitude_m": -34.36
+  },
+  "bilinear": {
+   "u10_m_s": -1.545994,
+   "v10_m_s": -0.624019,
+   "vel10_m_s": 1.667182,
+   "dir_de10_graus": 68.0192,
+   "dir_para10_graus": 248.0192,
+   "u100_m_s": -3.370394,
+   "v100_m_s": -1.323108,
+   "vel100_m_s": 3.620797,
+   "dir_de100_graus": 68.5666,
+   "dir_para100_graus": 248.5666,
+   "t2m_c": 20.4916,
+   "relevo_modelo_m": 799.34,
+   "dif_altitude_m": -7.54
+  }
+ },
+ "diferenca_entre_metodos": {
+  "vel10_m_s": 0.023712,
+  "vel100_m_s": 0.123171,
+  "dir10_graus": 4.8426,
+  "dir100_graus": 2.1662
+ },
+ "variacao_na_incerteza_do_horario": {
+  "vel10_m_s": 0.014348,
+  "dir10_graus": 0.4636,
+  "vel100_m_s": 0.023388,
+  "dir100_graus": 0.2974
+ },
+ "amplitude_entre_as_4_celulas": {
+  "vel10_m_s": 0.368976,
+  "dir10_graus": 26.6983,
+  "vel100_m_s": 0.806697,
+  "dir100_graus": 13.8364
+ },
+ "calmaria_m_s": 0.5,
+ "convencoes": "ERA5: u positivo = vento soprando para leste; v positivo = soprando para norte; o vetor (u, v) aponta para onde o vento vai. Direções em graus a partir do norte, no sentido horário, em [0, 360). As direções são calculadas depois de interpolar u e v; nunca se interpola a direção.",
+ "limitacoes": [
+  "escala de grade: o ERA5 tem resolução de ~31 km (distribuído em 0,25°); representa condições médias da célula, não o microambiente do local da câmera",
+  "nível do vento: 10 m e 100 m acima do relevo do modelo; a fumaça pode estar em outra altura",
+  "relevo e edificações representados só em média na célula; o local está a 791.8 m de altitude (ver dif_altitude_m)",
+  "horário: incerteza de ±60 s no início do vídeo; o efeito é medido nas pontas (início − incerteza e fim + incerteza)",
+  "o vento do ERA5 é uma grandeza distinta do deslocamento aparente na imagem e de qualquer trajetória de modelo físico; compatibilidade de direções é associação, não causalidade"
+ ]
+}

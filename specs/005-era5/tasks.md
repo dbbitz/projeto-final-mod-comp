@@ -111,14 +111,14 @@
 - [X] T022 Registrar o ERA5 em `docs/BASE_CONHECIMENTO.md` §2.8: licença CC-BY 4.0, `cdsapi` ≥ 0.7.7 e formato do `~/.cdsapirc`, com data de acesso
 - [X] T023 Rodar `uv run pytest` completo e `uv lock --check`. Conferir o SC-002: repetir o pedido gera o mesmo pedido
 - [X] T024 Registrar no `CLAUDE.md` a implementação da 005, a estrutura de pastas (`data/era5/`, `data/raw/era5/`, `src/plumas/era5/`, `docs/ERA5_CDS.md`) e as pendências: conta no CDS, download real e T016/T021 com dados reais
-- [ ] T025 **(humano, depois da conta)** Seguir `docs/ERA5_CDS.md`, rodar `era5 baixar`, `era5 contexto` e `relatorio p4`, e conferir o arquivo à mão contra o pedido
+- [X] T025 **(humano, depois da conta)** Seguir `docs/ERA5_CDS.md`, rodar `era5 baixar`, `era5 contexto` e `relatorio p4`, e conferir o arquivo à mão contra o pedido
 
 ## Dependencies & Execution Order
 
 - Setup → Foundational → US1 → US2 → US3 → Relatório.
 - A US3 depende só da elegibilidade (ficha) para o estado "não testável". A comparação com intervalos
   usa o contexto da US2.
-- O T025 depende da conta no CDS e fica fora desta implementação.
+- O T025 foi concluído em 2026-12-06: arquivo de 78 kB conferido contra o pedido (6 variáveis, área [-23.0, -47.0, -24.25, -45.75], `expver` único). O arquivo traz 16 horas, porque o CDS combina dias × horários; as 8 da janela estão presentes.
 
 ## Implementation Strategy
 
