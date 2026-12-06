@@ -15,22 +15,22 @@ dependem de julgamento ou trabalho manual do grupo e não são feitas pelo códi
 
 ## Phase 1: Setup
 
-- [ ] T001 Adicionar ao `pyproject.toml` as dependências `ultralytics==8.4.228`, `torch==2.15.0` e `torchvision==0.29.2` do índice CPU (`[tool.uv.index]` com nome `pytorch-cpu`, `url = "https://download.pytorch.org/whl/cpu"`, `explicit = true`, e `[tool.uv.sources]` apontando torch e torchvision para ele); conferir o espaço livre antes e depois de `uv sync` e atualizar o `uv.lock` (R1, R2)
-- [ ] T002 [P] Registrar o marcador `lento` em `[tool.pytest.ini_options]` do `pyproject.toml` (`markers = ["lento: treino real curto"]`)
-- [ ] T003 [P] Criar `configs/detector.yaml` exatamente como em `contracts/formatos.md` (modelo base, comum, aumento, avaliação, mínimo de quadros, configurações `projeto`, `dfire_fase1` e `dfire_ajuste`)
-- [ ] T004 [P] Acrescentar a seção `dfire` em `configs/dados.yaml` (URL oficial, licença CC0-1.0, 1.000/600/400, semente 42, `excluir_prefixo: PublicDataset`, validação 0,2)
-- [ ] T005 [P] Acrescentar ao `.gitignore`: `data/derived/yolo/`, `data/derived/treinos/` e `runs/` (saída padrão do Ultralytics, se escapar)
-- [ ] T006 Baixar `yolo26n.pt` (release `v8.4.0` de `ultralytics/assets`) para `data/external/modelos/`, gravar o SHA-256 em `configs/detector.yaml` e confirmar que o arquivo carrega com o Ultralytics instalado
+- [X] T001 Adicionar ao `pyproject.toml` as dependências `ultralytics==8.4.228`, `torch==2.15.0` e `torchvision==0.29.2` do índice CPU (`[tool.uv.index]` com nome `pytorch-cpu`, `url = "https://download.pytorch.org/whl/cpu"`, `explicit = true`, e `[tool.uv.sources]` apontando torch e torchvision para ele); conferir o espaço livre antes e depois de `uv sync` e atualizar o `uv.lock` (R1, R2)
+- [X] T002 [P] Registrar o marcador `lento` em `[tool.pytest.ini_options]` do `pyproject.toml` (`markers = ["lento: treino real curto"]`)
+- [X] T003 [P] Criar `configs/detector.yaml` exatamente como em `contracts/formatos.md` (modelo base, comum, aumento, avaliação, mínimo de quadros, configurações `projeto`, `dfire_fase1` e `dfire_ajuste`)
+- [X] T004 [P] Acrescentar a seção `dfire` em `configs/dados.yaml` (URL oficial, licença CC0-1.0, 1.000/600/400, semente 42, `excluir_prefixo: PublicDataset`, validação 0,2)
+- [X] T005 [P] Acrescentar ao `.gitignore`: `data/derived/yolo/`, `data/derived/treinos/` e `runs/` (saída padrão do Ultralytics, se escapar)
+- [X] T006 Baixar `yolo26n.pt` (release `v8.4.0` de `ultralytics/assets`) para `data/external/modelos/`, gravar o SHA-256 em `configs/detector.yaml` e confirmar que o arquivo carrega com o Ultralytics instalado
 
 ---
 
 ## Phase 2: Foundational (bloqueia todas as histórias)
 
-- [ ] T007 [P] Criar os esquemas `src/plumas/schemas/config_detector.schema.json`, `registro_treino.schema.json`, `metricas.schema.json`, `previsoes.schema.json` e `dfire_recorte.schema.json` conforme `data-model.md`
-- [ ] T008 Estender `src/plumas/config.py` com as propriedades `modelos` (`experiments/modelos`), `avaliacoes` (`experiments/avaliacoes`), `relatorios` (`experiments/relatorios`), `predictions` (`data/predictions`), `yolo` (`data/derived/yolo`), `treinos` (`data/derived/treinos`) e `dfire` (`data/external/dfire`), e com `carregar_config_detector(projeto)`, que valida contra o esquema e recusa (código 1) quando `projeto` e `dfire_ajuste` diferem em algo além de `partida` e `fontes` (FR-017)
-- [ ] T009 [P] Teste unitário em `tests/unit/test_config_detector.py`: configuração válida carrega; diferença de `epocas` entre `projeto` e `dfire_ajuste` é recusada; aumento com `mosaic > 0` sem justificativa gera aviso (FR-003)
-- [ ] T010 Criar `src/plumas/detector/__init__.py` e `src/plumas/detector/comum.py` com: `id_versao(configuracao, semente, partes)` (`<config>-s<semente>-<hash8>` sobre o JSON canônico das partes), `ambiente()` (processador, GPU ou `nenhuma`, threads, versões de Python, PyTorch, Ultralytics e o commit, reaproveitando `registro.py`) e `carregar_lote_validado(projeto, lote)` (recusa lote com erros usando `anotacao.validar`)
-- [ ] T011 Registrar os novos subcomandos em `src/plumas/__main__.py` (`dfire`, `detector`, `relatorio`) com importação tardia de `plumas.detector`, para que os comandos da spec 001 não importem o PyTorch; teste em `tests/unit/test_fundacao.py` de que `python -m plumas validar` não importa `torch`
+- [X] T007 [P] Criar os esquemas `src/plumas/schemas/config_detector.schema.json`, `registro_treino.schema.json`, `metricas.schema.json`, `previsoes.schema.json` e `dfire_recorte.schema.json` conforme `data-model.md`
+- [X] T008 Estender `src/plumas/config.py` com as propriedades `modelos` (`experiments/modelos`), `avaliacoes` (`experiments/avaliacoes`), `relatorios` (`experiments/relatorios`), `predictions` (`data/predictions`), `yolo` (`data/derived/yolo`), `treinos` (`data/derived/treinos`) e `dfire` (`data/external/dfire`), e com `carregar_config_detector(projeto)`, que valida contra o esquema e recusa (código 1) quando `projeto` e `dfire_ajuste` diferem em algo além de `partida` e `fontes` (FR-017)
+- [X] T009 [P] Teste unitário em `tests/unit/test_config_detector.py`: configuração válida carrega; diferença de `epocas` entre `projeto` e `dfire_ajuste` é recusada; aumento com `mosaic > 0` sem `justificativa_aumento` é recusado (FR-003)
+- [X] T010 Criar `src/plumas/detector/__init__.py` e `src/plumas/detector/comum.py` com: `id_versao(configuracao, semente, partes)` (`<config>-s<semente>-<hash8>` sobre o JSON canônico das partes), `ambiente()` (processador, GPU ou `nenhuma`, threads, versões de Python, PyTorch, Ultralytics e o commit, reaproveitando `registro.py`) e `carregar_lote_validado(projeto, lote)` (recusa lote com erros usando `anotacao.validar`)
+- [X] T011 Registrar os novos subcomandos em `src/plumas/__main__.py` (`dfire`, `detector`, `relatorio`) com importação tardia de `plumas.detector`, para que os comandos da spec 001 não importem o PyTorch; teste em `tests/unit/test_fundacao.py` de que `python -m plumas validar` não importa `torch`
 
 **Checkpoint**: configuração, caminhos e CLI prontos.
 
@@ -43,14 +43,14 @@ dependem de julgamento ou trabalho manual do grupo e não são feitas pelo códi
 
 ### Tests
 
-- [ ] T012 [P] [US1] Teste unitário em `tests/unit/test_montagem.py`: quadro sem `revisado` é excluído com motivo `nao_revisado`; quadro do teste incluído à força gera código 2; quase-duplicata (d ≤ 6) de um quadro do teste gera código 2; divisão provisória gera código 2; menos quadros que `minimo_quadros_revisados` gera código 2; o id do conjunto é igual para as mesmas imagens e rótulos e muda se um rótulo mudar
-- [ ] T013 [P] [US1] Teste de integração `lento` em `tests/integration/test_treino_curto.py`: 4 imagens sintéticas com caixas, 2 épocas, `imgsz` 64; confere que `experiments/modelos/<versao>/` tem `pesos.pt`, `registro.json` válido no esquema, `config.yaml` e `metricas_validacao.csv`; que uma segunda execução com a mesma semente dá a mesma métrica de validação (±0,01); e que nenhuma imagem aumentada foi gravada em disco (FR-022)
+- [X] T012 [P] [US1] Teste unitário em `tests/unit/test_montagem.py`: quadro sem `revisado` é excluído com motivo `nao_revisado`; quadro do teste incluído à força gera código 2; quase-duplicata (d ≤ 6) de um quadro do teste gera código 2; divisão provisória gera código 2; menos quadros que `minimo_quadros_revisados` gera código 2; o id do conjunto é igual para as mesmas imagens e rótulos e muda se um rótulo mudar
+- [X] T013 [P] [US1] Teste de integração `lento` em `tests/integration/test_treino_curto.py`: 4 imagens sintéticas com caixas, 2 épocas, `imgsz` 64; confere que `experiments/modelos/<versao>/` tem `pesos.pt`, `registro.json` válido no esquema, `config.yaml` e `metricas_validacao.csv`; que uma segunda execução com a mesma semente dá a mesma métrica de validação (±0,01); e que nenhuma imagem aumentada foi gravada em disco (FR-022)
 
 ### Implementation
 
-- [ ] T014 [US1] Implementar `src/plumas/detector/montagem.py` (R10): ler a divisão final, os lotes validados e os manifestos de quadros; copiar imagens para `data/derived/yolo/<id>/images/{train,val}/` e rótulos para `labels/{train,val}/`; gravar `train.txt`, `val.txt`, `dados.yaml` (classe única `pluma`) e `manifesto.json` com excluídos e verificação de vazamento (quadros e pHash contra todo o teste, usando `data/metadata/quase_duplicatas.json`)
-- [ ] T015 [US1] Implementar `src/plumas/detector/treino.py` (R3–R5, R11): carregar a partida (modelo base pelo SHA-256 ou `pesos.pt` de versão concluída), fixar `torch.set_num_threads`, chamar `YOLO.train` com a configuração efetiva (aumento do R4, `seed`, `deterministic`, `workers=0`, `patience` desligado, `project=data/derived/treinos`), copiar a última época sem estado do otimizador para `experiments/modelos/<versao>/pesos.pt`, gravar `registro.json` (estados `em_treino` → `concluido`/`falhou`), `config.yaml` e `metricas_validacao.csv`; recusar versão existente
-- [ ] T016 [US1] Ligar `detector montar` e `detector treinar` em `src/plumas/__main__.py` conforme `contracts/cli.md` (sem `--semente`, roda todas as sementes da configuração; `dfire_ajuste` exige `--partida`), com registro de execução em `experiments/runs/`
+- [X] T014 [US1] Implementar `src/plumas/detector/montagem.py` (R10): ler a divisão final, os lotes validados e os manifestos de quadros; copiar imagens para `data/derived/yolo/<id>/images/{train,val}/` e rótulos para `labels/{train,val}/`; gravar `train.txt`, `val.txt`, `dados.yaml` (classe única `pluma`) e `manifesto.json` com excluídos e verificação de vazamento (quadros e pHash contra todo o teste, usando `data/metadata/quase_duplicatas.json`)
+- [X] T015 [US1] Implementar `src/plumas/detector/treino.py` (R3–R5, R11): carregar a partida (modelo base pelo SHA-256 ou `pesos.pt` de versão concluída), fixar `torch.set_num_threads`, chamar `YOLO.train` com a configuração efetiva (aumento do R4, `seed`, `deterministic`, `workers=0`, `patience` desligado, `project=data/derived/treinos`), copiar a última época sem estado do otimizador para `experiments/modelos/<versao>/pesos.pt`, gravar `registro.json` (estados `em_treino` → `concluido`/`falhou`), `config.yaml` e `metricas_validacao.csv`; recusar versão existente
+- [X] T016 [US1] Ligar `detector montar` e `detector treinar` em `src/plumas/__main__.py` conforme `contracts/cli.md` (sem `--semente`, roda todas as sementes da configuração; `dfire_ajuste` exige `--partida`), com registro de execução em `experiments/runs/`
 
 ### Execução com os dados reais
 
@@ -68,14 +68,14 @@ dependem de julgamento ou trabalho manual do grupo e não são feitas pelo códi
 
 ### Tests
 
-- [ ] T019 [P] [US2] Teste unitário em `tests/unit/test_avaliacao.py`: pareamento guloso com IoU ≥ 0,5 (duas previsões na mesma referência = 1 VP + 1 FP); AP de 101 pontos num caso calculado à mão; precisão e revocação no limiar 0,25; taxa de FP por negativo e detecções por imagem por tipo e por origem; estrato com n < 5 marcado `descritivo`; *bootstrap* com a mesma semente dá o mesmo IC95; quadro com `fundida = sim` e três previsões dentro da referência = 1 VP + 2 FP
-- [ ] T020 [P] [US2] Teste `lento` em `tests/integration/test_avaliacao_vs_ultralytics.py`: no conjunto sintético do T013, o mAP@0,5 do avaliador próprio difere ≤ 0,01 do `model.val()` (R7)
+- [X] T019 [P] [US2] Teste unitário em `tests/unit/test_avaliacao.py`: pareamento guloso com IoU ≥ 0,5 (duas previsões na mesma referência = 1 VP + 1 FP); AP de 101 pontos num caso calculado à mão; precisão e revocação no limiar 0,25; taxa de FP por negativo e detecções por imagem por tipo e por origem; estrato com n < 5 marcado `descritivo`; *bootstrap* com a mesma semente dá o mesmo IC95; quadro com `fundida = sim` e três previsões dentro da referência = 1 VP + 2 FP
+- [X] T020 [P] [US2] Teste `lento` em `tests/integration/test_avaliacao_vs_ultralytics.py`: no conjunto sintético do T013, sobre as mesmas previsões do `predict`, o mAP@0,5 e o mAP@0,5:0,95 do avaliador próprio diferem ≤ 0,01 dos calculados com `match_predictions` e `ap_per_class` do Ultralytics (R7; o `model.val()` avalia outras previsões no YOLO26)
 
 ### Implementation
 
-- [ ] T021 [US2] Implementar `src/plumas/detector/avaliacao.py` (R6, R7): inferência no lote de teste com `escore_minimo` 0,001 e `imgsz` da configuração; pareamento, AP@0,5 e AP@0,5:0,95, P/R/F1 no limiar; negativos por `tipo` (da lista de negativos públicos) e por `origem`; estratos por `tipo_visual`, `fundida` (de `atributos.json`), iluminação e `camera_estavel` (das fichas); *bootstrap* de quadros; avisos de limitação (FR-011); gravar `experiments/avaliacoes/<versao>/consulta-<n>/metricas.json` e `caixas.csv` com o próximo `n` livre (FR-012)
-- [ ] T022 [US2] Implementar `src/plumas/relatorio.py` e o teste `tests/unit/test_relatorio.py`: agrega avaliações por configuração (média e amplitude entre sementes, FR-027), marca diferenças menores que a amplitude como inconclusivas e escreve `experiments/relatorios/p1_<AAAAMMDD>.md` com as atribuições do HPWREN/FIgLib e do D-Fire e as limitações
-- [ ] T023 [US2] Ligar `detector avaliar` e `relatorio p1` em `src/plumas/__main__.py` (recusa lote de teste com erro ou versão não concluída, código 2)
+- [X] T021 [US2] Implementar `src/plumas/detector/avaliacao.py` (R6, R7): inferência no lote de teste com `escore_minimo` 0,001 e `imgsz` da configuração; pareamento, AP@0,5 e AP@0,5:0,95, P/R/F1 no limiar; negativos por `tipo` (da lista de negativos públicos) e por `origem`; estratos por `tipo_visual`, `fundida` (de `atributos.json`), iluminação e `camera_estavel` (das fichas); *bootstrap* de quadros; avisos de limitação (FR-011); gravar `experiments/avaliacoes/<versao>/consulta-<n>/metricas.json` e `caixas.csv` com o próximo `n` livre (FR-012)
+- [X] T022 [US2] Implementar `src/plumas/relatorio.py` e o teste `tests/unit/test_relatorio.py`: agrega avaliações por configuração (média e amplitude entre sementes, FR-027), marca diferenças menores que a amplitude como inconclusivas e escreve `experiments/relatorios/p1_<AAAAMMDD>.md` com as atribuições do HPWREN/FIgLib e do D-Fire e as limitações
+- [X] T023 [US2] Ligar `detector avaliar` e `relatorio p1` em `src/plumas/__main__.py` (recusa lote de teste com erro ou versão não concluída, código 2)
 
 ### Execução
 
@@ -90,9 +90,9 @@ dependem de julgamento ou trabalho manual do grupo e não são feitas pelo códi
 **Goal**: figuras de todos os quadros de teste e folhas de FP/FN, com observações registradas.
 **Independent Test**: gerar figuras a partir de um `caixas.csv` sintético e conferir quantidade e classes.
 
-- [ ] T025 [P] [US3] Teste unitário em `tests/unit/test_figuras.py`: uma figura por quadro do teste; cores distintas para referência e previsão; rótulos VP/FP/FN e escore; folha de FP agrupada por tipo de negativo; folha de FN; `--nota` acrescenta entrada datada em `observacoes.md` sem apagar as anteriores
-- [ ] T026 [US3] Implementar `src/plumas/detector/figuras.py` com Pillow (referência em verde, previsão em laranja com escore, rótulo da classe; folhas de contatos como em `duplicatas.folha_contatos`) e o registro de notas
-- [ ] T027 [US3] Ligar `detector inspecionar` em `src/plumas/__main__.py`
+- [X] T025 [P] [US3] Teste unitário em `tests/unit/test_figuras.py`: uma figura por quadro do teste; cores distintas para referência e previsão; rótulos VP/FP/FN e escore; folha de FP agrupada por tipo de negativo; folha de FN; `--nota` acrescenta entrada datada em `observacoes.md` sem apagar as anteriores
+- [X] T026 [US3] Implementar `src/plumas/detector/figuras.py` com Pillow (referência em verde, previsão em laranja com escore, rótulo da classe; folhas de contatos como em `duplicatas.folha_contatos`) e o registro de notas
+- [X] T027 [US3] Ligar `detector inspecionar` em `src/plumas/__main__.py`
 - [ ] T028 [US3] Gerar as figuras das consultas do T024 e **(humano)** inspecioná-las, registrando as observações (confusões com nuvem, névoa e céu; erros na fumaça fundida dos fogos) com `--nota`
 
 **Checkpoint**: H1–H3 completas só com os dados do projeto (entrega mínima).
@@ -106,14 +106,14 @@ dependem de julgamento ou trabalho manual do grupo e não são feitas pelo códi
 
 ### Tests
 
-- [ ] T029 [P] [US4] Teste unitário em `tests/unit/test_dfire.py` (substitui o T050 da spec 001): `PublicDataset*` nunca é sorteado; `smoke` → classe 0, `fire` descartado, imagem só com fogo vira rótulo vazio; contagens do FR-025; sorteio com a mesma semente dá a mesma lista; item a d ≤ 6 de um item do teste é removido e substituído; falta de espaço em disco sai com código 1 antes de baixar
-- [ ] T030 [P] [US4] Teste de integração em `tests/integration/test_divisao_heranca.py`: `dividir --herdar 1` mantém o subconjunto de todos os grupos da v1, sorteia só os grupos novos em 80/20 e sai com código 2 se o teste mudar; sem `--justificativa` sai com código 2
+- [X] T029 [P] [US4] Teste unitário em `tests/unit/test_dfire.py` (substitui o T050 da spec 001): `PublicDataset*` nunca é sorteado; `smoke` → classe 0, `fire` descartado, imagem só com fogo vira rótulo vazio; contagens do FR-025; sorteio com a mesma semente dá a mesma lista; item a d ≤ 6 de um item do teste é removido e substituído; falta de espaço em disco sai com código 1 antes de baixar
+- [X] T030 [P] [US4] Teste de integração em `tests/integration/test_divisao_heranca.py`: `dividir --herdar 1` mantém o subconjunto de todos os grupos da v1, sorteia só os grupos novos em 80/20 e sai com código 2 se o teste mudar; sem `--justificativa` sai com código 2
 
 ### Implementation
 
-- [ ] T031 [US4] Implementar `src/plumas/dfire.py` (R8; substitui o T051 da spec 001): `baixar` (conferência de espaço; leitura por intervalo HTTP do índice e dos membros quando o servidor aceitar; senão download inteiro com SHA-256), `recortar` (sorteio estratificado por categoria, extração só dos sorteados para `data/external/dfire/recorte/`, conversão de classes, pHash contra o teste, substitutas) e gravação de `data/metadata/dfire_recorte.yaml`
-- [ ] T032 [US4] Estender `src/plumas/duplicatas.py` e `src/plumas/divisao.py` para incluir os itens do recorte (`dfire-*`): pHash no relatório de quase-duplicatas, um grupo por item ligado por quase-duplicata, e a opção `--herdar <v>` em `dividir` (R9)
-- [ ] T033 [US4] Estender `src/plumas/detector/montagem.py` para `--fontes dfire` (imagens e rótulos convertidos do recorte, com o subconjunto vindo da divisão v2) e ligar `dfire baixar` e `dfire recortar` em `src/plumas/__main__.py`
+- [X] T031 [US4] Implementar `src/plumas/dfire.py` (R8; substitui o T051 da spec 001): `baixar` (conferência de espaço; leitura por intervalo HTTP do índice e dos membros quando o servidor aceitar; senão download inteiro com SHA-256), `recortar` (sorteio estratificado por categoria, extração só dos sorteados para `data/external/dfire/recorte/`, conversão de classes, pHash contra o teste, substitutas) e gravação de `data/metadata/dfire_recorte.yaml`
+- [X] T032 [US4] Estender `src/plumas/duplicatas.py` e `src/plumas/divisao.py` para incluir os itens do recorte (`dfire-*`): pHash no relatório de quase-duplicatas, um grupo por item ligado por quase-duplicata, e a opção `--herdar <v>` em `dividir` (R9)
+- [X] T033 [US4] Estender `src/plumas/detector/montagem.py` para `--fontes dfire` (imagens e rótulos convertidos do recorte, com o subconjunto vindo da divisão v2) e ligar `dfire baixar` e `dfire recortar` em `src/plumas/__main__.py`
 
 ### Execução
 
@@ -132,8 +132,8 @@ dependem de julgamento ou trabalho manual do grupo e não são feitas pelo códi
 **Goal**: caixas previstas para todos os quadros, com subconjunto e marca de dentro da amostra.
 **Independent Test**: gerar previsões com pesos do teste curto e conferir cobertura, campos e recusa de sobrescrita.
 
-- [ ] T039 [P] [US5] Teste unitário em `tests/unit/test_previsoes.py`: todo quadro extraído aparece (inclusive com `caixas: []`); treino e validação com `dentro_da_amostra: true`; caixas em pixels e fração; segunda execução para a mesma versão sai com código 2; arquivo válido no esquema
-- [ ] T040 [US5] Implementar `src/plumas/detector/previsoes.py` e ligar `detector prever` em `src/plumas/__main__.py` (R12)
+- [X] T039 [P] [US5] Teste unitário em `tests/unit/test_previsoes.py`: todo quadro extraído aparece (inclusive com `caixas: []`); treino e validação com `dentro_da_amostra: true`; caixas em pixels e fração; segunda execução para a mesma versão sai com código 2; arquivo válido no esquema
+- [X] T040 [US5] Implementar `src/plumas/detector/previsoes.py` e ligar `detector prever` em `src/plumas/__main__.py` (R12)
 - [ ] T041 [US5] **(humano)** Escolher, pelo relatório P1 e sem nova consulta ao teste, a versão de pesos que alimenta o SAM, registrar a escolha e o motivo no `CLAUDE.md` e gerar as previsões dela
 
 ---
@@ -141,7 +141,7 @@ dependem de julgamento ou trabalho manual do grupo e não são feitas pelo códi
 ## Phase 8: Polish & Cross-Cutting
 
 - [ ] T042 [P] Registrar em `docs/BASE_CONHECIMENTO.md`: Ultralytics 8.4.228 e YOLO26n (licença AGPL-3.0 e implicação de publicar o código), D-Fire conferido (link, data de acesso, tamanho e hash do zip) e a atribuição do D-Fire
-- [ ] T043 [P] Atualizar `docs/ROTEIRO.md` (estado da etapa 002) e a seção de estrutura do `CLAUDE.md` (`experiments/modelos/`, `experiments/avaliacoes/`, `experiments/relatorios/`, `data/predictions/`, `configs/detector.yaml`)
+- [X] T043 [P] Atualizar `docs/ROTEIRO.md` (estado da etapa 002) e a seção de estrutura do `CLAUDE.md` (`experiments/modelos/`, `experiments/avaliacoes/`, `experiments/relatorios/`, `data/predictions/`, `configs/detector.yaml`)
 - [ ] T044 Verificar o SC-002: repetir o treino `projeto` com a semente 42 e comparar as métricas de validação (≤ 0,01 ou diferença documentada no relatório)
 - [ ] T045 Rodar `specs/002-detector-yolo/quickstart.md` do início ao fim e corrigir divergências; `uv run pytest` completo (incluindo `-m lento`)
 - [ ] T046 Registrar a conclusão da etapa 002 no `CLAUDE.md` (data, versões de pesos, resultado da P1 em uma linha, pendências)

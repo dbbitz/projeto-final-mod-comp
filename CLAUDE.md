@@ -25,12 +25,17 @@ specs/001-dados/                  # spec, plano, pesquisa, modelo de dados e con
 media/                            # vídeos e imagens de entrada (nunca alterados)
 docs/GUIA_ANOTACAO.md             # regras de anotação no CVAT (FR-018)
 src/plumas/                       # pacote e CLI `python -m plumas` (uv run python -m plumas --help)
+src/plumas/detector/              # detector YOLO (único subpacote que importa Ultralytics/PyTorch)
 pyproject.toml, uv.lock           # dependências fixadas; `uv sync` e `uv run pytest`
-configs/                          # configurações YAML versionadas
+configs/                          # configurações YAML versionadas (dados.yaml, detector.yaml)
 data/raw/                         # cópias verificadas dos originais (versionado)
 data/metadata/, data/splits/, data/annotations/   # fichas, divisões e rótulos (versionados)
 data/derived/, data/external/     # quadros e downloads públicos, regeneráveis (fora do git)
 experiments/runs/                 # registros de execução em JSON
+experiments/modelos/<versao>/     # pesos, registro e configuração de cada treino (versionado)
+experiments/avaliacoes/<versao>/  # consultas ao teste: métricas, caixas, folhas FP/FN, observações
+experiments/relatorios/           # relatórios da P1
+data/predictions/<versao>/        # previsões do detector por original, para o SAM (versionado)
 tests/                            # pytest: unit/ e integration/
 CLAUDE.md                         # este arquivo: regras e registro do processo
 ```
@@ -84,6 +89,7 @@ Registrar aqui, em ordem cronológica, as etapas concluídas e as decisões toma
 | 2026-12-06 | **Divisão final** | `data/splits/divisao_v1.yaml` **finalizada** (semente 42, imutável; mudanças só em nova versão com justificativa, FR-015). Treino: `caio-*`, `prototipo-*`; validação: `navio`; teste: `fogos-arena` + 50 negativos do FIgLib. Verificação de vazamento vazia. Libera o treino da etapa 002. |
 | 2026-12-06 | **Etapa 001 concluída** | Quickstart refeito do zero num clone limpo (T055): `uv sync` + 56 testes ok; recatalogação com os mesmos SHA-256 e campos automáticos; 131 quadros idênticos aos versionados; 50 negativos rebaixados com hashes conferidos; 301 pares de pHash iguais; **divisão v1 reproduzida byte a byte**. Ajuste: `negativos_publicos.yaml` passa a ser gravado sempre no mesmo formato. Licenças do D-Fire e do FIgLib registradas em `docs/BASE_CONHECIMENTO.md`. 53 de 56 tarefas; US6 (D-Fire no treino) opcional e não iniciada. **Pendente para a P5**: anotar o lote de teste no CVAT (`docs/GUIA_ANOTACAO.md`). |
 | 2026-12-06 | Spec e plano 002 | `specs/002-detector-yolo/`: spec com 5 clarificações (D-Fire como comparação em duas fases, `smoke` → `pluma` e `fire` descartado, recorte de 1.000 imagens, 3 sementes no projeto e no ajuste) e plano. **Escolhas**: Ultralytics 8.4.228 com **YOLO26n** (AGPL-3.0), PyTorch só CPU; 640 px; mosaico e inversão vertical desligados; limiar 0,25 e última época fixados antes do teste; avaliador próprio com *bootstrap*; divisão v2 herda os subconjuntos da v1. **Achados do ambiente**: RTX 4050 sem driver ativo e só 3,1 GB livres em disco (risco para o zip do D-Fire). |
+| 2026-12-06 | Implementação 002 (código) | `/speckit-implement`: 32 de 46 tarefas; 104 testes passando (inclusive treinos curtos sintéticos). Comandos `detector montar/treinar/avaliar/inspecionar/prever`, `dfire baixar/recortar`, `dividir --herdar` e `relatorio p1`. **Achados**: o `model.val()` do YOLO26 avalia previsões diferentes das do `predict`, então o avaliador próprio é conferido contra `match_predictions` + `ap_per_class` (R7); o Ultralytics troca o `PIL.Image.open` global e tenta `pip install` sozinho, o que foi neutralizado em `carregar_yolo()`; figuras por quadro ficam fora do git. **Pendentes**: anotação no CVAT (T017) e espaço para o zip do D-Fire (T034; 1,6 GB livres). |
 
 ### Decisões em aberto
 

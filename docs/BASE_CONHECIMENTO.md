@@ -96,6 +96,14 @@ mapa de erros colorido (acerto / vazamento / perdido).
   [gaia-solutions-on-demand/DFireDataset](https://github.com/gaia-solutions-on-demand/DFireDataset)). As
   imagens com prefixo `PublicDataset` vêm de terceiros (inclusive HPWREN) e mantêm as licenças originais;
   ficam fora de qualquer uso junto com o FIgLib (research R9 da spec 001).
+  **Uso na spec 002**: recorte de 1.000 imagens (600 com fumaça, 400 negativas; semente 42) para a
+  primeira fase do treino; `smoke` → `pluma`, caixas de `fire` descartadas, imagens só com fogo viram
+  negativas. Mapeamento `smoke: 0, fire: 1` conferido pelas contagens do README (11.865 caixas de
+  fumaça, 14.692 de fogo). *Atribuição*: Venâncio, P. V. A. B. et al. (2022), "An automatic fire
+  detection system based on deep convolutional neural networks for low-power, resource-constrained
+  devices", *Neural Computing and Applications*. Link oficial do zip (OneDrive) em
+  `configs/dados.yaml`; tamanho, data de acesso e SHA-256 ficam em `data/external/dfire/zip.json` e
+  são copiados para cá quando o download for feito (pendente: falta espaço em disco, tarefa T034).
 - **FIgLib & SmokeyNet** — Dewangan et al. (2022), *Remote Sensing* 14(4):1007,
   [doi:10.3390/rs14041007](https://doi.org/10.3390/rs14041007) ·
   [arXiv:2112.08598](https://arxiv.org/abs/2112.08598). ~25.000 imagens de 315 sequências de câmeras
@@ -121,6 +129,15 @@ mapa de erros colorido (acerto / vazamento / perdido).
   de dados (`hsv_*`, `degrees`, `fliplr`, `mosaic`...). Cuidado: `fliplr` é plausível, mas inverte a
   direção aparente do deslocamento; não afeta o detector, mas não deve ser usado em análises de
   direção.
+- **Escolha da spec 002 (2026-12-06)**: Ultralytics **8.4.228** com **YOLO26n** (`yolo26n.pt`, pesos
+  COCO, 2,57 M parâmetros, SHA-256 `9b09cc8b…8ad4fef`), PyTorch 2.15.0 só CPU. **Licença AGPL-3.0**: o
+  código do projeto que usa o pacote e os pesos derivados herdam a AGPL se forem publicados; com o
+  repositório privado não há obrigação, mas abri-lo exige licença compatível (ou licença comercial da
+  Ultralytics). Cuidados do pacote, tratados em `plumas.detector`: telemetria e downloads desligados
+  (`YOLO_OFFLINE=1`), sem `pip install` automático (`YOLO_AUTOINSTALL=False`), troca global do
+  `PIL.Image.open` desfeita; no primeiro treino o pacote baixa a fonte `Arial.ttf` (sem enviar dados).
+  O `model.val()` do YOLO26 avalia previsões diferentes das do `predict` (sem supressão de caixas
+  sobrepostas nem recorte à imagem); por isso o projeto usa avaliador próprio (research R7 da 002).
 - **"YOLO-Based Models for Smoke and Wildfire Detection in Ground and Aerial Images"**, *Fire* 7(4):140
   (2024), [MDPI](https://mdpi.com/2571-6255/7/4/140). Comparação de versões do YOLO em fumaça.
 

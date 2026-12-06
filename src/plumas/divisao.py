@@ -92,6 +92,12 @@ def coletar(projeto: Projeto) -> dict:
             quadro_item[neg["id"]] = neg["id"]
         elif neg.get("revisao") == "pendente":
             pendentes += 1
+    from .dfire import itens_recorte
+
+    for it in itens_recorte(projeto):  # recorte do D-Fire (spec 002): só treino/validação
+        itens[it["id"]] = {"tipo": "publico_treino", "evento": None, "sequencia": f"dfire:{it['id']}",
+                           "reservado_teste": False, "autoria": "terceiros"}
+        quadro_item[it["id"]] = it["id"]
     if sem_uso:
         raise ErroValidacao("divisão recusada: originais sem subconjunto permitido (FR-012)", sem_uso)
     rel = carregar_relatorio_atual(projeto)
@@ -138,6 +144,12 @@ def atribuir(grupos: list[dict], itens: dict[str, dict], semente: int,
             restantes.append(g)
     if conflitos:
         raise ErroValidacao("divisão recusada: grupo mistura teste e treino/validação", conflitos)
+    _sortear(restantes, semente, proporcao)
+    return sorted(grupos, key=lambda g: (SUBCONJUNTOS.index(g["subconjunto"]), g["id"]))
+
+
+def _sortear(restantes: list[dict], semente: int, proporcao: tuple[float, float]) -> None:
+    """Sorteia treino/validação entre grupos, buscando a proporção em número de grupos."""
     rng = random.Random(semente)
     ordem = sorted(restantes, key=lambda g: g["id"])
     rng.shuffle(ordem)
@@ -145,6 +157,44 @@ def atribuir(grupos: list[dict], itens: dict[str, dict], semente: int,
     n_val = max(n_val, 1) if len(ordem) >= 2 else n_val
     for k, g in enumerate(ordem):
         g["subconjunto"] = "validacao" if k < n_val else "treino"
+
+
+def herdar(grupos: list[dict], itens: dict[str, dict], anterior: dict, semente: int,
+           proporcao: tuple[float, float]) -> list[dict]:
+    """Mantém o subconjunto dos grupos da versão final ``anterior`` e sorteia só os grupos novos
+    (spec 002, FR-023; research R9). O teste tem de ficar idêntico ao da versão anterior."""
+    if anterior["estado"] != "final":
+        raise ErroValidacao(f"só se herda de uma divisão final; a v{anterior['versao']} é provisória")
+    sub_antigo = {i: g["subconjunto"] for g in anterior["grupos"] for i in g["itens"]}
+    conflitos, novos = [], []
+    for g in grupos:
+        antigos = {sub_antigo[i] for i in g["itens"] if i in sub_antigo}
+        recem = [i for i in g["itens"] if i not in sub_antigo]
+        if len(antigos) > 1:
+            conflitos.append(f"{g['id']}: junta grupos da v{anterior['versao']} em {sorted(antigos)} "
+                             f"por {g['ligacoes']}")
+        elif antigos:
+            sub = antigos.pop()
+            reservados = [i for i in g["itens"] if itens[i]["reservado_teste"]]
+            if sub == "teste" and recem:
+                conflitos.append(f"{g['id']}: itens novos {recem} ligados ao teste por {g['ligacoes']}")
+            elif sub != "teste" and reservados:
+                conflitos.append(f"{g['id']}: {reservados} (reservado ao teste) ligado a grupo de {sub} "
+                                 f"por {g['ligacoes']}")
+            g["subconjunto"] = sub
+        elif any(itens[i]["reservado_teste"] for i in g["itens"]):
+            conflitos.append(f"{g['id']}: item novo reservado ao teste mudaria o teste (FR-023)")
+        else:
+            novos.append(g)
+    if conflitos:
+        raise ErroValidacao("divisão recusada: a herança da versão anterior não se mantém", conflitos)
+    _sortear(novos, semente, proporcao)
+    teste_antigo = {i for i, s in sub_antigo.items() if s == "teste"}
+    teste_novo = {i for g in grupos if g["subconjunto"] == "teste" for i in g["itens"]}
+    if teste_antigo != teste_novo:
+        raise ErroValidacao(f"divisão recusada: o teste mudou em relação à v{anterior['versao']} (FR-023)",
+                            [f"saíram: {sorted(teste_antigo - teste_novo)}",
+                             f"entraram: {sorted(teste_novo - teste_antigo)}"])
     return sorted(grupos, key=lambda g: (SUBCONJUNTOS.index(g["subconjunto"]), g["id"]))
 
 
@@ -213,13 +263,16 @@ def carregar_divisao(projeto: Projeto, versao: int | None = None) -> dict:
 
 
 def gerar(projeto: Projeto, semente: int | None = None, finalizar: bool = False,
-          justificativa: str | None = None) -> tuple[dict, Path]:
+          justificativa: str | None = None, herdar_de: int | None = None) -> tuple[dict, Path]:
     cfg = projeto.config["divisao"]
     semente = int(cfg["semente"] if semente is None else semente)
     proporcao = tuple(cfg["proporcao_treino_validacao"])
     dados = coletar(projeto)
-    grupos = atribuir(agrupar(dados["itens"], dados["quadro_item"], dados["pares"]),
-                      dados["itens"], semente, proporcao)
+    agrupados = agrupar(dados["itens"], dados["quadro_item"], dados["pares"])
+    if herdar_de is not None:
+        grupos = herdar(agrupados, dados["itens"], carregar_divisao(projeto, herdar_de), semente, proporcao)
+    else:
+        grupos = atribuir(agrupados, dados["itens"], semente, proporcao)
     verificacao = verificar(grupos, dados["quadro_item"], dados["pares"], dados["itens"])
     if verificacao["grupos_cruzados"] or verificacao["pares_quase_identicos_cruzados"]:
         raise ErroValidacao("divisão recusada: vazamento entre subconjuntos",
@@ -258,6 +311,7 @@ def gerar(projeto: Projeto, semente: int | None = None, finalizar: bool = False,
         "config": {"divisao": cfg, "quase_duplicatas": projeto.config["quase_duplicatas"],
                    "extracao": projeto.config["extracao"]},
         "justificativa": justificativa,
+        **({"herdada_de": herdar_de} if herdar_de is not None else {}),
         "grupos": grupos,
         "contagens": contagens(grupos, proporcao),
         "verificacao": verificacao,
@@ -277,7 +331,8 @@ def gerar(projeto: Projeto, semente: int | None = None, finalizar: bool = False,
 
 def cli_dividir(projeto: Projeto, args) -> int:
     with registrar_execucao(projeto, "dividir", vars(args), semente=args.semente) as reg:
-        divisao, caminho = gerar(projeto, args.semente, args.finalizar, args.justificativa)
+        divisao, caminho = gerar(projeto, args.semente, args.finalizar, args.justificativa,
+                                 getattr(args, "herdar", None))
         reg.adicionar_saida(caminho)
     c = divisao["contagens"]
     print(f"divisão v{divisao['versao']} ({divisao['estado']}): {projeto.relativo(caminho)}")

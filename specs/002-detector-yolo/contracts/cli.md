@@ -9,23 +9,25 @@ nem em `data/raw/`, códigos 0 (sucesso), 1 (uso), 2 (validação), 3 (integrida
 ## `dfire baixar`
 
 ```
-plumas dfire baixar [--destino <pasta>]
+plumas dfire baixar [--destino <pasta>] [--zip <arquivo>]
 ```
 
 Baixa o zip oficial do D-Fire para `data/external/dfire/` (ou `--destino`). Antes, confere o espaço
-livre e sai com código 1 se faltar espaço para o zip mais 10 %. Se o servidor aceitar requisições
-com intervalo, lê só o índice do zip e não baixa o arquivo inteiro (R8). Registra URL, data de acesso,
-tamanho e SHA-256.
+livre e sai com código 1 se faltar espaço para o zip mais 10 %. Com `--zip`, só registra um zip já
+baixado (por exemplo, num disco externo). Grava `data/external/dfire/zip.json` com URL, data de
+acesso, caminho, tamanho e SHA-256.
 
 ## `dfire recortar`
 
 ```
-plumas dfire recortar [--semente 42]
+plumas dfire recortar [--semente 42] [--zip <arquivo>]
 ```
 
 Sorteia o recorte (FR-026), extrai só as imagens e os rótulos sorteados, converte as classes (FR-025),
 calcula o pHash e remove quase-duplicatas do teste, sorteando substitutas. Grava
-`data/metadata/dfire_recorte.yaml`. Recusa itens `PublicDataset*`.
+`data/metadata/dfire_recorte.yaml`. Recusa itens `PublicDataset*`. Antes do sorteio, confere o
+mapeamento de classes pelas contagens do README (código 2 se não conferir). Se a lista já existir, só
+reextrai os itens listados e confere os hashes (código 3 se divergirem).
 
 **Saída**: contagens por categoria, caixas convertidas e descartadas, itens removidos com o motivo.
 
@@ -42,7 +44,7 @@ em relação a `<v>` (FR-023).
 ## `detector montar`
 
 ```
-plumas detector montar --divisao <v> --lotes <lote>... [--fontes projeto|dfire|projeto,dfire]
+plumas detector montar --divisao <v> [--lotes <lote>...] [--fontes projeto|dfire|projeto,dfire]
 ```
 
 Monta o conjunto YOLO (R10). Sai com código 2 se:
@@ -82,8 +84,9 @@ versão não estiver concluída.
 plumas detector inspecionar --versao <versao> [--consulta <n>] [--nota "<texto>"]
 ```
 
-Gera as figuras da consulta (padrão: a última), que são as sobreposições e as folhas de FP e FN. Com
-`--nota`, acrescenta uma observação datada em `observacoes.md` (FR-015).
+Gera as figuras da consulta (padrão: a última): uma por quadro avaliado em
+`data/derived/inspecao/<versao>/consulta-<n>/` e as folhas `folha_fp_negativos.png` e `folha_fn.png`
+na pasta da consulta. Com `--nota`, acrescenta uma observação datada em `observacoes.md` (FR-015).
 
 ## `detector prever`
 

@@ -38,6 +38,11 @@
         "null"
       ]
     },
+    "herdada_de": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "versão final cujos subconjuntos foram herdados (spec 002, FR-023)"
+    },
     "grupos": {
       "type": "array",
       "items": {

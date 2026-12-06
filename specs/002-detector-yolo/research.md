@@ -18,6 +18,13 @@ Cada item segue o formato Decisão / Justificativa / Alternativas. Nenhum item f
   registrado na configuração, como pede o caso-limite da spec.
 - **Licença**: AGPL-3.0. O uso acadêmico num repositório privado é permitido. Se o código for
   publicado, ele herda a AGPL. Isso fica registrado em `docs/BASE_CONHECIMENTO.md`.
+- **Proteções (achadas na implementação, 2026-12-06)**: o subpacote `plumas.detector` define
+  `YOLO_OFFLINE=1` (sem eventos de uso nem downloads de pesos) e `YOLO_AUTOINSTALL=False` (sem
+  `pip install` automático) antes de importar o Ultralytics. O pacote troca o `PIL.Image.open` do
+  processo inteiro por uma versão que, diante de imagem ilegível, tenta instalar o `pi-heif`;
+  `carregar_yolo()` desfaz a troca. No primeiro treino o pacote baixou a fonte `Arial.ttf` de
+  ultralytics.com (download público, sem envio de dados do projeto); ela fica em
+  `~/.config/Ultralytics/`.
 - **Alternativas**: YOLO11n (maduro e bem documentado; fica como plano B se o YOLO26n mostrar
   problema na primeira execução, com troca registrada antes de qualquer consulta ao teste); YOLOv8n
   (mais antigo, sem vantagem); modelos *small* (3 a 4 vezes mais lentos no processador).
@@ -104,8 +111,13 @@ Cada item segue o formato Decisão / Justificativa / Alternativas. Nenhum item f
     percentis;
   - sementes: média e amplitude (FR-027); diferença entre configurações menor que a amplitude entre
     sementes é "inconclusiva".
-- **Conferência**: um teste compara o mAP@0,5 do avaliador próprio com o do `model.val()` do
-  Ultralytics no mesmo conjunto sintético (diferença ≤ 0,01).
+- **Conferência**: um teste compara, sobre as mesmas previsões do `predict`, o pareamento e o AP do
+  avaliador próprio com `DetectionValidator.match_predictions` e `ap_per_class` do Ultralytics
+  (diferença ≤ 0,01 em mAP@0,5 e mAP@0,5:0,95).
+- **Achado (2026-12-06)**: o `model.val()` não serve de referência direta. No YOLO26 ele avalia
+  previsões sem supressão de caixas sobrepostas e sem recorte à imagem, ao contrário do `predict`; com
+  lotes retangulares e entrada de 64 px, o mAP@0,5 caiu de 0,80 para 0,11 no conjunto sintético. O
+  avaliador usa as saídas do `predict`, que são as mesmas entregues ao SAM (etapa 003).
 - **Justificativa**: o `model.val()` não estratifica por atributos do `atributos.json`, não mede
   falsos positivos por imagem negativa nem faz *bootstrap*.
 - **Alternativas**: pycocotools (dependência extra só para o AP; o caso aqui é pequeno).
@@ -120,14 +132,20 @@ Cada item segue o formato Decisão / Justificativa / Alternativas. Nenhum item f
 - **Decisão de aquisição**: baixar o zip oficial para `data/external/dfire/`, registrar SHA-256 e
   tamanho, listar o índice e **extrair só as 1.000 imagens sorteadas** (com os rótulos); depois o zip
   pode ser apagado, porque a lista e os hashes das 1.000 ficam versionados. Antes de baixar, o comando
-  confere o espaço livre e para se não houver o tamanho do zip mais 10 %.
-- **Risco de disco**: o zip tem alguns GB, e o disco tem 3,1 GB livres. Mitigações, em ordem:
-  1. ler só os membros necessários do zip por requisições HTTP com intervalo (*range*), se o servidor
-     aceitar, sem baixar o arquivo inteiro;
-  2. liberar espaço (o cache do `pip` em `~/.cache/pip` ocupa 1,3 GB; a decisão é do usuário);
-  3. baixar num disco externo apontado por variável de ambiente.
+  confere o espaço livre e para se não houver o tamanho do zip mais 10 %. Com a lista já gravada,
+  `recortar` só reextrai os itens listados e confere os hashes (clone limpo).
+- **Risco de disco**: o zip tem alguns GB, e o disco ficou com **1,8 GB livres** depois de instalar o
+  PyTorch (2026-12-06). Mitigações:
+  1. baixar o zip à mão num disco externo e registrá-lo com `plumas dfire baixar --zip <arquivo>`;
+  2. `--destino` num disco externo;
+  3. liberar espaço (o cache do `pip` em `~/.cache/pip` ocupa 1,3 GB; a decisão é do usuário).
+  A leitura parcial por requisições HTTP com intervalo foi descartada na implementação: o link oficial
+  é um compartilhamento do OneDrive, que não garante um endereço direto com suporte a intervalos.
 - **Sorteio** (semente 42, configurável): 600 com `smoke` (proporcional entre "só fumaça" e "fogo e
   fumaça") e 400 negativas (proporcional entre "nada" e "só fogo"), sem `PublicDataset*`.
+- **Mapeamento de classes**: o README não documenta qual id é `smoke` e qual é `fire`. A configuração
+  assume `smoke: 0, fire: 1`, e `recortar` confere contando as caixas de cada id no zip inteiro contra
+  a tabela do README (11.865 de fumaça, 14.692 de fogo, tolerância de 2 %); se não conferir, para.
 - **Conversão**: classe `smoke` → 0 (`pluma`); caixas `fire` descartadas; imagens que ficam sem caixa
   são negativos revisados por construção (rótulo vazio). Contagens de cada caso no registro (FR-025).
 - **Agrupamento**: o D-Fire não tem identificador de sequência. Os grupos vêm do pHash (limiar 6,
@@ -177,9 +195,13 @@ Cada item segue o formato Decisão / Justificativa / Alternativas. Nenhum item f
 ## R12. Avaliações, figuras e previsões
 
 - **Decisão**:
-  - `experiments/avaliacoes/<versao>/consulta-<n>/`: `metricas.json`, `caixas.csv` (cada caixa com
-    a classe VP/FP/FN), figuras em `figuras/` (PNG por quadro de teste, folha de FP por tipo de
-    negativo, folha de FN) e `observacoes.md`. O número da consulta é o próximo livre (FR-012).
+  - `experiments/avaliacoes/<versao>/consulta-<n>/` (versionado): `metricas.json`, `caixas.csv` (cada
+    caixa com a classe VP/FP/FN), `quadros.json` (todos os quadros avaliados), as folhas
+    `folha_fp_negativos.png` e `folha_fn.png` e `observacoes.md`. O número da consulta é o próximo
+    livre (FR-012).
+  - As figuras por quadro ficam em `data/derived/inspecao/<versao>/consulta-<n>/` (fora do git):
+    64 figuras de até 720×1280 por consulta, vezes 7 versões, pesariam dezenas de MB no git, e são
+    regeneráveis a partir de `caixas.csv` (decisão da implementação, 2026-12-06).
   - Figuras com Pillow: referência em verde, previsão em laranja com o escore, rótulo VP/FP/FN; folhas
     de contatos como na spec 001.
   - Previsões: `data/predictions/<versao>/<id-original>.json`, com todas as caixas de escore ≥ 0,001,

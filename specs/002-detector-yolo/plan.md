@@ -90,10 +90,11 @@ data/
 ├── metadata/dfire_recorte.yaml  # lista das 1.000 imagens, hashes e contagens (versionado)
 ├── derived/yolo/<conjunto>/   # conjuntos montados (não versionado)
 ├── derived/treinos/<versao>/  # saídas brutas do Ultralytics (não versionado)
+├── derived/inspecao/<versao>/ # figuras por quadro do teste (não versionado; R12)
 └── predictions/<versao>/      # previsões por original (versionado)
 experiments/
 ├── modelos/<versao>/          # pesos.pt, registro.json, config.yaml, metricas_validacao.csv (versionado)
-├── avaliacoes/<versao>/consulta-<n>/  # métricas, caixas, figuras, observações (versionado)
+├── avaliacoes/<versao>/consulta-<n>/  # métricas, caixas, folhas FP/FN, observações (versionado)
 └── relatorios/                # relatório P1 (versionado)
 ```
 
@@ -102,9 +103,10 @@ que depende do Ultralytics. Assim os comandos da 001 não passam a importar o Py
 
 ## Riscos e pontos de atenção
 
-1. **Disco (3,1 GB livres)**: as rodas só CPU cabem (~0,6 GB com as dependências). O zip do D-Fire
-   pode não caber; o R8 define a ordem das mitigações (leitura por intervalo, limpeza do cache do
-   `pip` decidida pelo usuário, disco externo). O comando confere o espaço antes de baixar.
+1. **Disco**: depois de instalar o PyTorch só CPU (~1,3 GB com as dependências), restaram 1,8 GB.
+   O zip do D-Fire não cabe; o R8 define as mitigações (zip num disco externo com `--zip` ou
+   `--destino`, limpeza do cache do `pip` decidida pelo usuário). O comando confere o espaço antes de
+   baixar.
 2. **Anotação pendente**: nenhum treino roda sem os lotes de treino, validação e teste anotados no
    CVAT. As histórias H1–H3 dependem só disso; a H4 depende também da US6 da spec 001 e da divisão v2.
 3. **Tempo de CPU**: as estimativas do R3 (~5,5 h no total) são medidas na primeira execução; os

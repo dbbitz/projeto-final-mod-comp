@@ -50,7 +50,7 @@ def taxa_padrao(projeto: Projeto) -> float:
     return float(projeto.config["extracao"]["taxa_quadros"])
 
 
-def coletar_itens(projeto: Projeto) -> list[ItemHash]:
+def coletar_itens(projeto: Projeto, incluir_dfire: bool = True) -> list[ItemHash]:
     from .negativos import itens_hash_negativos
 
     taxa = taxa_padrao(projeto)
@@ -62,7 +62,13 @@ def coletar_itens(projeto: Projeto) -> list[ItemHash]:
         for q in m["quadros"]:
             itens.append(ItemHash(q["id"], id_, ficha["sequencia"], q["phash"],
                                   base / Path(q["arquivo"]).name))
-    return itens + itens_hash_negativos(projeto)
+    itens += itens_hash_negativos(projeto)
+    if incluir_dfire:
+        from .dfire import caminho_imagem_dfire, itens_recorte
+
+        itens += [ItemHash(i["id"], i["id"], f"dfire:{i['id']}", i["phash"], caminho_imagem_dfire(projeto, i))
+                  for i in itens_recorte(projeto)]
+    return itens
 
 
 def marcar_redundantes(projeto: Projeto, limiar: int) -> int:

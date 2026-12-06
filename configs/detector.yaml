@@ -1,0 +1,43 @@
+# Configuração do detector (spec 002; research R1–R7). Mudanças depois da primeira consulta ao teste
+# exigem nova versão de pesos e registro do motivo (FR-012).
+modelo_base:
+  nome: yolo26n.pt
+  pacote: ultralytics==8.4.228
+  url: https://github.com/ultralytics/assets/releases/download/v8.4.0/yolo26n.pt
+  sha256: 9b09cc8bf347f0fc8a5f7657480587f25db09b34bf33b0652110fb03a8ad4fef
+comum:
+  imgsz: 640
+  lote: 16
+  otimizador: SGD
+  lr0: 0.01
+  momentum: 0.937
+  workers: 0
+  threads: 8
+  deterministic: true
+  aumento:            # R4: só variações plausíveis; nada é gravado em disco (FR-022)
+    hsv_h: 0.015
+    hsv_s: 0.5
+    hsv_v: 0.4
+    translate: 0.1
+    scale: 0.3
+    fliplr: 0.5
+    flipud: 0.0
+    mosaic: 0.0
+    mixup: 0.0
+    cutmix: 0.0
+    copy_paste: 0.0
+    degrees: 0.0
+    shear: 0.0
+    perspective: 0.0
+avaliacao:            # R6/R7: fixado antes de qualquer consulta ao teste
+  limiar_confianca: 0.25
+  limiar_iou: 0.5
+  escore_minimo: 0.001
+  regra_epoca: ultima
+  estrato_minimo: 5
+  bootstrap: {n: 1000, semente: 42}
+minimo_quadros_revisados: 20
+configuracoes:
+  projeto:      {partida: modelo_base, epocas: 100, sementes: [42, 43, 44], fontes: [projeto]}
+  dfire_fase1:  {partida: modelo_base, epocas: 30,  sementes: [42],         fontes: [dfire]}
+  dfire_ajuste: {partida: dfire_fase1, epocas: 100, sementes: [42, 43, 44], fontes: [projeto]}

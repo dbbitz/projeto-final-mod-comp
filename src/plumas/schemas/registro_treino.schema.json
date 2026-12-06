@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Registro de uma versão de pesos (spec 002, data-model)",
+  "type": "object",
+  "required": ["versao", "estado", "configuracao", "semente", "partida", "conjunto", "divisao",
+               "config_efetiva", "ambiente"],
+  "properties": {
+    "versao": {"type": "string", "pattern": "^[a-z0-9_]+-s[0-9]+-[0-9a-f]{8}$"},
+    "estado": {"enum": ["em_treino", "concluido", "falhou"]},
+    "configuracao": {"type": "string"},
+    "semente": {"type": "integer"},
+    "partida": {"type": "object", "required": ["tipo", "sha256"],
+                "properties": {"tipo": {"enum": ["modelo_base", "versao"]}, "nome": {"type": "string"},
+                               "sha256": {"type": "string"}}},
+    "conjunto": {"type": "string", "pattern": "^c-[0-9a-f]{8}$"},
+    "divisao": {"type": "object", "required": ["versao", "sha256"]},
+    "config_efetiva": {"type": "object"},
+    "ambiente": {"type": "object", "required": ["cpu", "gpu", "threads"]},
+    "duracao_s": {"type": "number"},
+    "epocas_concluidas": {"type": "integer"},
+    "pesos": {"type": "object", "required": ["arquivo", "sha256"]},
+    "metricas_validacao_ultima_epoca": {"type": "object"},
+    "erro": {"type": "string"}
+  },
+  "allOf": [{"if": {"properties": {"estado": {"const": "concluido"}}},
+             "then": {"required": ["pesos", "duracao_s", "epocas_concluidas"]}}]
+}

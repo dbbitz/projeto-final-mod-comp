@@ -110,6 +110,35 @@ class Projeto:
     def runs(self) -> Path:
         return self.caminho("experiments", "runs")
 
+    # Etapa 002 (detector)
+    @property
+    def modelos(self) -> Path:
+        return self.caminho("experiments", "modelos")
+
+    @property
+    def avaliacoes(self) -> Path:
+        return self.caminho("experiments", "avaliacoes")
+
+    @property
+    def relatorios(self) -> Path:
+        return self.caminho("experiments", "relatorios")
+
+    @property
+    def predictions(self) -> Path:
+        return self.caminho("data", "predictions")
+
+    @property
+    def yolo(self) -> Path:
+        return self.derived / "yolo"
+
+    @property
+    def treinos(self) -> Path:
+        return self.derived / "treinos"
+
+    @property
+    def dfire(self) -> Path:
+        return self.external / "dfire"
+
     def relativo(self, caminho: Path | str) -> str:
         """Caminho relativo à raiz, com ``/``, para gravar em metadados."""
         p = Path(caminho)
@@ -127,3 +156,45 @@ def carregar_projeto(
     raiz = Path(raiz or os.environ.get("PLUMAS_RAIZ") or Path.cwd()).resolve()
     caminho_cfg = Path(config) if config else raiz / CONFIG_PADRAO
     return Projeto(raiz=raiz, config=carregar_config(caminho_cfg, sobrescritas))
+
+
+CONFIG_DETECTOR = Path("configs/detector.yaml")
+
+# Aumentos que criam cenas implausíveis para plumas (FR-003; research R4). Só podem ser ligados com
+# ``comum.justificativa_aumento``.
+AUMENTOS_IMPLAUSIVEIS = ("flipud", "mosaic", "mixup", "cutmix", "copy_paste", "degrees", "shear",
+                         "perspective")
+
+
+def carregar_config_detector(projeto: Projeto, caminho: Path | str | None = None) -> dict:
+    """Lê e valida ``configs/detector.yaml`` (spec 002, FR-002, FR-003, FR-017)."""
+    from . import schemas
+
+    caminho = Path(caminho) if caminho else projeto.raiz / CONFIG_DETECTOR
+    if not caminho.exists():
+        raise ErroUso(f"configuração do detector não encontrada: {caminho}")
+    cfg = yaml.safe_load(caminho.read_text(encoding="utf-8")) or {}
+    validar_config_detector(cfg)
+    return cfg
+
+
+def validar_config_detector(cfg: dict) -> None:
+    from . import schemas
+
+    problemas = schemas.erros("config_detector", cfg)
+    if problemas:
+        raise ErroUso("configuração do detector inválida: " + "; ".join(problemas))
+    ligados = [k for k in AUMENTOS_IMPLAUSIVEIS if cfg["comum"]["aumento"].get(k, 0)]
+    if ligados and not cfg["comum"].get("justificativa_aumento"):
+        raise ErroUso(f"aumentos implausíveis ligados sem justificativa (FR-003): {', '.join(ligados)}")
+    confs = cfg["configuracoes"]
+    for nome, c in confs.items():
+        if c["partida"] != "modelo_base" and c["partida"] not in confs:
+            raise ErroUso(f"configuração '{nome}': partida '{c['partida']}' desconhecida")
+    if "projeto" in confs and "dfire_ajuste" in confs:
+        a = {k: v for k, v in confs["projeto"].items() if k != "partida"}
+        b = {k: v for k, v in confs["dfire_ajuste"].items() if k != "partida"}
+        if a != b:
+            diferentes = sorted(k for k in a.keys() | b.keys() if a.get(k) != b.get(k))
+            raise ErroUso("'projeto' e 'dfire_ajuste' devem diferir só na partida (FR-017); "
+                          f"diferem em: {', '.join(diferentes)}")
