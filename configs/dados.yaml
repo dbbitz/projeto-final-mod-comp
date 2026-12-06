@@ -1,0 +1,25 @@
+# Configuração da etapa 001 (dados, metadados e divisão).
+# Valores confirmados pelo grupo em 2026-12-05 (specs/001-dados/spec.md, Clarifications).
+# Qualquer mudança exige justificativa registrada (FR-015).
+
+extracao:
+  taxa_quadros: 2          # quadros/s para o detector (FR-007)
+  formato: png
+quase_duplicatas:
+  algoritmo: phash
+  hash_size: 8             # 64 bits
+  limiar_hamming: 6        # FR-009
+  faixa_folha_contatos: [4, 9]
+divisao:
+  semente: 42
+  proporcao_treino_validacao: [0.8, 0.2]   # em número de grupos (FR-012)
+pluma_pequena:             # FR-021, fixado antes de ver o teste
+  entrada_detector_px: 640
+  menor_lado_px: 32
+  fracao_minima_p5: 0.20
+negativos_publicos:
+  fonte: figlib
+  deslocamento_max_s: -600
+  espacamento_min_s: 300
+  por_sequencia: 5
+  sequencias: 10

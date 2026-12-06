@@ -36,11 +36,11 @@ escreva os testes antes e confirme que falham.
 
 **Purpose**: pacote instalável, configuração e versionamento
 
-- [ ] T001 Criar `pyproject.toml` do pacote `plumas` (layout `src/`, Python ≥ 3.12, dependências fixadas: `av==19.0.2`, `ImageHash==4.3.2`, `pillow==13.0.0`, `numpy==2.5.5`, `PyYAML==6.0.4`, `jsonschema==4.26.0`; grupo de dev com `pytest==9.2.0`; `[tool.pytest.ini_options] testpaths = ["tests"]`) e gerar `uv.lock` com `uv lock`; conferir com `uv sync` que a `.venv` existente continua funcionando
-- [ ] T002 [P] Criar `.gitignore` com `.venv/`, `__pycache__/`, `.pytest_cache/`, `data/derived/`, `data/external/`; remover as pastas `__pycache__` já existentes em `src/` e `tests/`
-- [ ] T003 [P] Criar `configs/dados.yaml` exatamente como em `specs/001-dados/contracts/formatos.md` (seção "Configuração")
-- [ ] T004 [P] Criar `src/plumas/__init__.py` (com `__version__ = "0.1.0"`) e os pacotes vazios `tests/__init__.py`, `tests/unit/__init__.py`, `tests/integration/__init__.py`
-- [ ] T005 [P] Criar `data/raw/.gitkeep`, `data/metadata/originais/.gitkeep`, `data/metadata/quadros/.gitkeep`, `data/splits/.gitkeep`, `data/annotations/.gitkeep` e `experiments/runs/.gitkeep` para versionar a estrutura
+- [X] T001 Criar `pyproject.toml` do pacote `plumas` (layout `src/`, Python ≥ 3.12, dependências fixadas: `av==19.0.2`, `ImageHash==4.3.2`, `pillow==13.0.0`, `numpy==2.5.5`, `PyYAML==6.0.4`, `jsonschema==4.26.0`; grupo de dev com `pytest==9.2.0`; `[tool.pytest.ini_options] testpaths = ["tests"]`) e gerar `uv.lock` com `uv lock`; conferir com `uv sync` que a `.venv` existente continua funcionando
+- [X] T002 [P] Criar `.gitignore` com `.venv/`, `__pycache__/`, `.pytest_cache/`, `data/derived/`, `data/external/`; remover as pastas `__pycache__` já existentes em `src/` e `tests/`
+- [X] T003 [P] Criar `configs/dados.yaml` exatamente como em `specs/001-dados/contracts/formatos.md` (seção "Configuração")
+- [X] T004 [P] Criar `src/plumas/__init__.py` (com `__version__ = "0.1.0"`) e os pacotes vazios `tests/__init__.py`, `tests/unit/__init__.py`, `tests/integration/__init__.py`
+- [X] T005 [P] Criar `data/raw/.gitkeep`, `data/metadata/originais/.gitkeep`, `data/metadata/quadros/.gitkeep`, `data/splits/.gitkeep`, `data/annotations/.gitkeep` e `experiments/runs/.gitkeep` para versionar a estrutura
 
 ---
 
@@ -50,12 +50,12 @@ escreva os testes antes e confirme que falham.
 
 **⚠️ CRITICAL**: nenhuma história começa antes desta fase
 
-- [ ] T006 [P] Implementar `src/plumas/config.py`: `carregar_config(caminho="configs/dados.yaml", sobrescritas: dict | None) -> dict`, validando a presença das chaves de `contracts/formatos.md` e devolvendo a configuração efetiva (a ser registrada)
-- [ ] T007 [P] Implementar `src/plumas/integridade.py`: `sha256_arquivo(caminho) -> str` (leitura em blocos) e `conferir(caminho, esperado)` que levanta `IntegridadeViolada(caminho, esperado, obtido)`
-- [ ] T008 [P] Implementar `src/plumas/registro.py`: contexto `registrar_execucao(comando, argumentos, config, semente)` que coleta versões (Python, bibliotecas do `pyproject.toml` via `importlib.metadata`, `git rev-parse HEAD`, `git status --porcelain` não vazio → `git_sujo: true`), aceita `adicionar_entrada(caminho)` / `adicionar_saida(caminho)` (com SHA-256) e grava `experiments/runs/<AAAAMMDDTHHMMSSZ>_<comando>.json` com `inicio_utc`, `fim_utc` e `status` (`ok`/`erro`) mesmo em exceção (FR-022)
-- [ ] T009 [P] Implementar `src/plumas/valores.py`: tipos e funções para a convenção de valores (`DESCONHECIDO`, `eh_conhecido(v)`, `eh_estimado(v)`, `valor_de(v)`), usados por fichas, quadros e divisão
-- [ ] T010 Implementar `src/plumas/__main__.py`: CLI com `argparse` e subparsers vazios para `catalogar`, `validar`, `extrair`, `deduplicar`, `negativos-publicos`, `dividir`, `anotacao`, `p5`; mapear exceções para códigos de saída (1 uso/config, 2 validação, 3 `IntegridadeViolada`, 4 arquivo ilegível) conforme `contracts/cli.md`
-- [ ] T011 [P] Testes unitários das bases em `tests/unit/test_fundacao.py`: hash conhecido de um arquivo temporário, `IntegridadeViolada` ao alterar um byte, registro de execução gravado com `status: erro` quando o bloco levanta exceção, e `valores.eh_estimado` exige `metodo` e `incerteza`
+- [X] T006 [P] Implementar `src/plumas/config.py`: `carregar_config(caminho="configs/dados.yaml", sobrescritas: dict | None) -> dict`, validando a presença das chaves de `contracts/formatos.md` e devolvendo a configuração efetiva (a ser registrada)
+- [X] T007 [P] Implementar `src/plumas/integridade.py`: `sha256_arquivo(caminho) -> str` (leitura em blocos) e `conferir(caminho, esperado)` que levanta `IntegridadeViolada(caminho, esperado, obtido)`
+- [X] T008 [P] Implementar `src/plumas/registro.py`: contexto `registrar_execucao(comando, argumentos, config, semente)` que coleta versões (Python, bibliotecas do `pyproject.toml` via `importlib.metadata`, `git rev-parse HEAD`, `git status --porcelain` não vazio → `git_sujo: true`), aceita `adicionar_entrada(caminho)` / `adicionar_saida(caminho)` (com SHA-256) e grava `experiments/runs/<AAAAMMDDTHHMMSSZ>_<comando>.json` com `inicio_utc`, `fim_utc` e `status` (`ok`/`erro`) mesmo em exceção (FR-022)
+- [X] T009 [P] Implementar `src/plumas/valores.py`: tipos e funções para a convenção de valores (`DESCONHECIDO`, `eh_conhecido(v)`, `eh_estimado(v)`, `valor_de(v)`), usados por fichas, quadros e divisão
+- [X] T010 Implementar `src/plumas/__main__.py`: CLI com `argparse` e subparsers vazios para `catalogar`, `validar`, `extrair`, `deduplicar`, `negativos-publicos`, `dividir`, `anotacao`, `p5`; mapear exceções para códigos de saída (1 uso/config, 2 validação, 3 `IntegridadeViolada`, 4 arquivo ilegível) conforme `contracts/cli.md`
+- [X] T011 [P] Testes unitários das bases em `tests/unit/test_fundacao.py`: hash conhecido de um arquivo temporário, `IntegridadeViolada` ao alterar um byte, registro de execução gravado com `status: erro` quando o bloco levanta exceção, e `valores.eh_estimado` exige `metodo` e `incerteza`
 
 **Checkpoint**: `uv run python -m plumas --help` lista os subcomandos; `uv run pytest tests/unit/test_fundacao.py` passa.
 

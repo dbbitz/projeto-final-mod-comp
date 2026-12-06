@@ -1,0 +1,19 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+*.egg-info/
+dist/
+.pytest_cache/
+
+# Dados regeneráveis (ver specs/001-dados/research.md, R3)
+data/derived/
+data/external/
+
+# Sistema / editores
+.DS_Store
+Thumbs.db
+*.swp
+*.tmp
+.vscode/
+.idea/
