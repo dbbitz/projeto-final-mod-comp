@@ -176,17 +176,24 @@ def markdown_p2(met: dict, caminho_met: str, todas: list[tuple[str, dict]]) -> s
           "prompt, representa de forma consistente a forma visível da pluma. Medidas aparentes (pixels ou "
           "fração da imagem); pixels `incerto` das referências ficam fora das métricas.", "",
           f"Consulta {met['consulta']} à avaliação (`{caminho_met}`), critério fixado em {met['fixado_em']}.", "",
-          "## Métricas com referência (máscaras automáticas, antes da revisão)", "",
-          "| Caixas usadas como prompt | Execução | Quadros | Perdidas | IoU | Precisão | Revocação |",
-          "|---|---|---|---|---|---|---|"]
-    nomes = {"referencia": "referência (só o segmentador)", "detector": "detector (pipeline)"}
-    for fonte, m in met["por_fonte"].items():
-        ln.append(f"| {nomes.get(fonte, fonte)} | `{m['execucao']}` | {m['n_quadros']} | {len(m['perdidas'])} | "
-                  f"{_ic_p2(m['iou'])} | {_ic_p2(m['precisao'])} | {_ic_p2(m['revocacao'])} |")
-    ln += ["", "Na coluna do detector, um quadro com pluma de referência e sem caixa conta como máscara vazia (IoU 0)."]
+          "## Métricas com referência (máscaras automáticas, antes da revisão)", ""]
+    if not met["por_fonte"]:
+        ln.append("Não medidas: o grupo decidiu, em 2026-12-06, não anotar máscaras de referência. A P2 responde "
+                  "sobre a **consistência** da segmentação (revisão, métricas sem referência e estabilidade), "
+                  "não sobre a exatidão do contorno.")
+    else:
+        ln += ["| Caixas usadas como prompt | Execução | Quadros | Perdidas | IoU | Precisão | Revocação |",
+               "|---|---|---|---|---|---|---|"]
+        nomes = {"referencia": "referência (só o segmentador)", "detector": "detector (pipeline)"}
+        for fonte, m in met["por_fonte"].items():
+            ln.append(f"| {nomes.get(fonte, fonte)} | `{m['execucao']}` | {m['n_quadros']} | {len(m['perdidas'])} | "
+                      f"{_ic_p2(m['iou'])} | {_ic_p2(m['precisao'])} | {_ic_p2(m['revocacao'])} |")
+        ln += ["", "Na coluna do detector, um quadro com pluma de referência e sem caixa conta como máscara vazia (IoU 0)."]
     t = met.get("teto_anotadores")
     ln += ["", "## Teto entre anotadores", ""]
-    if t:
+    if not met["por_fonte"]:
+        ln.append("Não se aplica (sem referências).")
+    elif t:
         ln.append(f"IoU entre {' e '.join(t['anotadores'])} em {t['n_quadros']} quadros: média {_f(t['iou']['valor'])} "
                   f"(mín. {_f(t['iou']['min'])}, máx. {_f(t['iou']['max'])}). Um IoU do segmentador perto desse "
                   "valor está no limite da concordância humana.")

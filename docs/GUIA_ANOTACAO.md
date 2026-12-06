@@ -139,15 +139,16 @@ Uma proposta `corrigida` sem correção importada conta como pendente.
 
 ## 9. Máscaras de referência para a P2 (spec 003, FR-019a e FR-020)
 
+> **Suspenso em 2026-12-06**: o grupo decidiu não anotar máscaras de referência, e a P2 avalia só a
+> consistência da segmentação. Esta seção fica como registro, para o caso de a decisão mudar.
+
 As referências medem a qualidade do SAM. Por isso, são desenhadas **sem ver as propostas**.
 
 - **Quadros**: só os listados em `data/annotations/mascaras/sorteio.yaml`, gravado por
   `plumas sam importar-referencias --sortear`. Faça o commit do sorteio antes de anotar.
-  - `avaliacao`: os 14 quadros do teste do projeto. **Só estes são anotados** (versão reduzida,
-    2026-12-06).
-  - `ajuste` e `dupla`: sorteados, mas **não anotados** na versão reduzida.
-- **Preparo**: as imagens ficam em `data/derived/cvat/mascaras-avaliacao/` e os rótulos em
-  `data/derived/cvat/labels_mascaras.json` (cole em *Labels → Raw*). Não renomeie os arquivos.
+  - `ajuste`: 10 quadros de treino e validação, para escolher o critério.
+  - `avaliacao`: os quadros do teste do projeto.
+  - `dupla`: 5 quadros do teste, anotados por **outro** integrante.
 - **Rótulos** (polígonos ou pincel no CVAT):
   - `pluma`: a parte visível da pluma.
   - `incerto`: a franja sem limite objetivo e os trechos em que não dá para decidir. Esses pixels

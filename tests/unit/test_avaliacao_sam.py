@@ -95,3 +95,22 @@ def test_ajuste_nao_numera_consulta(cenario, tmp_path):
     met, caminho = avaliar(proj, ex, ajuste=True)
     assert met["consulta"] is None and met["funcao"] == "ajuste" and caminho.name.startswith("ajuste_")
     assert met["teto_anotadores"] is None and not list((proj.avaliacoes_sam / ex).glob("consulta-*"))
+
+
+def test_consulta_sem_referencias(projeto_tmp):
+    """Versão sem referências (decisão de 2026-12-06): a consulta sai sem IoU, com o aviso."""
+    from plumas.relatorio import gerar_p2
+
+    projeto_com_divisao(projeto_tmp)
+    proj = carregar_projeto(projeto_tmp)
+    cfg = copy.deepcopy(CFG)
+    cfg["selecao"]["fixado_em"] = "2026-12-06"
+    ex_det = execucao_sintetica(projeto_tmp, cfg=cfg)
+    met, caminho = avaliar(proj, exec_det=ex_det)
+    assert met["consulta"] == 1 and met["por_fonte"] == {} and met["teto_anotadores"] is None
+    assert any("sem máscaras de referência" in a for a in met["avisos"]) and caminho.exists()
+    rel, _ = gerar_p2(proj)
+    texto = rel.read_text("utf-8")
+    assert "Não medidas" in texto and "Revisão das máscaras" in texto
+    with pytest.raises(ErroValidacao, match="ao menos uma"):
+        avaliar(proj)

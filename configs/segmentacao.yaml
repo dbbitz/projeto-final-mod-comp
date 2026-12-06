@@ -8,12 +8,12 @@ modelo:
   sha256: "ec2df62732614e57411cdcf32a23ffdf28910380d03139ee0f4fcbe91eb8c912"   # conferido em 2026-12-06 (T010)
 prompts:
   pontos: nenhum                  # R3: só a caixa
-selecao:                          # R4: fixado de antemão (versão reduzida da P2, sem subconjunto de ajuste)
+selecao:                          # R4: fixado de antemão (P2 sem referências, sem subconjunto de ajuste)
   criterio: lexicografico
   cobertura_minima: 0.05
   cobertura_maxima: 0.98
   tol_fora: 0.02
-  fixado_em: "2026-12-06"         # valores padrão da R4, sem comparar variantes (FR-019a revisado)
+  fixado_em: "2026-12-06"         # valores padrão da R4, sem comparar variantes (FR-019 suspenso)
 refinamento:
   iteracoes: 1                    # R5, lição 4 do protótipo
 pos_processamento:

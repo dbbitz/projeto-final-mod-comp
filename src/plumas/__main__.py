@@ -144,7 +144,7 @@ def montar_parser() -> argparse.ArgumentParser:
     a = ss.add_parser("atributos", help="atributos aparentes das máscaras revisadas")
     a.add_argument("--execucao", required=True)
     a = ss.add_parser("avaliar", help="avaliação da P2 (ajuste ou consulta numerada)")
-    a.add_argument("--referencia", required=True, metavar="EXECUCAO", help="execução com caixas de referência")
+    a.add_argument("--referencia", metavar="EXECUCAO", help="execução com caixas de referência")
     a.add_argument("--detector", metavar="EXECUCAO", help="execução com caixas do detector")
     a.add_argument("--ajuste", action="store_true", help="avalia no subconjunto de ajuste, sem consulta numerada")
 
