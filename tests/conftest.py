@@ -25,7 +25,7 @@ def gerar_video(caminho: Path, segundos: float = 3.0, fps: int = 10, largura: in
     c = av.open(str(caminho), "w")
     s = c.add_stream("libx264", rate=fps)
     s.width, s.height, s.pix_fmt = largura, altura, "yuv420p"
-    s.codec_context.options = {"crf": "18", "g": "1"}
+    s.codec_context.options = {"crf": "18", "g": "1", "bf": "0"}
     from fractions import Fraction
     s.codec_context.time_base = Fraction(1, 1000)
     if rotacao:
@@ -109,3 +109,16 @@ def ficha_valida(**alteracoes) -> dict:
     }
     f.update(alteracoes)
     return f
+
+
+def catalogar_sintetico(raiz: Path, origem: str, id_: str, **alteracoes) -> dict:
+    """Cataloga um arquivo de ``media/`` do projeto temporário e ajusta a ficha (evento válido etc.)."""
+    from plumas.catalogo import gravar_ficha
+    from plumas.config import carregar_projeto
+    from plumas.catalogo import catalogar
+
+    proj = carregar_projeto(raiz)
+    ficha, caminho = catalogar(proj, origem, id_)
+    ficha.update({"evento": "evento-a", **alteracoes})
+    gravar_ficha(caminho, ficha)
+    return ficha

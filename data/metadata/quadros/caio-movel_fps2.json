@@ -1,0 +1,303 @@
+{
+  "original": "caio-movel",
+  "original_sha256": "e2adb471bf29db16a9ca8affb6d7a72e5aa3495797e1b9ffa302ea44188dae29",
+  "taxa_quadros": 2.0,
+  "diretorio": "data/derived/frames/caio-movel/fps2-png",
+  "n_quadros": 49,
+  "quadros": [
+    {
+      "id": "caio-movel_f000000",
+      "t_s": 0.0,
+      "sha256": "c74f8addf36359a4fa259538257399d39c7e68e47c4a50941d407aef5e711e65",
+      "phash": "9ea783a1d43cb705"
+    },
+    {
+      "id": "caio-movel_f000015",
+      "t_s": 0.5,
+      "sha256": "d30e7cc4b800ad95a2cdf308d6d2cd51e3e8fa39015c5d975a65bce07ba066ca",
+      "phash": "9f8702e1d53cf701"
+    },
+    {
+      "id": "caio-movel_f000030",
+      "t_s": 1.0,
+      "sha256": "485f7dc931cd7f05830509f9bdea976de2a2256923250eace8eca3c723db7119",
+      "phash": "9f8701e1d6bcd701"
+    },
+    {
+      "id": "caio-movel_f000045",
+      "t_s": 1.5,
+      "sha256": "5afb4685cfde00d7f834921c49858ed1b56af37dcf77ea2d560dda0ce7dc73b9",
+      "phash": "9f8701e097fed700"
+    },
+    {
+      "id": "caio-movel_f000060",
+      "t_s": 2.0,
+      "sha256": "9177c81787f3aa08f6377128f9cf38cddefb106a0b58c8cc487fc5c66113ff53",
+      "phash": "9f8701e2ddb6d502"
+    },
+    {
+      "id": "caio-movel_f000075",
+      "t_s": 2.5,
+      "sha256": "39c8fda2cfe69d29a1cdbd18add5fdab1788edc18823c0326ea373cda8722aa8",
+      "phash": "9f8701c15cbed703"
+    },
+    {
+      "id": "caio-movel_f000090",
+      "t_s": 3.0,
+      "sha256": "3e5e66e816ae103ff75dde8c03e97046df366bb1ad71871797930202511c98a2",
+      "phash": "9f8703c115bcf607"
+    },
+    {
+      "id": "caio-movel_f000105",
+      "t_s": 3.5,
+      "sha256": "b6f41bd3d49da4bb4bdd232f6708e524f45f0aceb0ef7237b756cca2654e3652",
+      "phash": "9f8603c194bcf617"
+    },
+    {
+      "id": "caio-movel_f000120",
+      "t_s": 4.0,
+      "sha256": "37e8f42f3dfe83f3d618641de92d54b500635d93bf42f72081d6994b63ac4029",
+      "phash": "be8e03c1943cfc17"
+    },
+    {
+      "id": "caio-movel_f000135",
+      "t_s": 4.5,
+      "sha256": "06f55d5609e35c7f9ec2439f2983b40ab16b438a1ab63559d07c4771d869e1ad",
+      "phash": "bd8e03c191bcf417"
+    },
+    {
+      "id": "caio-movel_f000150",
+      "t_s": 5.0,
+      "sha256": "a00d4b04aefcd069a0142aab84758ab366c98d1e43cdb8c855e61bd4ca13d502",
+      "phash": "ba8d06c510fcf41f"
+    },
+    {
+      "id": "caio-movel_f000165",
+      "t_s": 5.5,
+      "sha256": "6f157dae9b6770c0bd76c7eb3fbe48dde930cc09b26e4e772bff40848a2065cd",
+      "phash": "baad06c7107cf41e"
+    },
+    {
+      "id": "caio-movel_f000180",
+      "t_s": 6.0,
+      "sha256": "465cb27ca5f9cd79835fbdcdd5dae02499cf6abd85654442e6a990001302bb2b",
+      "phash": "b8ed07cd30f8e416"
+    },
+    {
+      "id": "caio-movel_f000195",
+      "t_s": 6.5,
+      "sha256": "5a62d79357645356d7c3dd3efcb6ef410069a12de01a5badae71667d8b1c29c6",
+      "phash": "b8ff078502fc583c"
+    },
+    {
+      "id": "caio-movel_f000210",
+      "t_s": 7.0,
+      "sha256": "82a022da44a51e95e035037b4851972bbb43e777520b6116392c9297d1e59fbf",
+      "phash": "bcbd07cf0039e83c"
+    },
+    {
+      "id": "caio-movel_f000225",
+      "t_s": 7.5,
+      "sha256": "28821512614c22c41a1e2c395ea21d0735215d718ce723046ee5aab1d50ec1cb",
+      "phash": "b17d078f2139c83d"
+    },
+    {
+      "id": "caio-movel_f000240",
+      "t_s": 8.0,
+      "sha256": "8d53d6305a10d9764ce9bcefb9059b60c16d8ed14be51ca324540953bb1ef05a",
+      "phash": "b17d078f2139c83d"
+    },
+    {
+      "id": "caio-movel_f000255",
+      "t_s": 8.5,
+      "sha256": "be7b896222059a46eedde6cb490b6efb406696403f15057c3497d4c2bc187d2a",
+      "phash": "b97d07cf2131d03c"
+    },
+    {
+      "id": "caio-movel_f000270",
+      "t_s": 9.0,
+      "sha256": "be0f681c8040d6de25741a3bd6d44376b30141d9fe5fdf8c17621065b86f05d3",
+      "phash": "b36d07cd21f1d41c"
+    },
+    {
+      "id": "caio-movel_f000285",
+      "t_s": 9.5,
+      "sha256": "ed5bf8b0b2b057a225cf9441bcdb410b5dda4b8dc35cef4585739a73ec115daa",
+      "phash": "b3ed07cd0271e41d"
+    },
+    {
+      "id": "caio-movel_f000300",
+      "t_s": 10.0,
+      "sha256": "10994826b51bbdfee5901dccfd1cf9e6338574a6fc9c75088a0c752ddb2028ff",
+      "phash": "b3ed0f8d21f0d01d"
+    },
+    {
+      "id": "caio-movel_f000315",
+      "t_s": 10.5,
+      "sha256": "9a250cad496eb8f63988692ebfcd3683151700a4287286abab812fb27c96f7fb",
+      "phash": "b36d0fcd20f0d41d"
+    },
+    {
+      "id": "caio-movel_f000330",
+      "t_s": 11.0,
+      "sha256": "8a86c2366c9b435d60dea0b42c6d36a8e541599aefd9343417f437ca21d4c9e8",
+      "phash": "b36d0fcd24e0d41d"
+    },
+    {
+      "id": "caio-movel_f000345",
+      "t_s": 11.5,
+      "sha256": "df98a9a85d1831f87c366ca4fd310ce9a614fad3ac35392175a29f83762744fb",
+      "phash": "b36d0fcd25a0543d"
+    },
+    {
+      "id": "caio-movel_f000360",
+      "t_s": 12.0,
+      "sha256": "a3e10240e6bee97b650d88e8311e0f15b9f74cd8a86c3b34e34740019171c067",
+      "phash": "b36d9bcd21a1543c"
+    },
+    {
+      "id": "caio-movel_f000375",
+      "t_s": 12.5,
+      "sha256": "8f083813b2708bb63f5ad095e95b3a89b34fb32c19990ab33530b100a241b697",
+      "phash": "b3669bcd21a1e03d"
+    },
+    {
+      "id": "caio-movel_f000390",
+      "t_s": 13.0,
+      "sha256": "0c78beac7f548c38a1241c4231a423b8627b6ed02af97e1f7ec1b79ec85d935d",
+      "phash": "b3669bcd21a1f039"
+    },
+    {
+      "id": "caio-movel_f000405",
+      "t_s": 13.5,
+      "sha256": "1ec42716b94ee270538efdeb010334226830478ff9dda39704436a3e4d6c9047",
+      "phash": "b3679b8f31a1f018"
+    },
+    {
+      "id": "caio-movel_f000420",
+      "t_s": 14.0,
+      "sha256": "ef359814875a18cb5467c42fac6854b8ebd657730e0702cc58923a08f29cef24",
+      "phash": "b1679b8f21b4f310"
+    },
+    {
+      "id": "caio-movel_f000435",
+      "t_s": 14.5,
+      "sha256": "dfd2d4339cb5054e45530035a0f18c654ff202f417694117fe5c44a7c6acb889",
+      "phash": "b377998725b1f410"
+    },
+    {
+      "id": "caio-movel_f000450",
+      "t_s": 15.0,
+      "sha256": "f835e11157b5fa9d1dad543617ad9e51ef8ad413ed04be1fe69b9274e841ccc8",
+      "phash": "bc7393930db57310"
+    },
+    {
+      "id": "caio-movel_f000465",
+      "t_s": 15.5,
+      "sha256": "019d2311a61acfad70ebabe7fced443c53403206130b3646e7c8da58e7e80881",
+      "phash": "bf339b0b25b47118"
+    },
+    {
+      "id": "caio-movel_f000480",
+      "t_s": 16.0,
+      "sha256": "2811a7f3c71f7a9a73eb308531cab44e8f4e26f716d1f5a5ec79c930427b03b1",
+      "phash": "b6739f9111e5f410"
+    },
+    {
+      "id": "caio-movel_f000495",
+      "t_s": 16.5,
+      "sha256": "8f768a1df8830baa4c594d301deea990be41aee7fef230ac2f119510a8061f52",
+      "phash": "b7719f1111f57414"
+    },
+    {
+      "id": "caio-movel_f000510",
+      "t_s": 17.0,
+      "sha256": "0fbe29b173d72a8d282402708770f80d26a02e26f45918e9c53d17933357e988",
+      "phash": "a773971115e5f414"
+    },
+    {
+      "id": "caio-movel_f000525",
+      "t_s": 17.5,
+      "sha256": "056cb3655745f4735b6d1d77580af6bb9b2acd98bfce5fd73235936dd47561d0",
+      "phash": "e775971015f57414"
+    },
+    {
+      "id": "caio-movel_f000540",
+      "t_s": 18.0,
+      "sha256": "c923d52c6778f57b7bf8d3362cd14f22990eba0f7035926861b3f3b1c18ce1df",
+      "phash": "e77f971014e47415"
+    },
+    {
+      "id": "caio-movel_f000555",
+      "t_s": 18.5,
+      "sha256": "bbbbcd051cdf15334c62b3f0af5b8c0e752e2111feac9be67b5add736d495ba1",
+      "phash": "e77f971400e67c14"
+    },
+    {
+      "id": "caio-movel_f000570",
+      "t_s": 19.0,
+      "sha256": "864d477bab52464e5a6dbb9986de6fc9bff41e7d35b07403f4186b62e2aadc0c",
+      "phash": "e77f951c04e47e20"
+    },
+    {
+      "id": "caio-movel_f000585",
+      "t_s": 19.5,
+      "sha256": "d36dbb94b92cba2f4d57e7b99c7d1215e79a0d1b89febdce71cbabf8c5325087",
+      "phash": "e77f911c04667e30"
+    },
+    {
+      "id": "caio-movel_f000600",
+      "t_s": 20.0,
+      "sha256": "b70ccda3d64f900abdbfc7e31243a1f4f522d9c6e46fcfbeff58e1db3e040f52",
+      "phash": "c77f911f14466e30"
+    },
+    {
+      "id": "caio-movel_f000615",
+      "t_s": 20.5,
+      "sha256": "056b67bd138ba8d54df8fea1defee5932112a13d91dd6ca566242bf9da66fc7c",
+      "phash": "e767b01716766630"
+    },
+    {
+      "id": "caio-movel_f000630",
+      "t_s": 21.0,
+      "sha256": "b3db9e2d53f43b1d1dec702119a8fbb322fdd8c2b1ad982f6bc4919f8b1bc9b3",
+      "phash": "e72390121e7f6635"
+    },
+    {
+      "id": "caio-movel_f000645",
+      "t_s": 21.5,
+      "sha256": "d8a129ea6a92c2b9b7e6871361a43490d3cd770d47301e0b5682bcb5e77e696c",
+      "phash": "f521821a1f7b3731"
+    },
+    {
+      "id": "caio-movel_f000660",
+      "t_s": 22.0,
+      "sha256": "8404c1c565b7d7e929da5550f54b330cf5146bbac57ae058734d8ebd6cc431b5",
+      "phash": "f135871a1b7a3435"
+    },
+    {
+      "id": "caio-movel_f000675",
+      "t_s": 22.5,
+      "sha256": "cb3013ca6db647eb166373627379961a1bc8e87acbaf0695e8e09e0c9488b6fc",
+      "phash": "e1319a1e4a7b393c"
+    },
+    {
+      "id": "caio-movel_f000690",
+      "t_s": 23.0,
+      "sha256": "809b11cbb51b8cef951c7fed7f34460297e64407d8947dc511878fea249e9a55",
+      "phash": "e767951e1a532235"
+    },
+    {
+      "id": "caio-movel_f000705",
+      "t_s": 23.5,
+      "sha256": "0665f67aa95fb0801e0c8168212ab313033fede11f7c5c183992dcb2bdc915dd",
+      "phash": "f672a9199dc62370"
+    },
+    {
+      "id": "caio-movel_f000720",
+      "t_s": 24.0,
+      "sha256": "14c3e0700e14fc6592c85b62e605c0dec6a7752e1e35b57c2ed4c009a82ce78b",
+      "phash": "e160b31b94da2f63"
+    }
+  ]
+}

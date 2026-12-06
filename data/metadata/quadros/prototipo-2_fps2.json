@@ -1,0 +1,15 @@
+{
+  "original": "prototipo-2",
+  "original_sha256": "e7023c7339384a5da3966f9dbab7d1de6fd4ee82676650b2be4691442a1f7b84",
+  "taxa_quadros": 2.0,
+  "diretorio": "data/derived/frames/prototipo-2/fps2-png",
+  "n_quadros": 1,
+  "quadros": [
+    {
+      "id": "prototipo-2_f000000",
+      "t_s": 0.0,
+      "sha256": "11f1fad686451cf2343e1fe4098df497f18d00039ec3af2d4ded3673f7e13d17",
+      "phash": "99a26627b9db1cc4"
+    }
+  ]
+}

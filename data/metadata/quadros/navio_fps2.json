@@ -1,0 +1,15 @@
+{
+  "original": "navio",
+  "original_sha256": "19c4c77065c21d7303362eca9625616238cfd15d415f8235ab9aae49456f54b7",
+  "taxa_quadros": 2.0,
+  "diretorio": "data/derived/frames/navio/fps2-png",
+  "n_quadros": 1,
+  "quadros": [
+    {
+      "id": "navio_f000000",
+      "t_s": 0.0,
+      "sha256": "2222c6df7ed57593bd25e48f0887605cfc9cdc3a8155acaaf0e5790eb144455b",
+      "phash": "a3a73d91163c8c3e"
+    }
+  ]
+}

@@ -96,15 +96,15 @@ escreva os testes antes e confirme que falham.
 
 ### Tests for User Story 2
 
-- [ ] T023 [P] [US2] Teste unitário em `tests/unit/test_quadros.py`: com o vídeo sintético (3 s, 10 qps), a taxa 2 seleciona 6 quadros com `t_s` ≈ 0, 0,5, …, 2,5; com PTS irregulares (vídeo sintético de taxa variável), a seleção usa o PTS e não o índice; os quadros saem rotacionados (largura e altura trocadas) com transformação `rotacionar` registrada
-- [ ] T024 [P] [US2] Teste de integração em `tests/integration/test_extracao_deterministica.py`: duas extrações seguidas geram manifestos idênticos e PNGs com os mesmos SHA-256; com `inicio_utc` desconhecido, `instante_utc` é `desconhecido` e `t_s` é preenchido (US2, cenários 1–3)
+- [X] T023 [P] [US2] Teste unitário em `tests/unit/test_quadros.py`: com o vídeo sintético (3 s, 10 qps), a taxa 2 seleciona 6 quadros com `t_s` ≈ 0, 0,5, …, 2,5; com PTS irregulares (vídeo sintético de taxa variável), a seleção usa o PTS e não o índice; os quadros saem rotacionados (largura e altura trocadas) com transformação `rotacionar` registrada
+- [X] T024 [P] [US2] Teste de integração em `tests/integration/test_extracao_deterministica.py`: duas extrações seguidas geram manifestos idênticos e PNGs com os mesmos SHA-256; com `inicio_utc` desconhecido, `instante_utc` é `desconhecido` e `t_s` é preenchido (US2, cenários 1–3)
 
 ### Implementation for User Story 2
 
-- [ ] T025 [P] [US2] Escrever `src/plumas/schemas/manifesto_quadros.schema.json` conforme "Quadro" e "Transformação" do data-model e o exemplo de `contracts/formatos.md`
-- [ ] T026 [US2] Implementar `src/plumas/quadros.py`: `extrair(id, taxa)` que confere o hash do original, decodifica com PyAV, seleciona o primeiro quadro com `t ≥ k/taxa` (R5), aplica a rotação do metadado, salva PNG sem metadados variáveis (sem data/hora no PNG, para bytes estáveis) em `data/derived/frames/<id>/fps<taxa>-png/<id>_f<índice:06d>.png`, calcula SHA-256 e pHash (`imagehash.phash`, `hash_size` da config), calcula `instante_utc = inicio_utc + t_s` com a incerteza herdada, e grava `manifesto.json` e o resumo versionado `data/metadata/quadros/<id>_fps<taxa>.json`; imagens geram `<id>_f000000` com `decodificar`/`rotacionar`/`converter_formato`
-- [ ] T027 [US2] Ligar o subcomando `extrair` em `src/plumas/__main__.py` (todos os originais ou `--id`), reportando arquivo ilegível com código 4 sem interromper os demais
-- [ ] T028 [US2] Rodar `uv run python -m plumas extrair --taxa 2` duas vezes e conferir as contagens do quickstart §2 (~14 de `fogos-arena` em 720×1280, ~64 de `caio-fixo`, ~48 de `caio-movel`, 1 por imagem) e hashes iguais entre as execuções
+- [X] T025 [P] [US2] Escrever `src/plumas/schemas/manifesto_quadros.schema.json` conforme "Quadro" e "Transformação" do data-model e o exemplo de `contracts/formatos.md`
+- [X] T026 [US2] Implementar `src/plumas/quadros.py`: `extrair(id, taxa)` que confere o hash do original, decodifica com PyAV, seleciona o primeiro quadro com `t ≥ k/taxa` (R5), aplica a rotação do metadado, salva PNG sem metadados variáveis (sem data/hora no PNG, para bytes estáveis) em `data/derived/frames/<id>/fps<taxa>-png/<id>_f<índice:06d>.png`, calcula SHA-256 e pHash (`imagehash.phash`, `hash_size` da config), calcula `instante_utc = inicio_utc + t_s` com a incerteza herdada, e grava `manifesto.json` e o resumo versionado `data/metadata/quadros/<id>_fps<taxa>.json`; imagens geram `<id>_f000000` com `decodificar`/`rotacionar`/`converter_formato`
+- [X] T027 [US2] Ligar o subcomando `extrair` em `src/plumas/__main__.py` (todos os originais ou `--id`), reportando arquivo ilegível com código 4 sem interromper os demais
+- [X] T028 [US2] Rodar `uv run python -m plumas extrair --taxa 2` duas vezes e conferir as contagens do quickstart §2 (~14 de `fogos-arena` em 720×1280, ~64 de `caio-fixo`, ~48 de `caio-movel`, 1 por imagem) e hashes iguais entre as execuções
 
 **Checkpoint**: US2 completa: quadros rastreáveis e reprodutíveis.
 
