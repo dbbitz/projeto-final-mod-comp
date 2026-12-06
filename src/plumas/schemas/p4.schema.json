@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Resultado da P4 (spec 005)",
+  "type": "object",
+  "required": ["original", "estado", "motivos", "limiares", "limitacoes", "interpretacao"],
+  "properties": {
+    "estado": {"enum": ["testavel", "nao_testavel"]},
+    "motivos": {"type": "array", "items": {"type": "string"}},
+    "limiares": {"type": "object", "required": ["limiar_graus", "dx_minimo_px", "calmaria_m_s", "fixado_em"]},
+    "intervalos": {"type": "array", "items": {"type": "object",
+      "required": ["quadro_a", "quadro_b", "instante_utc", "dx_px_aparente", "resultado"],
+      "properties": {"resultado": {"enum": ["compativel", "incompativel", "indeterminado"]}}}},
+    "resumo": {"type": "object", "required": ["n_compativel", "n_incompativel", "n_indeterminado", "fracao_compativel"]}
+  },
+  "if": {"properties": {"estado": {"const": "nao_testavel"}}},
+  "then": {"properties": {"motivos": {"minItems": 1}}, "not": {"anyOf": [{"required": ["intervalos"]}, {"required": ["resumo"]}]}},
+  "else": {"required": ["intervalos", "resumo", "pedido", "execucao_temporal"], "properties": {"motivos": {"maxItems": 0}}}
+}

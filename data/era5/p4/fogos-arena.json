@@ -1,0 +1,24 @@
+{
+ "original": "fogos-arena",
+ "estado": "nao_testavel",
+ "motivos": [
+  "P3 bloqueada (camera_estavel = false)",
+  "azimute_graus = desconhecido",
+  "sem série temporal revisada (etapa 004)"
+ ],
+ "limiares": {
+  "nivel_vento": "100m",
+  "limiar_graus": 45,
+  "dx_minimo_px": 1,
+  "calmaria_m_s": 0.5,
+  "fixado_em": "2026-12-06"
+ },
+ "limitacoes": [
+  "só a componente lateral do deslocamento (perpendicular à linha de visada) é observável; o componente ao longo da visada e a subida da fumaça ficam fora",
+  "supõe câmera sem rolagem (horizonte horizontal) e pluma perto do plano perpendicular à visada",
+  "o vento do ERA5 está em escala de grade (~31 km) e no nível escolhido (10 m ou 100 m), não na altura e no local exatos da fumaça",
+  "intervalos consecutivos não são independentes: a fração de compatíveis não tem intervalo de confiança",
+  "deslocamento aparente (px), vento do ERA5 (m s⁻¹) e trajetória de modelo físico são grandezas distintas"
+ ],
+ "interpretacao": "compatibilidade é evidência de associação possível entre a direção lateral do deslocamento aparente e a direção do vento em escala de grade; não prova causalidade (guia §9)"
+}

@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Resumo do contexto meteorológico (spec 005)",
+  "type": "object",
+  "required": ["pedido", "original", "arquivo_sha256", "ponto", "instante_meio_utc", "meio_do_video",
+               "diferenca_entre_metodos", "variacao_na_incerteza_do_horario", "amplitude_entre_as_4_celulas",
+               "convencoes", "limitacoes"],
+  "properties": {
+    "meio_do_video": {"type": "object", "required": ["mais_proxima", "bilinear"]},
+    "limitacoes": {"type": "array", "minItems": 5, "items": {"type": "string"}}
+  }
+}
