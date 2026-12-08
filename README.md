@@ -1,5 +1,7 @@
 # Detecção e análise de plumas em vídeo
 
+Video: https://youtu.be/1JvMZ00fw20?si=B6feWyzsl5u0T3uL
+
 Projeto final de **Modelagem Computacional** (UNIFESP, Profa. Raquel Lobosco).
 
 O pipeline detecta plumas de fumaça e vapor em vídeo com YOLO e as segmenta com SAM. Em seguida,
